@@ -129,6 +129,7 @@
 .blk-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .blk-table th, .blk-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: left; vertical-align: top; min-width: 110px; }
 .blk-table th:last-child, .blk-table td:last-child { border-right: 0; }
+.blk-table.compact th, .blk-table.compact td { min-width: 0; padding: 8px 10px; font-variant-numeric: tabular-nums; }
 .blk-table tr:last-child td { border-bottom: 0; }
 .blk-table th { background: var(--surface-2); font-weight: 700; }
 .blk-table td { background: var(--surface); }

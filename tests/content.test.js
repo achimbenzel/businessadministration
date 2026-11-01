@@ -53,7 +53,7 @@ test('the bundled chapters are imported first in the subject, in sections, with 
   assert.equal((await viewer('/api/subjects/economical-framework/cards')).data.cards.length, cards);
 });
 
-test('Mathe-Tutorium: the subject comes with its pack; short chapters with formulas and pictures', async () => {
+test('Mathe-Tutorium: the subject comes with its pack; short chapters with formulas and pictures, under two headings', async () => {
   const dataDir = await tempDir();
   let srv = await start({ dataDir, env: { CONTENT_DIR: CONTENT } });
   let admin = await srv.login('admin');
@@ -64,8 +64,17 @@ test('Mathe-Tutorium: the subject comes with its pack; short chapters with formu
   assert.deepEqual(data.chapters.map((c) => c.id), [
     'mathe-01-summen-produkt', 'mathe-02-potenzgesetze', 'mathe-03-binomische-formeln',
     'mathe-04-logarithmen', 'mathe-05-wurzeln', 'mathe-06-gleichungen',
+    'mathe-funktionen-grundlagen', 'mathe-mehrere-variablen', 'mathe-produktionsfunktionen', 'mathe-kostenfunktion',
   ]);
   assert.ok(data.chapters.every((c) => !/^\d/.test(c.title)), 'titles without numbering');
+  // 1 Mathematische Grundlagen → 1.1 … 1.6, 2 Funktionen → 2.1 … 2.4
+  assert.deepEqual(data.headings.map((h) => [h.title, h.order]), [['Mathematische Grundlagen', 0], ['Funktionen', 7]]);
+  const num = async (id) => { const d = (await admin(`/api/chapters/${id}`)).data; return `${d.number} ${d.heading.title}`; };
+  assert.equal(await num('mathe-01-summen-produkt'), '1.1 Mathematische Grundlagen');
+  assert.equal(await num('mathe-06-gleichungen'), '1.6 Mathematische Grundlagen');
+  assert.equal(await num('mathe-funktionen-grundlagen'), '2.1 Funktionen');
+  assert.equal(await num('mathe-kostenfunktion'), '2.4 Funktionen');
+  assert.match(srv.log(), /Überschrift aus content\/ angelegt: mathe-funktionen/);
   for (const { id } of data.chapters) {
     const { chapter } = (await admin(`/api/chapters/${id}`)).data;
     assert.ok(!chapter.blocks.some((b) => b.type === 'slides'), `${id}: no slide decks`);
@@ -73,7 +82,8 @@ test('Mathe-Tutorium: the subject comes with its pack; short chapters with formu
     assert.ok(terms.length && terms.every((d) => !d.termEn && !d.textEn), `${id}: terms in German only`);
     const formulas = chapter.blocks.filter((b) => b.type === 'formula' && b.tab === 'formulas');
     assert.ok(formulas.length >= 2 && formulas.every((f) => f.explanation && f.example && !f.analogy), `${id}: short formula cards`);
-    assert.ok(formulas.every((f) => /[\\^_]/.test(f.text)), `${id}: formulas in math syntax`);
+    assert.ok(formulas.every((f) => !/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]/.test(f.text)), `${id}: exponents in math syntax (x^2), not as ²`);
+    assert.ok(chapter.blocks.some((b) => b.type === 'image' && b.tab === 'formulas'), `${id}: explained with pictures`);
     for (const img of chapter.blocks.filter((b) => b.type === 'image')) {
       assert.equal((await admin(`/data/${img.src}`)).status, 200, img.src);
     }
@@ -87,6 +97,17 @@ test('Mathe-Tutorium: the subject comes with its pack; short chapters with formu
     assert.ok(undefinedNote.text.includes(what), what);
   }
   assert.equal((await block('mathe-06-gleichungen', (b) => b.type === 'definition')).term, 'Term', 'equations start with the term');
+  // Inequalities: each sign rule with its picture.
+  const eq = (await admin('/api/chapters/mathe-06-gleichungen')).data.chapter.blocks.filter((b) => b.tab === 'formulas');
+  for (const rule of ['Multiplikation mit einer negativen Zahl', 'Division durch eine negative Zahl', 'Kehrwertbildung']) {
+    assert.ok(eq.some((b) => b.type === 'formula' && b.title === rule), rule);
+  }
+  assert.equal(eq.filter((b) => b.type === 'image').length, 4, 'balance, balance out of level, number line, reciprocal');
+  // Functions: the first exercise is the zeros of x^5 − 40x, with its graph.
+  const fx = (await admin('/api/chapters/mathe-funktionen-grundlagen')).data.chapter.blocks.filter((b) => b.tab === 'practice');
+  const first = fx.findIndex((b) => b.type === 'text' && b.text.startsWith('**Aufgabe 1.**'));
+  assert.match(fx[first].text, /x\^5 − 40x/);
+  assert.equal(fx[first + 1].type, 'image');
 
   // Deleted by the admin (with its chapters): not brought back at the next start.
   for (const { id } of data.chapters) {
@@ -98,6 +119,46 @@ test('Mathe-Tutorium: the subject comes with its pack; short chapters with formu
   srv = await start({ dataDir, env: { CONTENT_DIR: CONTENT } });
   admin = await srv.login('admin');
   assert.equal((await admin('/api/subjects/mathe-tutorium')).status, 404);
+  assert.deepEqual((await readJSON(path.join(dataDir, 'db.json'))).headings.filter((h) => h.subjectId === 'mathe-tutorium'), []);
+});
+
+test('"heading" in a chapter.json: added once above the chapter — renamed, moved or deleted in the app, it stays so', async () => {
+  const dataDir = await tempDir();
+  const content = await tempDir();
+  const pack = async (dir, id, extra = {}) => {
+    await fsp.mkdir(path.join(content, 'kosten', dir), { recursive: true });
+    await fsp.writeFile(path.join(content, 'kosten', dir, 'chapter.json'), JSON.stringify({
+      id, version: 1, subjectId: 'kosten-leistungsrechnung', title: id, blocks: [{ type: 'text', text: 'x' }], ...extra,
+    }));
+  };
+  await pack('01-a', 'kosten-a');
+  await pack('02-b', 'kosten-b', { heading: { id: 'kosten-teil-2', title: 'Teil 2' } });
+  await pack('03-c', 'kosten-c', { heading: { id: 'x', title: 'zu kurze id' } });
+  let srv = await start({ dataDir, env: { CONTENT_DIR: content } });
+  let admin = await srv.login('admin');
+  let { data } = await admin('/api/subjects/kosten-leistungsrechnung');
+  assert.deepEqual(data.headings.map((h) => [h.id, h.title, h.order]), [['kosten-teil-2', 'Teil 2', 1]], 'right above kosten-b');
+  assert.deepEqual(data.chapters.map((c) => [c.id, c.order]), [['kosten-a', 0], ['kosten-b', 2], ['kosten-c', 3]]);
+  assert.match(srv.log(), /Überschrift nicht angelegt/);
+  assert.equal((await admin('/api/chapters/kosten-c')).data.number, '1.2', 'chapters above the first heading: plain numbers; below: 1.1, 1.2');
+
+  // Renamed and moved to the top in the app; a new chapter pack after it keeps its place.
+  await admin('/api/headings/kosten-teil-2', { method: 'PATCH', json: { title: 'Eigener Titel' } });
+  await admin('/api/subjects/kosten-leistungsrechnung/order', { method: 'POST', json: { ids: ['kosten-teil-2', 'kosten-a', 'kosten-b', 'kosten-c'] } });
+  await srv.stop();
+  await pack('04-d', 'kosten-d', { after: 'kosten-a' });
+  srv = await start({ dataDir, env: { CONTENT_DIR: content } });
+  admin = await srv.login('admin');
+  ({ data } = await admin('/api/subjects/kosten-leistungsrechnung'));
+  assert.deepEqual(data.headings.map((h) => [h.title, h.order]), [['Eigener Titel', 0]]);
+  assert.deepEqual(data.chapters.map((c) => c.id), ['kosten-a', 'kosten-d', 'kosten-b', 'kosten-c']);
+
+  // Deleted: not brought back.
+  await admin('/api/headings/kosten-teil-2', { method: 'DELETE' });
+  await srv.stop();
+  srv = await start({ dataDir, env: { CONTENT_DIR: content } });
+  admin = await srv.login('admin');
+  assert.deepEqual((await admin('/api/subjects/kosten-leistungsrechnung')).data.headings, []);
 });
 
 test('a new subject.json version updates the subject — unless it was edited in the app', async () => {

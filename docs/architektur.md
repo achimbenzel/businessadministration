@@ -21,14 +21,20 @@ Browser (React SPA)  ──fetch, Cookie + X-Requested-With──▶  Express (s
   schemaVersion: 1,
   semesters: [{ id, number, title, description, createdAt, updatedAt }],
   subjects:  [{ id, semesterId, title, short, description, icon, color, ects, order, … }],
+  headings:  [{ id, subjectId, title, order, … }],   // Überschriften – teilen sich order mit den Kapiteln des Fachs
   chapters:  [{ id, subjectId, title, summary, status: 'draft'|'published', lang: 'de'|'en', blocks: [...], order, rev, … }],
   trash:     [{ id, kind: 'chapter', item: <Kapitel>, subjectTitle, deletedAt }],
   contentImported: [{ id, version, rev, at }],   // übernommene Inhaltspakete (Version, Revision danach)
+  subjectsImported: [{ id, version, at }],       // Fächer aus subject.json
+  headingsImported: [{ id, at }],                // Überschriften aus "heading" in chapter.json
 }
 ```
 
 - **Semester → Fach → Kapitel → Bausteine.** Ein Baustein ist `{ id, type, …felder }`
   (alle Typen: [bausteine.md](bausteine.md)).
+- **Überschriften** gliedern die Kapitel eines Fachs. Sie stehen in derselben Reihenfolge
+  (`order`) wie die Kapitel: Alle Kapitel unter einer Überschrift bis zur nächsten gehören dazu
+  und werden 1.1, 1.2 … nummeriert (`src/lib/numbering.js`, auch vom Server für „Kapitel 1.4“ genutzt).
 - **Normalizer pro Sammlung** (`server/schema/*.js`): Jede Eingabe – aus einer
   Anfrage oder aus der Datei – wird auf Typ, Länge und erlaubte Werte gebracht.
   Unbekannte Baustein-Typen, `javascript:`-Links und Dateiverweise außerhalb des

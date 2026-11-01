@@ -42,8 +42,12 @@ Playwright).
   Im Fach Economical Framework: *Angebot & Nachfrage (Supply & Demand)* und *Budgetgerade &
   Indifferenzkurven (Consumer Choice)* – auf Deutsch mit englischen Fachbegriffen und Definitionen
   (die Klausur ist englisch).
-- **Mathe-Tutorium** (1. Semester): Summen- und Produktzeichen, Potenzgesetze 1–6 und binomische
-  Formeln – jeweils als Foliensatz mit Begriffen, erklärten Formeln und Übungen.
+- **Mathe-Tutorium** (1. Semester), gegliedert in **1 Mathematische Grundlagen** (Summen- und
+  Produktzeichen, Potenzgesetze, binomische Formeln, Logarithmen, Wurzeln, Gleichungen und
+  Ungleichungen) und **2 Funktionen** (Grundlagen, mehrere Variablen, Produktions- und
+  Kostenfunktionen) – kurze Formelkarten, jede Regel mit Bild oder Graph, Übungen, Karteikarten, Quiz.
+- **Überschriften im Fach** – gliedern die Kapitelliste (1 Grundlagen → 1.1, 1.2 …); anlegen,
+  umbenennen und zusammen mit den Kapiteln per Ziehen sortieren.
 - **Folien** als Baustein – blättern, wischen, Pfeiltasten oder im Vollbild präsentieren.
 - **Formeln** in einer kleinen LaTeX-Schreibweise (`a^{x+y}`, `\sum_{i=1}^{n}`, `\frac{a}{b}` …),
   auch mitten im Text zwischen `$…$` – ohne Mathe-Bibliothek, offline.

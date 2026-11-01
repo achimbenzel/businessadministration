@@ -4,6 +4,10 @@
   "subjectId": "mathe-tutorium",
   "lang": "de",
   "status": "published",
+  "heading": {
+    "id": "mathe-grundlagen",
+    "title": "Mathematische Grundlagen"
+  },
   "title": "Summen- und Produktzeichen (Σ und Π)",
   "summary": "Lange Summen und Produkte kurz schreiben und ausrechnen.",
   "blocks": [

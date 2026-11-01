@@ -9,6 +9,7 @@ import { isAllowedHost } from '../server/http.js';
 import { resolveSections, buildSections, sectionLabel, sectionItems } from '../src/lib/chapterTabs.js';
 import { parseMath, mathToPlain } from '../src/lib/math.js';
 import { fmtUpdated } from '../src/lib/format.js';
+import { mergeByOrder, numberItems } from '../src/lib/numbering.js';
 
 test('inline markdown → tokens', () => {
   assert.deepEqual(parseInline('a **b** c'), [{ t: 'text', v: 'a ' }, { t: 'b', children: [{ t: 'text', v: 'b' }] }, { t: 'text', v: ' c' }]);
@@ -249,4 +250,15 @@ test('contents: a heading right above quiz questions or flashcards merges into o
   assert.deepEqual(items.map((i) => [i.id, i.kind, i.title]), [
     ['h1', 'heading', 'Aufgaben'], ['h2', 'cards', 'Karteikarten · 2'], ['h3', 'quiz', 'Quiz · 1 Frage'],
   ]);
+});
+
+test('chapter numbers: headings make groups 1.1, 1.2, 2.1; without headings 1, 2, 3', () => {
+  const ch = (id, order) => ({ id, order, createdAt: 1 });
+  const nums = (items) => numberItems(items).map((x) => `${x.kind === 'heading' ? 'H' : ''}${x.number}`);
+  assert.deepEqual(nums([ch('a', 0), ch('b', 1)]), ['1', '2']);
+  const items = mergeByOrder([ch('a', 1), ch('b', 2), ch('c', 4)], [{ id: 'g', title: 'Grundlagen', order: 0, createdAt: 1 }, { id: 'f', title: 'Funktionen', order: 3, createdAt: 1 }]);
+  assert.deepEqual(nums(items), ['H1', '1.1', '1.2', 'H2', '2.1']);
+  assert.deepEqual(numberItems(items)[4].heading, { id: 'f', title: 'Funktionen' });
+  // Chapters above the first heading keep plain numbers.
+  assert.deepEqual(nums(mergeByOrder([ch('a', 0), ch('b', 2)], [{ id: 'g', title: 'G', order: 1, createdAt: 1 }])), ['1', 'H1', '1.1']);
 });

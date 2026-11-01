@@ -5,6 +5,9 @@
 .crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin: -4px 0 10px; font-size: 13px; color: var(--text-faint); }
 .crumbs a { color: var(--text-muted); padding: 6px 0; }
 .crumbs-pos { margin-left: auto; font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+/* The heading the chapter belongs to — on the phone the number on the right is enough. */
+.crumbs-heading { display: none; }
+@media (min-width: 641px) { .crumbs-heading { display: inline; } }
 
 /* Admin bar: mode, status, save state, menu. Sticks below the top bar while editing. */
 .admin-bar {

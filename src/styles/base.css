@@ -486,6 +486,7 @@ a.row-item:hover { background: var(--surface-2); }
 .m-ss { display: inline-flex; flex-direction: column; vertical-align: .42em; margin-left: .04em; font-size: .72em; line-height: 1.05; }
 .m-op { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .14em; line-height: 1; }
 .m-sym { font-size: 1.6em; line-height: 1.02; }
+.m-sym.m-word { font-size: 1em; line-height: 1.25; }
 .m-lim { min-height: .3em; font-size: .64em; line-height: 1.15; white-space: nowrap; }
 .m-frac { display: inline-flex; flex-direction: column; align-items: stretch; vertical-align: middle; margin: 0 .12em; text-align: center; line-height: 1.25; }
 .m-num { padding: 0 .18em .06em; }

@@ -1,0 +1,458 @@
+{
+  "id": "mathe-funktionen-grundlagen",
+  "version": 1,
+  "subjectId": "mathe-tutorium",
+  "lang": "de",
+  "after": "mathe-06-gleichungen",
+  "status": "published",
+  "heading": {
+    "id": "mathe-funktionen",
+    "title": "Funktionen"
+  },
+  "title": "Funktionen – Grundlagen",
+  "summary": "Nullstellen, Umkehrfunktion, Schnittpunkte, Geraden aus zwei Punkten, Grenzwert, Stetigkeit und Durchschnittsfunktion – jeweils mit Graph.",
+  "blocks": [
+    {
+      "type": "text",
+      "tab": "overview",
+      "text": "Eine **Funktion** ordnet jedem x genau ein y zu: $y = f(x)$. Ihr **Graph** zeigt das als Kurve – fast alles in diesem Kapitel sieht man direkt am Graphen."
+    },
+    {
+      "type": "table",
+      "tab": "overview",
+      "header": true,
+      "rows": [
+        [
+          "Gesucht",
+          "So geht’s"
+        ],
+        [
+          "Nullstellen",
+          "$f(x) = 0$ lösen"
+        ],
+        [
+          "Umkehrfunktion",
+          "nach x auflösen, x und y tauschen"
+        ],
+        [
+          "Schnittpunkt",
+          "$f(x) = g(x)$ lösen"
+        ],
+        [
+          "Gerade aus zwei Punkten",
+          "$m = \\frac{y_2 − y_1}{x_2 − x_1}$, dann b"
+        ],
+        [
+          "Grenzwert",
+          "wohin läuft f(x) für großes x?"
+        ],
+        [
+          "Stetigkeit",
+          "Graph ohne Absetzen zeichnen?"
+        ],
+        [
+          "Durchschnittsfunktion",
+          "$\\frac{f(x)}{x}$"
+        ]
+      ]
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Funktion",
+      "text": "Eine Zuordnung, die jedem x **genau ein** y zuordnet: $y = f(x)$."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Nullstelle",
+      "text": "Ein x-Wert mit $f(x) = 0$ – dort schneidet oder berührt der Graph die x-Achse."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Umkehrfunktion",
+      "text": "$f^{−1}$ macht f rückgängig: Aus y wird wieder x. Ihr Graph ist an der Geraden y = x gespiegelt."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Schnittpunkt",
+      "text": "Ein Punkt, der auf beiden Graphen liegt: dort gilt $f(x) = g(x)$."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Steigung",
+      "text": "Wie stark eine Gerade steigt: um wie viel y wächst, wenn x um 1 wächst."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Grenzwert",
+      "text": "Der Wert, dem sich f(x) immer weiter nähert – z. B. wenn x immer größer wird."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Stetigkeit",
+      "text": "Eine Funktion ist stetig, wenn man ihren Graphen ohne Absetzen zeichnen kann – ohne Sprung und ohne Loch."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Durchschnittsfunktion",
+      "text": "Der Wert je Einheit: $\\frac{f(x)}{x}$, z. B. Kosten je Stück."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Nullstellen",
+      "text": "f(x) = 0",
+      "variables": [],
+      "explanation": "Die x-Werte, an denen der Graph die x-Achse schneidet. Tipp: x ausklammern – ein Produkt ist 0, wenn **ein Faktor** 0 ist.",
+      "example": "$x^2 − 4x = 0$\n$x \\cdot (x − 4) = 0$\n$x = 0$ oder $x = 4$"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/nullstellen-parabel.svg",
+      "caption": "Die Nullstellen sind die Schnittpunkte mit der x-Achse: hier x = 0 und x = 4.",
+      "alt": "Parabel f(x) = x² − 4x, die die x-Achse bei 0 und bei 4 schneidet; beide Stellen sind markiert."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Umkehrfunktion",
+      "text": "y = f(x)  \\Rightarrow  x = f^{−1}(y)",
+      "variables": [],
+      "explanation": "Nach x auflösen, dann x und y tauschen. Der Graph wird an der Geraden **y = x gespiegelt**.",
+      "example": "$y = 2x + 1 \\quad | −1 \\quad | :2$\n$x = \\frac{y − 1}{2}$\n$f^{−1}(x) = \\frac{x − 1}{2}$"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/umkehrfunktion.svg",
+      "caption": "f und ihre Umkehrfunktion liegen spiegelbildlich zur Geraden y = x: Aus (1 | 3) wird (3 | 1).",
+      "alt": "Gerade f(x) = 2x + 1 und Umkehrfunktion (x − 1) / 2, dazwischen gestrichelt y = x. Der Punkt (1 | 3) wird auf (3 | 1) gespiegelt."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Schnittpunkt mehrerer Funktionen",
+      "text": "f(x) = g(x)",
+      "variables": [],
+      "explanation": "Gleichsetzen, nach x auflösen, dann y durch Einsetzen. Bei mehr als zwei Funktionen: **paarweise** gleichsetzen.",
+      "example": "$2x + 1 = −x + 7 \\quad | +x \\quad | −1$\n$3x = 6$, also $x = 2$\n$y = 2 \\cdot 2 + 1 = 5$, Schnittpunkt $S(2 | 5)$"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/schnittpunkt.svg",
+      "caption": "Am Schnittpunkt haben beide Funktionen denselben Wert: S (2 | 5).",
+      "alt": "Steigende Gerade f(x) = 2x + 1 und fallende Gerade g(x) = −x + 7, die sich im Punkt (2 | 5) schneiden."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Geradengleichung aus zwei Punkten",
+      "text": "y = m \\cdot x + b\nm = \\frac{y_2 − y_1}{x_2 − x_1}\nb = y_1 − m \\cdot x_1",
+      "variables": [
+        {
+          "symbol": "m",
+          "meaning": "Steigung"
+        },
+        {
+          "symbol": "b",
+          "meaning": "y-Achsenabschnitt (Wert bei x = 0)"
+        }
+      ],
+      "explanation": "Erst die Steigung aus den beiden Punkten („Höhe durch Breite“), dann b durch Einsetzen eines Punkts.",
+      "example": "$P_1(1 | 3)$ und $P_2(4 | 9)$\n$m = \\frac{9 − 3}{4 − 1} = 2$, $b = 3 − 2 \\cdot 1 = 1$\n$y = 2x + 1$"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/geradengleichung.svg",
+      "caption": "Das Steigungsdreieck: 6 nach oben auf 3 nach rechts – die Steigung ist 2.",
+      "alt": "Gerade durch P1 (1 | 3) und P2 (4 | 9) mit Steigungsdreieck: waagerecht Δx = 3, senkrecht Δy = 6. Der Achsenabschnitt b = 1 ist markiert."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Interpretation des Grenzwertes",
+      "text": "\\lim_{x \\to \\infty} f(x) = a",
+      "variables": [],
+      "explanation": "f(x) kommt dem Wert a immer näher, wenn x immer größer wird – erreicht ihn aber oft nie. In der BWL: das **langfristige** Niveau.",
+      "example": "$\\lim_{x \\to \\infty} \\frac{1}{x} = 0$\nAbsatz $A(t) = 1000 − \\frac{1000}{t + 1}$: $\\lim_{t \\to \\infty} A(t) = 1000$ – mehr als 1000 Stück im Monat werden es nie (Sättigung)."
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/grenzwert.svg",
+      "caption": "Der Absatz steigt erst schnell, dann immer langsamer – und nähert sich der Grenze von 1000 Stück.",
+      "alt": "Kurve A(t), die von 0 schnell ansteigt und sich der gestrichelten Linie bei 1000 nähert, ohne sie zu erreichen."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Stetigkeit",
+      "text": "\\lim_{x \\to x_0} f(x) = f(x_0)",
+      "variables": [],
+      "explanation": "Stetig heißt: Der Graph lässt sich **ohne Absetzen** zeichnen. Springt der Wert an einer Stelle, ist die Funktion dort unstetig.",
+      "example": "Taxipreis $F(x) = 4 + 2x$: stetig\nVersandkosten: 4,90 € unter 50 € Bestellwert, ab 50 € gratis – Sprung bei 50, also unstetig"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/stetigkeit.svg",
+      "caption": "Oben stetig: eine durchgehende Linie. Unten unstetig: Bei 50 € springen die Versandkosten von 4,90 € auf 0 €.",
+      "alt": "Oben eine durchgehende steigende Gerade für den Taxipreis. Unten eine Treppe: bis 50 € Bestellwert 4,90 € Versand (offener Kreis bei 50), ab 50 € null."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Durchschnittsfunktion",
+      "text": "\\bar{f}(x) = \\frac{f(x)}{x}",
+      "variables": [],
+      "explanation": "Gesamtwert geteilt durch die Menge – z. B. **Kosten je Stück** (Stückkosten) aus den Gesamtkosten.",
+      "example": "$C(x) = 5x + 200$\n$k(x) = \\frac{5x + 200}{x} = 5 + \\frac{200}{x}$\n$k(50) = 9$ € je Stück"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/durchschnittsfunktion.svg",
+      "caption": "Die Gesamtkosten steigen, die Kosten je Stück sinken – sie nähern sich 5 €, weil sich die 200 € Fixkosten auf immer mehr Stück verteilen.",
+      "alt": "Oben die steigende Gerade C(x) = 5x + 200, unten die fallende Kurve k(x) = 5 + 200 / x, die sich der gestrichelten Linie bei 5 nähert."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Aufgaben",
+      "level": 2
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 1.** Bestimme die Nullstellen von $f(x) = x^5 − 40x$."
+    },
+    {
+      "type": "image",
+      "tab": "practice",
+      "file": "img/nullstellen.svg",
+      "caption": "Der Graph von f(x) = x⁵ − 40x schneidet die x-Achse dreimal.",
+      "alt": "Graph von f(x) = x hoch 5 minus 40x: kommt von unten, hat einen Hochpunkt, geht durch 0, einen Tiefpunkt und steigt dann steil. Die drei Nullstellen sind markiert."
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "x ausklammern: $x \\cdot (x^4 − 40) = 0$\nAlso $x = 0$ oder $x^4 = 40$, d. h. $x = \\pm \\sqrt[4]{40} ≈ \\pm 2,51$\nDrei Nullstellen: −2,51, 0 und 2,51 – genau dort trifft der Graph die x-Achse."
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 2.** Bestimme die Umkehrfunktion von $f(x) = 3x − 6$."
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "$y = 3x − 6 \\quad | +6 \\quad | :3$\n$x = \\frac{y + 6}{3}$\n$f^{−1}(x) = \\frac{x + 6}{3} = \\frac{x}{3} + 2$"
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 3.** Wo schneiden sich $f(x) = x + 4$ und $g(x) = −2x + 10$?"
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "$x + 4 = −2x + 10 \\quad | +2x \\quad | −4$\n$3x = 6$, also $x = 2$ und $y = 2 + 4 = 6$\nSchnittpunkt $S(2 | 6)$"
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 4.** Bestimme die Gerade durch $P_1(2 | 1)$ und $P_2(6 | 9)$."
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "$m = \\frac{9 − 1}{6 − 2} = 2$\n$b = 1 − 2 \\cdot 2 = −3$\n$y = 2x − 3$"
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 5.** Die Stückkosten sind $k(x) = 3 + \\frac{60}{x}$. Bestimme $\\lim_{x \\to \\infty} k(x)$ und deute das Ergebnis."
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "$\\frac{60}{x}$ wird immer kleiner, also $\\lim_{x \\to \\infty} k(x) = 3$.\nBei sehr großen Mengen kostet ein Stück fast nur noch 3 € – die Fixkosten verteilen sich auf so viele Stück, dass sie kaum noch zählen."
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 6.** Bestimme die Durchschnittsfunktion von $C(x) = 2x + 50$ und berechne sie für x = 25."
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "$k(x) = \\frac{2x + 50}{x} = 2 + \\frac{50}{x}$\n$k(25) = 2 + 2 = 4$ € je Stück"
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Karteikarten",
+      "level": 2
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Wie bestimmt man Nullstellen?",
+      "back": "$f(x) = 0$ setzen und nach x auflösen – oft hilft x ausklammern."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Wie bestimmt man die Umkehrfunktion?",
+      "back": "Nach x auflösen, dann x und y tauschen. Der Graph ist an y = x gespiegelt."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Wie bestimmt man einen Schnittpunkt?",
+      "back": "Gleichsetzen: $f(x) = g(x)$, nach x auflösen, y durch Einsetzen."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Steigung aus zwei Punkten?",
+      "back": "$m = \\frac{y_2 − y_1}{x_2 − x_1}$, danach $b = y_1 − m \\cdot x_1$"
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Was sagt ein Grenzwert?",
+      "back": "Den Wert, dem sich f(x) auf Dauer nähert – z. B. die Sättigungsmenge beim Absatz."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Wann ist eine Funktion stetig?",
+      "back": "Wenn man den Graphen ohne Absetzen zeichnen kann – kein Sprung, kein Loch."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Durchschnittsfunktion?",
+      "back": "$\\frac{f(x)}{x}$ – der Wert je Einheit, z. B. Kosten je Stück."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Quiz",
+      "level": 2
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Welche Nullstellen hat $f(x) = x^2 − 9x$?",
+      "options": [
+        {
+          "text": "0 und 9",
+          "correct": true
+        },
+        {
+          "text": "nur 9",
+          "correct": false
+        },
+        {
+          "text": "0 und −9",
+          "correct": false
+        },
+        {
+          "text": "−3 und 3",
+          "correct": false
+        }
+      ],
+      "explanation": "$x \\cdot (x − 9) = 0$ – ein Faktor muss 0 sein: x = 0 oder x = 9."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Was ist die Umkehrfunktion von $f(x) = x + 5$?",
+      "options": [
+        {
+          "text": "$f^{−1}(x) = x − 5$",
+          "correct": true
+        },
+        {
+          "text": "$f^{−1}(x) = 5x$",
+          "correct": false
+        },
+        {
+          "text": "$f^{−1}(x) = −x − 5$",
+          "correct": false
+        },
+        {
+          "text": "$f^{−1}(x) = \\frac{1}{x + 5}$",
+          "correct": false
+        }
+      ],
+      "explanation": "Nach x auflösen: $x = y − 5$, dann tauschen. Achtung: $f^{−1}$ ist nicht der Kehrwert."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Welche Steigung hat die Gerade durch (0 | 2) und (2 | 8)?",
+      "options": [
+        {
+          "text": "3",
+          "correct": true
+        },
+        {
+          "text": "6",
+          "correct": false
+        },
+        {
+          "text": "2",
+          "correct": false
+        },
+        {
+          "text": "4",
+          "correct": false
+        }
+      ],
+      "explanation": "$m = \\frac{8 − 2}{2 − 0} = \\frac{6}{2} = 3$"
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Die Versandkosten springen bei 50 € Bestellwert von 4,90 € auf 0 €. Die Funktion ist dort …",
+      "options": [
+        {
+          "text": "stetig",
+          "correct": false
+        },
+        {
+          "text": "eine Gerade",
+          "correct": false
+        },
+        {
+          "text": "nicht definiert",
+          "correct": false
+        },
+        {
+          "text": "unstetig",
+          "correct": true
+        }
+      ],
+      "explanation": "Ein Sprung im Graphen heißt unstetig – man müsste den Stift absetzen."
+    }
+  ]
+}

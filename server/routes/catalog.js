@@ -9,16 +9,27 @@
 //   POST   /api/subjects                  admin: new subject
 //   PATCH  /api/subjects/:id              admin: edit
 //   DELETE /api/subjects/:id              admin: only when it has no chapters
-//   POST   /api/subjects/:id/order        admin: { ids } — order of its chapters
+//   POST   /api/subjects/:id/order        admin: { ids } — order of its chapters and headings
+//   POST   /api/subjects/:id/headings     admin: { title } — new heading at the end
+//   PATCH  /api/headings/:id              admin: { title }
+//   DELETE /api/headings/:id              admin: the heading only — its chapters stay
 import { createRouter, HttpError } from '../http.js';
 import { mutateDB, readDB } from '../db.js';
 import { isAdmin, requireAdmin } from '../auth.js';
-import { normalizeSemester, normalizeSubject, chapterStats } from '../schema.js';
+import { normalizeSemester, normalizeSubject, normalizeHeading, chapterStats } from '../schema.js';
 
 /** What the signed-in user may see: viewers only get published chapters. */
 export const visibleChapters = (db, req) => (isAdmin(req) ? db.chapters : db.chapters.filter((c) => c.status === 'published'));
 
 const byOrder = (a, b) => a.order - b.order || a.createdAt - b.createdAt;
+
+/** A subject's chapters and headings — they share one order. */
+export const subjectItems = (db, subjectId) => [
+  ...db.chapters.filter((c) => c.subjectId === subjectId),
+  ...db.headings.filter((h) => h.subjectId === subjectId),
+];
+/** The order for a new item at the end of a subject's list. */
+export const nextOrder = (db, subjectId) => Math.max(-1, ...subjectItems(db, subjectId).map((x) => x.order)) + 1;
 
 export function chapterMeta(c) {
   return {
@@ -109,7 +120,8 @@ export default function catalogRouter() {
     if (!subject) throw new HttpError(404, 'not_found', 'Fach nicht gefunden.');
     const semester = db.semesters.find((x) => x.id === subject.semesterId) || null;
     const chapters = visibleChapters(db, req).filter((c) => c.subjectId === subject.id).sort(byOrder).map(chapterMeta);
-    res.json({ subject, semester, chapters });
+    const headings = db.headings.filter((h) => h.subjectId === subject.id).sort(byOrder);
+    res.json({ subject, semester, chapters, headings });
   });
 
   r.get('/api/subjects/:id/cards', async (req, res) => {
@@ -162,6 +174,7 @@ export default function catalogRouter() {
         throw new HttpError(409, 'not_empty', 'Das Fach enthält noch Kapitel. Lösche sie zuerst.');
       }
       db.subjects.splice(i, 1);
+      db.headings = db.headings.filter((h) => h.subjectId !== req.params.id);
     });
     res.json({ ok: true });
   });
@@ -169,7 +182,37 @@ export default function catalogRouter() {
   r.post('/api/subjects/:id/order', requireAdmin, async (req, res) => {
     await mutateDB((db) => {
       if (!db.subjects.some((x) => x.id === req.params.id)) throw new HttpError(404, 'not_found', 'Fach nicht gefunden.');
-      applyOrder(db.chapters.filter((c) => c.subjectId === req.params.id), req.body?.ids);
+      applyOrder(subjectItems(db, req.params.id), req.body?.ids);
+    });
+    res.json({ ok: true });
+  });
+
+  r.post('/api/subjects/:id/headings', requireAdmin, async (req, res) => {
+    const heading = await mutateDB((db) => {
+      if (!db.subjects.some((x) => x.id === req.params.id)) throw new HttpError(404, 'not_found', 'Fach nicht gefunden.');
+      const now = Date.now();
+      const h = normalizeHeading({ title: req.body?.title, subjectId: req.params.id, order: nextOrder(db, req.params.id), createdAt: now, updatedAt: now });
+      db.headings.push(h);
+      return h;
+    });
+    res.status(201).json({ heading });
+  });
+
+  r.patch('/api/headings/:id', requireAdmin, async (req, res) => {
+    const heading = await mutateDB((db) => {
+      const h = db.headings.find((x) => x.id === req.params.id);
+      if (!h) throw new HttpError(404, 'not_found', 'Überschrift nicht gefunden.');
+      Object.assign(h, normalizeHeading({ ...h, title: req.body?.title ?? h.title, updatedAt: Date.now() }));
+      return h;
+    });
+    res.json({ heading });
+  });
+
+  r.delete('/api/headings/:id', requireAdmin, async (req, res) => {
+    await mutateDB((db) => {
+      const i = db.headings.findIndex((x) => x.id === req.params.id);
+      if (i === -1) throw new HttpError(404, 'not_found', 'Überschrift nicht gefunden.');
+      db.headings.splice(i, 1);
     });
     res.json({ ok: true });
   });

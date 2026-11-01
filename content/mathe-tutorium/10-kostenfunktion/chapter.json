@@ -1,0 +1,264 @@
+{
+  "id": "mathe-kostenfunktion",
+  "version": 1,
+  "subjectId": "mathe-tutorium",
+  "lang": "de",
+  "after": "mathe-produktionsfunktionen",
+  "status": "published",
+  "title": "Kostenfunktion",
+  "summary": "Fixe und variable Kosten, ertragsgesetzlicher Kostenverlauf und Kosten je Stück – am Beispiel C(x) = 0,01x³ − x² + 60x + 1000.",
+  "blocks": [
+    {
+      "type": "text",
+      "tab": "overview",
+      "text": "Die **Kostenfunktion** C(x) gibt die Gesamtkosten für die Menge x an. Sie besteht aus **Fixkosten**, die immer anfallen – auch bei x = 0 –, und **variablen Kosten**, die mit der Menge wachsen. Teilt man durch x, erhält man die Kosten je Stück."
+    },
+    {
+      "type": "formula",
+      "tab": "overview",
+      "title": "Auf einen Blick",
+      "text": "C(x) = C_f + C_v(x)\nk(x) = \\frac{C(x)}{x} = k_v(x) + k_f(x)",
+      "variables": []
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Kostenfunktion",
+      "text": "Gesamtkosten in Abhängigkeit von der Menge: C(x)."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Fixkosten",
+      "text": "Kosten, die nicht von der Menge abhängen (Miete, Versicherung): $C_f = C(0)$."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Variable Kosten",
+      "text": "Kosten, die mit der Menge steigen (Material, Energie): $C_v(x)$."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Stückkosten (Durchschnittskosten)",
+      "text": "Gesamtkosten je Stück: $k(x) = \\frac{C(x)}{x}$."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Ertragsgesetzlicher Kostenverlauf",
+      "text": "S-förmige Kostenfunktion: Die Kosten steigen erst immer langsamer, dann immer schneller – das Spiegelbild der Typ-A-Produktionsfunktion."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Kostenfunktion",
+      "text": "C(x) = C_f + C_v(x)",
+      "variables": [
+        {
+          "symbol": "C_f",
+          "meaning": "Fixkosten"
+        },
+        {
+          "symbol": "C_v(x)",
+          "meaning": "variable Kosten"
+        },
+        {
+          "symbol": "x",
+          "meaning": "Menge"
+        }
+      ],
+      "explanation": "Gesamtkosten = Fixkosten + variable Kosten. Die Fixkosten liest man bei x = 0 ab.",
+      "example": "$C(x) = 0,01x^3 − x^2 + 60x + 1000$\n$C_f = 1000$ und $C_v(x) = 0,01x^3 − x^2 + 60x$"
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Ertragsgesetzlicher Kostenverlauf",
+      "text": "C(x) = 0,01x^3 − x^2 + 60x + 1000",
+      "variables": [],
+      "explanation": "S-förmig: Erst steigen die Kosten **immer langsamer** (die Produktion wird ergiebiger), dann **immer schneller** (abnehmender Ertragszuwachs).",
+      "example": "$C(20) = 80 − 400 + 1200 + 1000 = 1880$\n$C(80) = 5120 − 6400 + 4800 + 1000 = 4520$"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/kostenfunktion.svg",
+      "caption": "Die Fixkosten von 1000 € fallen immer an; darüber liegen die variablen Kosten, die S-förmig wachsen.",
+      "alt": "S-förmig steigende Kurve C(x) von 1000 bei x = 0 bis 7000 bei x = 100; gestrichelt die Fixkosten bei 1000, ein Doppelpfeil bei x = 80 zeigt die variablen Kosten."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Stückkosten (Durchschnittskosten)",
+      "text": "k(x) = \\frac{C(x)}{x}",
+      "variables": [],
+      "explanation": "Gesamtkosten geteilt durch die Menge – die **Durchschnittsfunktion** der Kosten.",
+      "example": "$C(50) = 1250 − 2500 + 3000 + 1000 = 2750$\n$k(50) = \\frac{2750}{50} = 55$ € je Stück"
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Variable und fixe Stückkosten",
+      "text": "k_v(x) = \\frac{C_v(x)}{x}\nk_f(x) = \\frac{C_f}{x}",
+      "variables": [],
+      "explanation": "Die fixen Stückkosten sinken mit der Menge (die Fixkosten verteilen sich). Die variablen Stückkosten sind eine Parabel – hier bei 50 Stück am niedrigsten.",
+      "example": "$k_v(x) = 0,01x^2 − x + 60$, $k_v(50) = 25 − 50 + 60 = 35$ €\n$k_f(50) = \\frac{1000}{50} = 20$ €, zusammen $k(50) = 55$ €"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/stueckkosten.svg",
+      "caption": "Kosten je Stück: Die fixen Stückkosten fallen, die variablen haben ihr Minimum bei 50 Stück; die Summe sind die Stückkosten.",
+      "alt": "Drei Kurven: gestrichelt fallend die Fixkosten je Stück, eine flache Parabel für die variablen Stückkosten mit Minimum bei (50 | 35), darüber die Stückkosten k(x)."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Aufgaben",
+      "level": 2
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 1.** $C(x) = 0,01x^3 − x^2 + 60x + 1000$. Wie hoch sind die Fixkosten, und was kosten 10 Stück?"
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "Fixkosten: $C(0) = 1000$ €\n$C(10) = 10 − 100 + 600 + 1000 = 1510$ €"
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 2.** Wie hoch sind bei x = 10 die Stückkosten und die fixen Stückkosten?"
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "$k(10) = \\frac{1510}{10} = 151$ €\n$k_f(10) = \\frac{1000}{10} = 100$ € – zwei Drittel der Stückkosten sind hier noch Fixkosten."
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 3.** Wie hoch sind die variablen Kosten bei x = 40?"
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "$C_v(40) = 0,01 \\cdot 64000 − 1600 + 2400 = 640 − 1600 + 2400 = 1440$ €"
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Karteikarten",
+      "level": 2
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Woraus besteht die Kostenfunktion?",
+      "back": "$C(x) = C_f + C_v(x)$: Fixkosten plus variable Kosten."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Wo liest man die Fixkosten ab?",
+      "back": "Bei x = 0: $C_f = C(0)$."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Stückkosten?",
+      "back": "$k(x) = \\frac{C(x)}{x}$ – Gesamtkosten je Stück."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Warum sinken die fixen Stückkosten?",
+      "back": "Die gleichen Fixkosten verteilen sich auf immer mehr Stück: $k_f(x) = \\frac{C_f}{x}$."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Quiz",
+      "level": 2
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Wie hoch sind die Fixkosten von $C(x) = 0,01x^3 − x^2 + 60x + 1000$?",
+      "options": [
+        {
+          "text": "60",
+          "correct": false
+        },
+        {
+          "text": "0",
+          "correct": false
+        },
+        {
+          "text": "1060",
+          "correct": false
+        },
+        {
+          "text": "1000",
+          "correct": true
+        }
+      ],
+      "explanation": "Fixkosten fallen auch bei x = 0 an: $C(0) = 1000$."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Was sind die Stückkosten, wenn 20 Stück 1880 € kosten?",
+      "options": [
+        {
+          "text": "37 600 €",
+          "correct": false
+        },
+        {
+          "text": "94 €",
+          "correct": true
+        },
+        {
+          "text": "18,80 €",
+          "correct": false
+        },
+        {
+          "text": "1880 €",
+          "correct": false
+        }
+      ],
+      "explanation": "$k(20) = \\frac{1880}{20} = 94$ €"
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Was passiert mit den fixen Stückkosten, wenn die Menge steigt?",
+      "options": [
+        {
+          "text": "Sie bleiben gleich.",
+          "correct": false
+        },
+        {
+          "text": "Sie werden negativ.",
+          "correct": false
+        },
+        {
+          "text": "Sie sinken.",
+          "correct": true
+        },
+        {
+          "text": "Sie steigen.",
+          "correct": false
+        }
+      ],
+      "explanation": "Gleiche Fixkosten auf mehr Stück verteilt: $\\frac{C_f}{x}$ wird kleiner."
+    }
+  ]
+}

@@ -80,6 +80,44 @@ test('semesters and subjects: create, reorder, delete only when empty', async ()
   assert.equal((await admin(`/api/semesters/${sem.id}`, { method: 'DELETE' })).status, 200);
 });
 
+test('headings group the chapters: 1 → 1.1, 1.2; sorted together with the chapters', async () => {
+  const subj = (await admin('/api/subjects', { method: 'POST', json: { semesterId: 'semester-1', title: 'Statistik' } })).data.subject;
+  const mk = async (title) => (await admin('/api/chapters', { method: 'POST', json: { subjectId: subj.id, title } })).data.chapter;
+  const c1 = await mk('Mittelwert'); const c2 = await mk('Varianz'); const c3 = await mk('Regression');
+  const h1 = (await admin(`/api/subjects/${subj.id}/headings`, { method: 'POST', json: { title: '  Beschreibende Statistik\n' } })).data.heading;
+  const h2 = (await admin(`/api/subjects/${subj.id}/headings`, { method: 'POST', json: { title: 'Zusammenhänge' } })).data.heading;
+  assert.equal(h1.title, 'Beschreibende Statistik', 'one line, trimmed');
+  assert.equal(h2.order, 4, 'a new heading goes to the end');
+  assert.equal((await viewer(`/api/subjects/${subj.id}/headings`, { method: 'POST', json: { title: 'X' } })).status, 403);
+
+  // One order for both: heading 1, two chapters, heading 2, one chapter.
+  assert.equal((await admin(`/api/subjects/${subj.id}/order`, { method: 'POST', json: { ids: [h1.id, c1.id, c2.id, h2.id, c3.id] } })).status, 200);
+  const { data } = await admin(`/api/subjects/${subj.id}`);
+  assert.deepEqual(data.headings.map((h) => [h.title, h.order]), [['Beschreibende Statistik', 0], ['Zusammenhänge', 3]]);
+  const ch = async (c) => (await admin(`/api/chapters/${c.id}`)).data;
+  assert.deepEqual([(await ch(c2)).number, (await ch(c2)).heading.title], ['1.2', 'Beschreibende Statistik']);
+  assert.deepEqual([(await ch(c3)).number, (await ch(c3)).heading.title], ['2.1', 'Zusammenhänge']);
+  // A new chapter goes below the last heading.
+  const c4 = await mk('Korrelation');
+  assert.equal((await ch(c4)).number, '2.2');
+
+  assert.equal((await admin(`/api/headings/${h2.id}`, { method: 'PATCH', json: { title: 'Regression & Korrelation' } })).data.heading.title, 'Regression & Korrelation');
+  // Deleting a heading keeps its chapters; they join the group above.
+  assert.equal((await admin(`/api/headings/${h2.id}`, { method: 'DELETE' })).status, 200);
+  assert.equal((await ch(c3)).number, '1.3');
+  assert.equal((await admin(`/api/headings/${h2.id}`, { method: 'PATCH', json: { title: 'x' } })).status, 404);
+
+  // Without headings: plain numbers as before.
+  await admin(`/api/headings/${h1.id}`, { method: 'DELETE' });
+  assert.deepEqual([(await ch(c1)).number, (await ch(c1)).heading], ['1', null]);
+
+  // The subject goes with its headings once its chapters are gone.
+  await admin(`/api/subjects/${subj.id}/headings`, { method: 'POST', json: { title: 'Rest' } });
+  for (const c of [c1, c2, c3, c4]) await admin(`/api/chapters/${c.id}`, { method: 'DELETE' });
+  assert.equal((await admin(`/api/subjects/${subj.id}`, { method: 'DELETE' })).status, 200);
+  assert.ok(!(await readJSON(path.join(srv.dataDir, 'db.json'))).headings.some((h) => h.subjectId === subj.id));
+});
+
 test('unknown ids → 404 as JSON', async () => {
   const res = await viewer('/api/subjects/does-not-exist');
   assert.equal(res.status, 404);

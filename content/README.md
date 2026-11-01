@@ -58,6 +58,11 @@ content/
 - `position` – `"first"` stellt das Kapitel an den Anfang des Fachs; alternativ `after` mit der
   ID eines Kapitels, hinter dem es eingereiht wird. Sonst kommt es ans Ende.
 - `status` – `"published"` (Standard) oder `"draft"`.
+- `heading` – (optional) `{ "id": "mathe-funktionen", "title": "Funktionen" }` setzt eine
+  **Überschrift** direkt über dieses Kapitel. Die Kapitel darunter werden mitnummeriert
+  (1.1, 1.2 … unter der ersten Überschrift, 2.1 … unter der zweiten). Sie wird **einmal**
+  angelegt (`headingsImported`); in der App umbenannt, verschoben oder gelöscht bleibt sie so.
+  Titel ohne Nummer schreiben – die Nummer setzt die App.
 - `blocks` – Bausteine wie in [docs/bausteine.md](../docs/bausteine.md). Bilder und Dateien
   verweisen mit `file` auf eine Datei im Paket (`image`: `file`, `files`: `items[].file`,
   Folien: `slides[].file`).
@@ -88,13 +93,30 @@ der App bearbeitet wurde. Semester und Position bleiben, ein gelöschtes Fach bl
 Die Grafiken der Economical-Framework-Kapitel erzeugt `economical-framework/figures.mjs`
 (es schreibt in die `img/`-Ordner beider Kapitel). Beschriftungen sind deutsch mit dem
 englischen Begriff in Klammern; Farben und Flächenbuchstaben entsprechen den Demos.
-Die Mathe-Tutorium-Grafiken (nur deutsch) kommen aus `mathe-tutorium/figures.mjs`:
+Die Mathe-Tutorium-Grafiken (nur deutsch) kommen aus `mathe-tutorium/figures.mjs`
+(1 Mathematische Grundlagen) und `mathe-tutorium/figures-funktionen.mjs` (2 Funktionen: Graphen,
+3D-Flächen); gemeinsame Helfer – Koordinatensystem `plot()`, 3D-Fläche `surface()` – stehen in
+`mathe-tutorium/svg.mjs`:
 
 ```bash
 node content/economical-framework/figures.mjs
 node content/mathe-tutorium/figures.mjs
+node content/mathe-tutorium/figures-funktionen.mjs
 ```
 
 Damit eine geänderte Abbildung ankommt, `version` in `chapter.json` hochzählen.
 Importierte Dateien tragen einen Hash ihres Inhalts im Namen – eine geänderte
 Grafik bekommt so eine neue Adresse und der Browser zeigt nicht die alte aus dem Cache.
+
+## Inhalte schreiben
+
+- **Kurz:** pro Idee eine Formelkarte – Formel, eine Zeile Erklärung, ein Beispiel. Nur was in der
+  Veranstaltung dran war; keine Folien im Mathe-Tutorium.
+- **Mit Bildern erklären:** Jede Regel bekommt ein Bild, das die Idee zeigt – so wie die Waage bei
+  den Gleichungen („auf beiden Seiten dasselbe“), der gespiegelte Zahlenstrahl bei „mal minus eins“
+  oder der Graph mit markierten Nullstellen. Bei Funktionen immer der Graph mit den Punkten, um die
+  es im Text geht. Das Bild steht direkt unter seiner Formelkarte, die Bildunterschrift sagt in
+  einem Satz, was man sieht.
+- **Sprache:** Deutsch. Englische Fachbegriffe (`termEn`) nur bei Economical Framework (englische Klausur).
+- **Formeln** in der Formel-Schreibweise (`x^2`, `\frac{a}{b}`, `\lim_{x \to \infty}`), nicht `²`.
+- **Gliederung** über `heading` (siehe oben), Titel ohne Nummern.

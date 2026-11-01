@@ -167,7 +167,7 @@ export default function ChapterDetail() {
     </Empty>;
   }
   if (!data) return <PageLoader />;
-  const { chapter, subject, semester, prev, next, position, total } = data;
+  const { chapter, subject, semester, prev, next, position, total, number, heading } = data;
   const learned = isLearned(chapter.id);
   const T = SECTION_TEXT[lang] || SECTION_TEXT.de;
   const last = sections.list[sections.list.length - 1];
@@ -204,7 +204,8 @@ export default function ChapterDetail() {
           {semester && <Link to={`/semester/${semester.id}`}>{semester.title}</Link>}
           {semester && subject && <ChevronRight size={14} />}
           {subject && <Link to={`/fach/${subject.id}`}>{subject.short || subject.title}</Link>}
-          {total > 0 && <span className="crumbs-pos">Kapitel {position} von {total}</span>}
+          {heading && <><ChevronRight size={14} className="crumbs-heading" /><span className="crumbs-heading">{heading.title}</span></>}
+          {total > 0 && <span className="crumbs-pos">{heading ? `Kapitel ${number}` : `Kapitel ${position} von ${total}`}</span>}
         </nav>
 
         {isAdmin && (

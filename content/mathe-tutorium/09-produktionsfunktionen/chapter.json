@@ -1,0 +1,424 @@
+{
+  "id": "mathe-produktionsfunktionen",
+  "version": 1,
+  "subjectId": "mathe-tutorium",
+  "lang": "de",
+  "after": "mathe-mehrere-variablen",
+  "status": "published",
+  "title": "Produktionsfunktionen",
+  "summary": "Input und Output, Effizienz, ertragsgesetzliche Produktionsfunktion (Typ A), Cobb-Douglas und limitationale Produktionsfunktion.",
+  "blocks": [
+    {
+      "type": "text",
+      "tab": "overview",
+      "text": "Eine **Produktionsfunktion** beschreibt die Beziehung zwischen **Input** und **Output**: Wie viel Output x lässt sich aus den Inputmengen $r_1, r_2, \\dots$ (Arbeit, Material, Maschinen) herstellen?"
+    },
+    {
+      "type": "table",
+      "tab": "overview",
+      "header": true,
+      "rows": [
+        [
+          "Typ",
+          "Formel",
+          "Inputs …"
+        ],
+        [
+          "ertragsgesetzlich (Typ A)",
+          "$x = −r^3 + 12r^2 + 60r$",
+          "erst immer ergiebiger, dann immer weniger"
+        ],
+        [
+          "Cobb-Douglas",
+          "$x = a \\cdot r_1^{α} \\cdot r_2^{β}$",
+          "ersetzen sich gegenseitig"
+        ],
+        [
+          "limitational",
+          "$x = min(\\frac{r_1}{a_1}, \\frac{r_2}{a_2})$",
+          "in festem Verhältnis"
+        ]
+      ]
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Input (Faktoreinsatzmenge)",
+      "text": "Die eingesetzte Menge eines Produktionsfaktors, z. B. Arbeitsstunden: $r_1, r_2, \\dots$"
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Output (Ausbringungsmenge)",
+      "text": "Die hergestellte Menge x."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Effizient",
+      "text": "Eine Inputkombination, bei der man für dieselbe Outputmenge von keinem Input weniger nehmen kann."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Ertragsgesetzlich (Typ A)",
+      "text": "S-förmiger Verlauf: Der Ertragszuwachs steigt erst und nimmt dann ab (Gesetz vom abnehmenden Ertragszuwachs)."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Substitutional",
+      "text": "Die Inputs können sich gegenseitig ersetzen – weniger Arbeit, dafür mehr Maschinen."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Limitational",
+      "text": "Die Inputs müssen in einem festen Verhältnis eingesetzt werden; der knappste Input begrenzt die Menge."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Isoquante",
+      "text": "Alle Inputkombinationen, die dieselbe Outputmenge liefern (eine Höhenlinie der Produktionsfunktion)."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Produktionsfunktion",
+      "text": "x = f(r_1, r_2, \\dots, r_n)",
+      "variables": [
+        {
+          "symbol": "r_i",
+          "meaning": "Inputmenge des Faktors i"
+        },
+        {
+          "symbol": "x",
+          "meaning": "Outputmenge"
+        }
+      ],
+      "explanation": "Ordnet jeder Kombination von Inputmengen die (größtmögliche) Outputmenge zu.",
+      "example": "2 Stunden Arbeit und 3 kg Material: $x = f(2, 3)$ Stück"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/input-output.svg",
+      "caption": "Input geht hinein, Output kommt heraus – die Produktionsfunktion beschreibt, wie viel.",
+      "alt": "Zwei Kästen links, r1 Arbeit und r2 Material, mit Pfeilen in einen Kasten x = f(r1, r2) Produktion; von dort ein Pfeil zum Kasten x Output."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Effizienz: der kleinstmögliche Input",
+      "text": "x = \\bar{x}  \\Rightarrow  r_1, r_2 so klein wie möglich",
+      "variables": [],
+      "explanation": "Effizient ist eine Inputkombination, wenn man für dieselbe Menge von **keinem** Input weniger nehmen kann (ohne von einem anderen mehr zu brauchen). Alles andere verschwendet Input.",
+      "example": "Alle liefern 100 Stück: A (2 | 8), B (4 | 4) und C (8 | 2) sind effizient.\nD (4 | 8) braucht mehr als A und B – ineffizient."
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/effizienz.svg",
+      "caption": "Effizient sind nur die Kombinationen auf der grünen Linie – von D und E aus geht es mit weniger Input.",
+      "alt": "r1-r2-Diagramm: grüne Punkte A, B, C auf einer gestrichelten Kurve, pinke Punkte D und E darüber mit Pfeilen zur Kurve."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Ertragsgesetzliche Produktionsfunktion (Typ A)",
+      "text": "x = −r^3 + 12r^2 + 60r",
+      "variables": [],
+      "explanation": "S-förmig: Erst steigt der Output **immer stärker** (bis zum Wendepunkt), dann **immer schwächer** (abnehmender Ertragszuwachs), nach dem Maximum sinkt er sogar.",
+      "example": "$x(4) = −64 + 192 + 240 = 368$ (Wendepunkt)\n$x(10) = −1000 + 1200 + 600 = 800$ (Maximum)"
+    },
+    {
+      "type": "table",
+      "tab": "formulas",
+      "header": true,
+      "rows": [
+        [
+          "r",
+          "x",
+          "Zuwachs"
+        ],
+        [
+          "0",
+          "0",
+          "–"
+        ],
+        [
+          "2",
+          "160",
+          "+160"
+        ],
+        [
+          "4",
+          "368",
+          "+208"
+        ],
+        [
+          "6",
+          "576",
+          "+208"
+        ],
+        [
+          "8",
+          "736",
+          "+160"
+        ],
+        [
+          "10",
+          "800",
+          "+64"
+        ],
+        [
+          "12",
+          "720",
+          "−80"
+        ]
+      ]
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/ertragsgesetz.svg",
+      "caption": "Die Zuwächse werden erst größer (bis r = 4), dann kleiner; bei r = 10 ist das Maximum von 800 Stück erreicht.",
+      "alt": "S-förmige Kurve von 0 bis zum Maximum bei (10 | 800), danach fallend. Der Wendepunkt (4 | 368) ist markiert; die drei Phasen sind nummeriert."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Cobb-Douglas-Produktionsfunktion",
+      "text": "x = a \\cdot r_1^{α} \\cdot r_2^{β}",
+      "variables": [
+        {
+          "symbol": "a",
+          "meaning": "Niveau (Technik)"
+        },
+        {
+          "symbol": "α, β",
+          "meaning": "Produktionselastizitäten, größer als 0"
+        }
+      ],
+      "explanation": "Die Inputs können sich gegenseitig **ersetzen** (substitutional): weniger Arbeit, dafür mehr Kapital – gleiche Menge. Die Kurven gleicher Menge heißen **Isoquanten**.",
+      "example": "$x = 10 \\cdot r_1^{0,5} \\cdot r_2^{0,5}$\n$x(4, 9) = 10 \\cdot 2 \\cdot 3 = 60$"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/cobb-douglas.svg",
+      "caption": "Isoquanten: Jede Kurve verbindet die Kombinationen mit gleicher Menge. Je weiter außen, desto mehr Output.",
+      "alt": "r1-r2-Diagramm mit drei fallenden, gebogenen Kurven für x = 40, 60 und 80; der Punkt (4 | 9) liegt auf der Kurve x = 60."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Limitationale Produktionsfunktion",
+      "text": "x = min(\\frac{r_1}{a_1}, \\frac{r_2}{a_2})",
+      "variables": [
+        {
+          "symbol": "a_1, a_2",
+          "meaning": "Bedarf je Stück (Produktionskoeffizienten)"
+        }
+      ],
+      "explanation": "Die Inputs müssen in einem **festen Verhältnis** eingesetzt werden – der knappste Input bestimmt die Menge. Mehr von nur einem Input bringt nichts.",
+      "example": "Fahrrad: 1 Rahmen, 2 Räder: $x = min(\\frac{r_1}{1}, \\frac{r_2}{2})$\n10 Rahmen, 16 Räder: $x = min(10, 8) = 8$ – 2 Rahmen bleiben übrig."
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/limitational.svg",
+      "caption": "Die Isoquanten sind rechte Winkel; effizient sind nur die Ecken auf der grünen Linie r₂ = 2 · r₁.",
+      "alt": "r1-r2-Diagramm mit zwei L-förmigen Isoquanten für x = 4 und x = 8, deren Ecken auf einer gestrichelten Geraden liegen; der Punkt (10 | 16) liegt rechts von der Ecke."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Aufgaben",
+      "level": 2
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 1.** Wie viel Output liefert die Typ-A-Funktion $x = −r^3 + 12r^2 + 60r$ bei r = 5?"
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "$x(5) = −125 + 300 + 300 = 475$ Stück"
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 2.** Berechne $x = 10 \\cdot r_1^{0,5} \\cdot r_2^{0,5}$ für $r_1 = 16$ und $r_2 = 4$."
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "$10 \\cdot \\sqrt{16} \\cdot \\sqrt{4} = 10 \\cdot 4 \\cdot 2 = 80$ Stück"
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 3.** Ein Fahrrad braucht 1 Rahmen und 2 Räder. Wie viele Fahrräder entstehen aus 12 Rahmen und 20 Rädern?"
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "$x = min(\\frac{12}{1}, \\frac{20}{2}) = min(12, 10) = 10$ Fahrräder – 2 Rahmen bleiben übrig, die Räder sind der Engpass."
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 4.** A (3 | 5) und B (3 | 7) liefern beide 50 Stück. Welche Kombination ist ineffizient?"
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "B: gleich viel $r_1$, aber mehr $r_2$ für dieselbe Menge."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Karteikarten",
+      "level": 2
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Was beschreibt eine Produktionsfunktion?",
+      "back": "Die Beziehung zwischen Inputmengen $r_1, r_2, \\dots$ und der Outputmenge x."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Wann ist eine Inputkombination effizient?",
+      "back": "Wenn man für dieselbe Menge von keinem Input weniger nehmen kann."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Typ A (ertragsgesetzlich)?",
+      "back": "S-förmig: Ertragszuwachs erst steigend, dann fallend; nach dem Maximum sinkt der Output."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Cobb-Douglas?",
+      "back": "$x = a \\cdot r_1^{α} \\cdot r_2^{β}$ – Inputs ersetzen sich gegenseitig (substitutional)."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Limitational?",
+      "back": "$x = min(\\frac{r_1}{a_1}, \\frac{r_2}{a_2})$ – festes Verhältnis, der knappste Input begrenzt."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Quiz",
+      "level": 2
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Bei welcher Produktionsfunktion bringt mehr von nur einem Input nichts?",
+      "options": [
+        {
+          "text": "bei jeder",
+          "correct": false
+        },
+        {
+          "text": "Cobb-Douglas",
+          "correct": false
+        },
+        {
+          "text": "Typ A",
+          "correct": false
+        },
+        {
+          "text": "limitational",
+          "correct": true
+        }
+      ],
+      "explanation": "Limitational: Die Inputs sind an ein festes Verhältnis gebunden – der Engpass bestimmt die Menge."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Was ist $x = 10 \\cdot r_1^{0,5} \\cdot r_2^{0,5}$ für $r_1 = 1$ und $r_2 = 25$?",
+      "options": [
+        {
+          "text": "50",
+          "correct": true
+        },
+        {
+          "text": "250",
+          "correct": false
+        },
+        {
+          "text": "26",
+          "correct": false
+        },
+        {
+          "text": "100",
+          "correct": false
+        }
+      ],
+      "explanation": "$10 \\cdot 1 \\cdot 5 = 50$"
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Wo liegt bei $x = −r^3 + 12r^2 + 60r$ das Maximum?",
+      "options": [
+        {
+          "text": "bei r = 10 mit x = 800",
+          "correct": true
+        },
+        {
+          "text": "es gibt keins",
+          "correct": false
+        },
+        {
+          "text": "bei r = 12 mit x = 720",
+          "correct": false
+        },
+        {
+          "text": "bei r = 4 mit x = 368",
+          "correct": false
+        }
+      ],
+      "explanation": "Siehe Wertetabelle und Graph: bis r = 10 steigt x, danach sinkt es."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Zwei Kombinationen liefern dieselbe Menge: A (2 | 6) und B (3 | 6). Welche ist effizient?",
+      "options": [
+        {
+          "text": "B",
+          "correct": false
+        },
+        {
+          "text": "A",
+          "correct": true
+        },
+        {
+          "text": "beide",
+          "correct": false
+        },
+        {
+          "text": "keine",
+          "correct": false
+        }
+      ],
+      "explanation": "B braucht bei gleichem $r_2$ mehr $r_1$ – das ist Verschwendung."
+    }
+  ]
+}

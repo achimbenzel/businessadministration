@@ -1,6 +1,6 @@
 // Chapters (Kapitel) and their files.
 //   GET    /api/chapters?recent=n     recently changed chapters (for the start page)
-//   GET    /api/chapters/:id          chapter with blocks, its subject, semester and neighbours
+//   GET    /api/chapters/:id          chapter with blocks, its subject, semester, neighbours and number ("1.4")
 //   POST   /api/chapters              admin: { subjectId, title } → new draft
 //   PATCH  /api/chapters/:id          admin: { title, summary, status, lang, blocks, subjectId, baseRev }
 //   DELETE /api/chapters/:id          admin: into the trash (→ { trashId } for Undo)
@@ -15,7 +15,8 @@ import { DATA_DIR } from '../config.js';
 import { moveFile, sanitize, assertInside } from '../files.js';
 import { upload } from '../upload.js';
 import { normalizeChapter } from '../schema.js';
-import { chapterMeta, visibleChapters } from './catalog.js';
+import { chapterMeta, visibleChapters, nextOrder } from './catalog.js';
+import { mergeByOrder, numberItems } from '../../src/lib/numbering.js';
 
 const FIELDS = ['title', 'summary', 'status', 'lang', 'blocks', 'subjectId'];
 const byOrder = (a, b) => a.order - b.order || a.createdAt - b.createdAt;
@@ -47,7 +48,12 @@ export default function chaptersRouter() {
     const siblings = visible.filter((c) => c.subjectId === chapter.subjectId).sort(byOrder);
     const i = siblings.findIndex((c) => c.id === chapter.id);
     const nav = (c) => (c ? { id: c.id, title: c.title } : null);
-    res.json({ chapter, subject, semester, prev: nav(siblings[i - 1]), next: nav(siblings[i + 1]), position: i + 1, total: siblings.length });
+    const headings = db.headings.filter((h) => h.subjectId === chapter.subjectId);
+    const { number, heading } = numberItems(mergeByOrder(siblings, headings)).find((x) => x.kind !== 'heading' && x.id === chapter.id);
+    res.json({
+      chapter, subject, semester, prev: nav(siblings[i - 1]), next: nav(siblings[i + 1]),
+      position: i + 1, total: siblings.length, number, heading,
+    });
   });
 
   r.post('/api/chapters', requireAdmin, async (req, res) => {
@@ -55,7 +61,7 @@ export default function chaptersRouter() {
       const subjectId = req.body?.subjectId;
       if (!db.subjects.some((s) => s.id === subjectId)) throw new HttpError(400, 'bad_subject', 'Fach nicht gefunden.');
       const now = Date.now();
-      const order = Math.max(-1, ...db.chapters.filter((c) => c.subjectId === subjectId).map((c) => c.order)) + 1;
+      const order = nextOrder(db, subjectId);
       const c = normalizeChapter({
         title: req.body?.title, summary: req.body?.summary, subjectId, status: 'draft', order,
         blocks: [{ type: 'text', text: '' }], rev: 1, createdAt: now, updatedAt: now,
@@ -80,7 +86,7 @@ export default function chaptersRouter() {
       if (patch.subjectId !== undefined && patch.subjectId !== c.subjectId) {
         if (!db.subjects.some((s) => s.id === patch.subjectId)) throw new HttpError(400, 'bad_subject', 'Fach nicht gefunden.');
         // Moved to another subject: it goes to the end of that subject's list.
-        patch.order = Math.max(-1, ...db.chapters.filter((x) => x.subjectId === patch.subjectId).map((x) => x.order)) + 1;
+        patch.order = nextOrder(db, patch.subjectId);
       }
       Object.assign(c, normalizeChapter({ ...c, ...patch, id: c.id, rev: c.rev + 1, updatedAt: Date.now() }));
       return c;

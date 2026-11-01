@@ -69,11 +69,20 @@
 .chapter-link { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 12px; padding: 14px 4px 14px 14px; }
 .chapter-grip + .chapter-link { padding-left: 2px; }
 .chapter-num {
-  display: grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; border-radius: 9px;
+  display: grid; place-items: center; flex-shrink: 0; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 9px;
   font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums;
   background: rgba(var(--tint-rgb), .12); color: var(--tint);
 }
 .chapter-row.done .chapter-num { background: rgba(var(--ok-rgb), .14); color: var(--ok); }
+/* A heading (Überschrift) between the chapters: 1 Grundlagen → 1.1, 1.2 … */
+.chapter-heading { display: flex; align-items: center; gap: 4px; margin-top: 18px; border-radius: var(--radius); }
+.chapter-heading:first-child { margin-top: 0; }
+.chapter-heading h2 { flex: 1; min-width: 0; margin: 0; padding: 6px 4px; display: flex; align-items: baseline; gap: 10px; font-size: 18px; line-height: 1.3; }
+.chapter-heading-num { flex-shrink: 0; font-family: var(--font-mono); font-size: 14px; font-weight: 600; color: var(--tint); font-variant-numeric: tabular-nums; }
+.chapter-heading .chapter-grip { min-height: 36px; }
+.chapter-heading.sort-dragging { position: relative; z-index: 5; background: var(--surface); box-shadow: var(--shadow); opacity: .95; }
+.chapter-heading.sort-before { box-shadow: 0 -3px 0 var(--accent); }
+.chapter-heading.sort-after { box-shadow: 0 3px 0 var(--accent); }
 .chapter-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .chapter-text strong { font-size: 15px; line-height: 1.35; }
 .chapter-text small { font-size: 13px; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

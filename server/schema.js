@@ -10,14 +10,18 @@ import { list, time, str, line, isId, num } from './schema/base.js';
 import { normalizeSemester } from './schema/semesters.js';
 import { normalizeSubject } from './schema/subjects.js';
 import { normalizeChapter } from './schema/chapters.js';
+import { normalizeHeading } from './schema/headings.js';
 
 export * from './schema/semesters.js';
 export * from './schema/subjects.js';
 export * from './schema/chapters.js';
+export * from './schema/headings.js';
 
 export const SCHEMA_VERSION = 1;
 
-export const emptyDB = () => ({ schemaVersion: SCHEMA_VERSION, semesters: [], subjects: [], chapters: [], trash: [], contentImported: [], subjectsImported: [] });
+export const emptyDB = () => ({
+  schemaVersion: SCHEMA_VERSION, semesters: [], subjects: [], headings: [], chapters: [], trash: [], contentImported: [], subjectsImported: [], headingsImported: [],
+});
 
 // Content packs (content/…/chapter.json) that were imported once — see server/content.js.
 // version: the pack's version; rev: the chapter's revision right after the import —
@@ -45,12 +49,15 @@ export function normalizeDB(d) {
     schemaVersion: SCHEMA_VERSION,
     semesters: list(db.semesters, 50).map(normalizeSemester),
     subjects: list(db.subjects, 500).map(normalizeSubject),
+    headings: list(db.headings, 5000).map(normalizeHeading).filter((h) => h.subjectId),
     chapters: list(db.chapters, 10000).map(normalizeChapter),
     trash: list(db.trash, 10000).map(normalizeTrashEntry).filter((t) => t && t.id),
     contentImported: list(db.contentImported, 10000).map(normalizeImport).filter((x) => x.id),
     // Subjects that came with a content pack (content/<subject>/subject.json), added once.
     subjectsImported: list(db.subjectsImported, 1000)
       .map((x) => ({ id: isId(x?.id) ? x.id : '', at: time(x?.at), version: num(x?.version, 1, 1e6, 1) })).filter((x) => x.id),
+    // Headings that came with a content pack ("heading" in chapter.json), added once.
+    headingsImported: list(db.headingsImported, 5000).map((x) => ({ id: isId(x?.id) ? x.id : '', at: time(x?.at) })).filter((x) => x.id),
   };
 }
 

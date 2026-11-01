@@ -16,7 +16,7 @@ function render(nodes) {
         return (
           <span key={i} className="m-op">
             <span className="m-lim">{render(n.sup)}</span>
-            <span className="m-sym">{n.sym}</span>
+            <span className={n.sym === 'lim' ? 'm-sym m-word' : 'm-sym'}>{n.sym}</span>
             <span className="m-lim">{render(n.sub)}</span>
           </span>
         );

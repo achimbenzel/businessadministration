@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 380" width="620" height="380" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Kehrwert: 2 ist kleiner als 4, aber ein Halb ist größer als ein Viertel">
+<title>Kehrwert: 2 ist kleiner als 4, aber ein Halb ist größer als ein Viertel</title>
+<defs><marker id="arr-bg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#131316"/></marker><marker id="arr-text" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ececef"/></marker><marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a8a8b0"/></marker><marker id="arr-faint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6b75"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2ec5d3"/></marker><marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker><marker id="arr-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f472b6"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#a8a8b0" stroke-opacity="0.5" stroke-width="2"/></pattern></defs>
+<rect width="620" height="380" fill="#131316"/>
+<text x="24" y="40" font-size="26" fill="#ececef" text-anchor="start" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>2 &lt; 4</tspan></text>
+<line x1="44" y1="110" x2="562" y2="110" stroke="#a8a8b0" stroke-width="2" marker-end="url(#arr-muted)"/>
+<line x1="60" y1="103" x2="60" y2="117" stroke="#a8a8b0" stroke-width="2"/>
+<text x="60" y="140" font-size="16" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>0</tspan></text>
+<line x1="156" y1="103" x2="156" y2="117" stroke="#a8a8b0" stroke-width="2"/>
+<text x="156" y="140" font-size="16" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>1</tspan></text>
+<line x1="252" y1="103" x2="252" y2="117" stroke="#a8a8b0" stroke-width="2"/>
+<text x="252" y="140" font-size="16" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>2</tspan></text>
+<line x1="348" y1="103" x2="348" y2="117" stroke="#a8a8b0" stroke-width="2"/>
+<text x="348" y="140" font-size="16" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>3</tspan></text>
+<line x1="444" y1="103" x2="444" y2="117" stroke="#a8a8b0" stroke-width="2"/>
+<text x="444" y="140" font-size="16" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>4</tspan></text>
+<line x1="540" y1="103" x2="540" y2="117" stroke="#a8a8b0" stroke-width="2"/>
+<text x="540" y="140" font-size="16" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>5</tspan></text>
+<circle cx="252" cy="110" r="9" fill="#2ec5d3" stroke="#131316" stroke-width="2"/>
+<circle cx="444" cy="110" r="9" fill="#a78bfa" stroke="#131316" stroke-width="2"/>
+<text x="252" y="86" font-size="20" fill="#2ec5d3" text-anchor="middle" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>2</tspan></text>
+<text x="444" y="86" font-size="20" fill="#a78bfa" text-anchor="middle" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>4</tspan></text>
+<line x1="252" y1="122" x2="300" y2="224" stroke="#2ec5d3" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#arr-teal)"/>
+<line x1="444" y1="122" x2="180" y2="224" stroke="#a78bfa" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#arr-violet)"/>
+<text x="372" y="196" font-size="19" fill="#fbbf24" text-anchor="start" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Kehrwert: 1 durch …</tspan></text>
+<line x1="44" y1="270" x2="562" y2="270" stroke="#a8a8b0" stroke-width="2" marker-end="url(#arr-muted)"/>
+<line x1="60" y1="263" x2="60" y2="277" stroke="#a8a8b0" stroke-width="2"/>
+<text x="60" y="300" font-size="16" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>0</tspan></text>
+<line x1="180" y1="263" x2="180" y2="277" stroke="#a8a8b0" stroke-width="2"/>
+<text x="180" y="300" font-size="16" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>1/4</tspan></text>
+<line x1="300" y1="263" x2="300" y2="277" stroke="#a8a8b0" stroke-width="2"/>
+<text x="300" y="300" font-size="16" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>1/2</tspan></text>
+<line x1="420" y1="263" x2="420" y2="277" stroke="#a8a8b0" stroke-width="2"/>
+<text x="420" y="300" font-size="16" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>3/4</tspan></text>
+<line x1="540" y1="263" x2="540" y2="277" stroke="#a8a8b0" stroke-width="2"/>
+<text x="540" y="300" font-size="16" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>1</tspan></text>
+<circle cx="300" cy="270" r="9" fill="#2ec5d3" stroke="#131316" stroke-width="2"/>
+<circle cx="180" cy="270" r="9" fill="#a78bfa" stroke="#131316" stroke-width="2"/>
+<text x="300" y="246" font-size="20" fill="#2ec5d3" text-anchor="middle" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>1/2</tspan></text>
+<text x="180" y="246" font-size="20" fill="#a78bfa" text-anchor="middle" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>1/4</tspan></text>
+<text x="24" y="350" font-size="26" fill="#ececef" text-anchor="start" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>1/2 > 1/4</tspan></text>
+<text x="596" y="350" font-size="17" fill="#a8a8b0" text-anchor="end" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Reihenfolge dreht sich → Zeichen umdrehen</tspan></text>
+</svg>

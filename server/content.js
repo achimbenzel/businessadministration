@@ -3,7 +3,7 @@
  * in the repository and arrives with a `git pull`:
  *
  *   content/<subject>/subject.json             { id, version, semesterId, title, short, icon, color, description } (optional)
- *   content/<subject>/<chapter>/chapter.json   { id, version, subjectId, lang, title, summary, status, position | after, blocks }
+ *   content/<subject>/<chapter>/chapter.json   { id, version, subjectId, lang, title, summary, status, position | after, heading, blocks }
  *   content/<subject>/<chapter>/img/…          pictures, referenced as { type: 'image', file: 'img/x.svg' }
  *                                              (on slides: { slides: [{ …, file: 'img/x.svg' }] })
  *
@@ -18,6 +18,10 @@
  * end of its semester. A higher `version` updates title, short name, icon,
  * colour and description, but only if nobody has edited the subject in the
  * app since; deleted or edited, it stays that way.
+ *
+ * "heading": { id, title } in a chapter.json puts a heading (Überschrift)
+ * directly above that chapter — once; renamed, moved or deleted in the app,
+ * it stays that way.
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -26,9 +30,16 @@ import path from 'node:path';
 import { nanoid } from 'nanoid';
 import { CONTENT_DIR, DATA_DIR } from './config.js';
 import { mutateDB, readDB } from './db.js';
-import { normalizeChapter, normalizeSubject, chapterFiles } from './schema.js';
+import { normalizeChapter, normalizeSubject, normalizeHeading, chapterFiles } from './schema.js';
 import { isId } from './schema/base.js';
 import { assertInside, sanitize, safeRm } from './files.js';
+
+const byOrder = (a, b) => a.order - b.order || a.createdAt - b.createdAt;
+// A subject's chapters and headings — they share one order.
+const subjectItems = (d, subjectId) => [
+  ...d.chapters.filter((c) => c.subjectId === subjectId),
+  ...d.headings.filter((h) => h.subjectId === subjectId),
+];
 
 /** Every chapter.json up to three folders deep, sorted by path (01-…, 02-…). */
 export async function findPacks(dir = CONTENT_DIR) {
@@ -154,16 +165,18 @@ export async function importContentSubjects(dir = CONTENT_DIR) {
 }
 
 /**
- * Import new subjects and packs and apply new versions.
- * Returns what happened: [{ id, action: 'subject' | 'imported' | 'updated' | 'draft' }].
+ * Import new subjects and packs, apply new versions and add pack headings.
+ * Returns what happened: [{ id, action: 'subject' | 'subjectUpdated' | 'imported' | 'updated' | 'draft' | 'heading' }].
  */
 export async function importContentPacks(dir = CONTENT_DIR) {
   const report = await importContentSubjects(dir);
+  const withHeading = [];
   for (const { file, dir: packDir } of await findPacks(dir)) {
     const where = path.relative(process.cwd(), file);
     try {
       const pack = JSON.parse(await fsp.readFile(file, 'utf8'));
       if (!isId(pack.id)) throw new Error('"id" fehlt oder ist ungültig (6–40 Zeichen: a–z, 0–9, _ und -)');
+      if (pack.heading) withHeading.push({ pack, where });
       const version = Number.isInteger(pack.version) && pack.version > 0 ? pack.version : 1;
       const db = await readDB();
       const record = db.contentImported.find((x) => x.id === pack.id);
@@ -182,14 +195,14 @@ export async function importContentPacks(dir = CONTENT_DIR) {
         await mutateDB((d) => {
           const now = Date.now();
           if (!exists) {
-            const siblings = d.chapters.filter((c) => c.subjectId === pack.subjectId);
-            let order = Math.max(-1, ...siblings.map((c) => c.order)) + 1;
-            const ref = pack.after && siblings.find((c) => c.id === pack.after);
+            const items = subjectItems(d, pack.subjectId);
+            let order = Math.max(-1, ...items.map((c) => c.order)) + 1;
+            const ref = pack.after && d.chapters.find((c) => c.subjectId === pack.subjectId && c.id === pack.after);
             if (pack.position === 'first') {
-              for (const c of siblings) c.order += 1;
+              for (const c of items) c.order += 1;
               order = 0;
             } else if (ref) { // right after another chapter
-              for (const c of siblings) if (c.order > ref.order) c.order += 1;
+              for (const c of items) if (c.order > ref.order) c.order += 1;
               order = ref.order + 1;
             }
             d.chapters.push(normalizeChapter({ id: pack.id, subjectId: pack.subjectId, ...fromPack(pack, blocks), order, rev: 1, createdAt: now, updatedAt: now }));
@@ -231,7 +244,7 @@ export async function importContentPacks(dir = CONTENT_DIR) {
       await mutateDB((d) => {
         const now = Date.now();
         const original = d.chapters.find((x) => x.id === pack.id);
-        for (const c of d.chapters) if (c.subjectId === original.subjectId && c.order > original.order) c.order += 1;
+        for (const c of subjectItems(d, original.subjectId)) if (c.order > original.order) c.order += 1;
         d.chapters.push(normalizeChapter({
           id: copyId, subjectId: original.subjectId, ...fromPack(pack, blocks), status: 'draft',
           order: original.order + 1, rev: 1, createdAt: now, updatedAt: now,
@@ -242,6 +255,40 @@ export async function importContentPacks(dir = CONTENT_DIR) {
       report.push({ id: copyId, action: 'draft' });
     } catch (err) {
       console.warn(`  Inhaltspaket ${where} konnte nicht importiert werden: ${err.message}`);
+    }
+  }
+  report.push(...await importHeadings(withHeading));
+  return report;
+}
+
+/** "heading" in a chapter.json: a heading directly above that chapter, added once. */
+async function importHeadings(packs) {
+  const report = [];
+  for (const { pack, where } of packs) {
+    try {
+      const h = pack.heading;
+      if (!isId(h?.id) || typeof h.title !== 'string' || !h.title.trim()) {
+        throw new Error('"heading" braucht "id" (6–40 Zeichen: a–z, 0–9, _ und -) und "title"');
+      }
+      const db = await readDB();
+      if (db.headingsImported.some((x) => x.id === h.id)) continue;
+      // The chapter isn't there (deleted, or skipped above): try again at the next start.
+      if (!db.chapters.some((c) => c.id === pack.id)) continue;
+      const added = await mutateDB((d) => {
+        const now = Date.now();
+        d.headingsImported.push({ id: h.id, at: now });
+        if (d.headings.some((x) => x.id === h.id)) return false;
+        const chapter = d.chapters.find((c) => c.id === pack.id);
+        const heading = normalizeHeading({ id: h.id, subjectId: chapter.subjectId, title: h.title, createdAt: now, updatedAt: now });
+        const items = subjectItems(d, chapter.subjectId).sort(byOrder);
+        items.splice(items.indexOf(chapter), 0, heading);
+        items.forEach((x, i) => { x.order = i; });
+        d.headings.push(heading);
+        return true;
+      });
+      if (added) report.push({ id: h.id, action: 'heading' });
+    } catch (err) {
+      console.warn(`  Inhaltspaket ${where}: Überschrift nicht angelegt – ${err.message}`);
     }
   }
   return report;

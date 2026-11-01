@@ -64,6 +64,9 @@ export const api = {
   updateSubject: (id, patch) => request(`/api/subjects/${enc(id)}`, { method: 'PATCH', json: patch }).then((d) => d.subject),
   deleteSubject: (id) => request(`/api/subjects/${enc(id)}`, { method: 'DELETE' }),
   orderChapters: (subjectId, ids) => request(`/api/subjects/${enc(subjectId)}/order`, { method: 'POST', json: { ids } }),
+  createHeading: (subjectId, title) => request(`/api/subjects/${enc(subjectId)}/headings`, { method: 'POST', json: { title } }).then((d) => d.heading),
+  updateHeading: (id, title) => request(`/api/headings/${enc(id)}`, { method: 'PATCH', json: { title } }).then((d) => d.heading),
+  deleteHeading: (id) => request(`/api/headings/${enc(id)}`, { method: 'DELETE' }),
 
   // Chapters
   recentChapters: (n = 6) => request(`/api/chapters?recent=${n}`).then((d) => d.chapters),
