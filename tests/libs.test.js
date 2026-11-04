@@ -171,12 +171,14 @@ test('chapter sections: explicit tab, type default, headings follow the next blo
     { id: 'c1', type: 'flashcard', front: 'c', back: 'd' },
     { id: 'v1', type: 'divider' },
   ];
+  // A block from the former overview tab opens the first section: Interaktiv here.
   assert.deepEqual(resolveSections(blocks),
-    ['terms', 'terms', 'theory', 'formulas', 'formulas', 'overview', 'theory', 'interactive', 'practice', 'practice', 'practice', 'theory']);
+    ['terms', 'terms', 'theory', 'formulas', 'formulas', 'interactive', 'theory', 'interactive', 'practice', 'practice', 'practice', 'theory']);
 
   const s = buildSections(blocks, { lang: 'de' });
   assert.equal(s.tabbed, true);
-  assert.deepEqual(s.list.map((x) => x.key), ['overview', 'terms', 'formulas', 'theory', 'interactive', 'practice']);
+  assert.deepEqual(s.list.map((x) => x.key), ['interactive', 'terms', 'formulas', 'theory', 'practice'], 'no overview; Interaktiv first');
+  assert.deepEqual(s.list[0].blocks.map((b) => b.id), ['t1', 's1']);
   assert.equal(s.of.get('d2'), 'theory');
   const terms = s.list.find((x) => x.key === 'terms');
   assert.deepEqual(terms.items.map((i) => i.title), ['Begriffe', 'Nachfrage']); // markup stripped
@@ -189,14 +191,17 @@ test('chapter sections: explicit tab, type default, headings follow the next blo
   assert.equal(s.list.find((x) => x.key === 'interactive').items[0].title, 'Angebot & Nachfrage');
   assert.equal(sectionLabel('practice', 'en'), 'Practice');
 
-  // One section only (plus dividers): not split into tabs, no overview added.
+  // One section only (plus dividers): not split into tabs.
   const plain = buildSections([{ id: 'a', type: 'text', text: 'x' }, { id: 'b', type: 'divider' }, { id: 'c', type: 'heading', text: 'y' }]);
   assert.equal(plain.tabbed, false);
   assert.deepEqual(plain.list.map((x) => x.key), ['theory']);
-  // Two content sections: tabbed, with an (empty) overview tab in front.
+  // Two sections: tabbed, without an extra tab in front.
   const two = buildSections([{ id: 'a', type: 'text', text: 'x' }, { id: 'b', type: 'quiz', question: 'q' }], { lang: 'en' });
-  assert.deepEqual(two.list.map((x) => [x.key, x.blocks.length]), [['overview', 0], ['theory', 1], ['practice', 1]]);
-  assert.equal(two.list[0].label, 'Overview');
+  assert.deepEqual(two.list.map((x) => [x.key, x.blocks.length]), [['theory', 1], ['practice', 1]]);
+  assert.equal(two.list[0].label, 'Theory');
+  // An intro without a demo goes to the first section there is (here Begriffe).
+  const intro = buildSections([{ id: 'i', type: 'text', text: 'Intro', tab: 'overview' }, { id: 'd', type: 'definition', term: 't', text: 'x' }, { id: 'q', type: 'quiz', question: 'q' }]);
+  assert.deepEqual(intro.list.map((x) => [x.key, x.blocks.map((b) => b.id)]), [['terms', ['i', 'd']], ['practice', ['q']]]);
 });
 
 test('formula syntax: exponents, indices, Σ / Π with limits, fractions, roots', () => {
@@ -229,7 +234,8 @@ test('chapter sections: slide decks get their own "Folien" section, counted by s
     { id: 'q', type: 'quiz', question: 'q' },
   ];
   const s = buildSections(blocks, { lang: 'de' });
-  assert.deepEqual(s.list.map((x) => x.key), ['overview', 'slides', 'practice']);
+  assert.deepEqual(s.list.map((x) => x.key), ['slides', 'practice']);
+  assert.equal(s.of.get('o'), 'slides', 'the intro opens the slides section');
   const slides = s.list.find((x) => x.key === 'slides');
   assert.equal(slides.count, 3);
   assert.deepEqual(slides.items.map((i) => [i.kind, i.title]), [['slides', 'Potenzgesetze · 3 Folien']]);

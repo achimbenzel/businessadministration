@@ -108,8 +108,8 @@ die Seite bietet „Neu laden“ an – nichts wird still überschrieben.
   `/impressum`, `/datenschutz`. Ohne Session kennt die Login-Schranke nur die beiden
   Rechtstexte – jede andere Adresse zeigt den Login (und bleibt danach erhalten).
 - **`lib/chapterTabs.js`:** teilt die Bausteine eines Kapitels in Abschnitte
-  (Übersicht, Begriffe, Formeln, Theorie, Interaktiv, Übungen) und liefert die
-  Einträge für Inhaltsverzeichnis und Übersichtskarten; die Oberfläche dazu steckt in
+  (Interaktiv, Folien, Begriffe, Formeln, Theorie, Übungen) und liefert die
+  Einträge für das Inhaltsverzeichnis; die Oberfläche dazu steckt in
   `components/chapter/ChapterSections.jsx`. Die Top-Bar setzt `data-mbar="hidden"`
   am `<html>`, solange sie weggescrollt ist – die klebende Reiterleiste rückt dann nach oben.
 - **`lib/autosave.js`:** entprellt speichern, aber nie verlieren – ausstehende

@@ -118,7 +118,8 @@ export default function BlockEditor({ blocks, chapterId, onChange, lang = 'de', 
                 <span className="ed-bar-space" />
                 <label className={`ed-sec ${b.tab ? '' : 'auto'}`} style={{ '--sc': `var(--c-${sectionOf(sec).color})` }} title="Abschnitt (Reiter) dieses Bausteins">
                   <span className="ed-sec-dot" aria-hidden="true" />
-                  <select value={b.tab || ''} aria-label="Abschnitt" onChange={(e) => patch(b.id, { tab: e.target.value })}>
+                  {/* "overview" was a section once; such blocks open the first section now (Auto). */}
+                  <select value={b.tab === 'overview' ? '' : b.tab || ''} aria-label="Abschnitt" onChange={(e) => patch(b.id, { tab: e.target.value })}>
                     <option value="">Auto · {sectionOf(sec).label.de}</option>
                     {SECTIONS.map((x) => <option key={x.key} value={x.key}>{x.label.de}</option>)}
                   </select>

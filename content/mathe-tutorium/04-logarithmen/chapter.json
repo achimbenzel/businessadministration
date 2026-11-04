@@ -1,6 +1,6 @@
 {
   "id": "mathe-04-logarithmen",
-  "version": 1,
+  "version": 2,
   "subjectId": "mathe-tutorium",
   "lang": "de",
   "after": "mathe-03-binomische-formeln",
@@ -10,19 +10,19 @@
   "blocks": [
     {
       "type": "text",
-      "tab": "overview",
+      "tab": "terms",
       "text": "Der Logarithmus beantwortet die Frage: **Mit welcher Hochzahl** muss ich die Basis potenzieren, um die Zahl zu erhalten? Er ist die Umkehrung der Potenz: $log_2(8) = 3$, weil $2^3 = 8$."
     },
     {
       "type": "formula",
-      "tab": "overview",
+      "tab": "formulas",
       "title": "Die 3 Rechenregeln auf einen Blick",
       "text": "1   log(a \\cdot b) = log(a) + log(b)\n2   log(\\frac{a}{b}) = log(a) − log(b)\n3   log(a^r) = r \\cdot log(a)",
       "variables": []
     },
     {
       "type": "text",
-      "tab": "overview",
+      "tab": "formulas",
       "text": "Die Regeln gelten für jede Basis – für log genauso wie für ln."
     },
     {

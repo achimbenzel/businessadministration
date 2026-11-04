@@ -1,6 +1,6 @@
 {
   "id": "accounting-01-grundlagen",
-  "version": 1,
+  "version": 2,
   "subjectId": "accounting",
   "lang": "de",
   "position": "first",
@@ -10,12 +10,12 @@
   "blocks": [
     {
       "type": "text",
-      "tab": "overview",
+      "tab": "terms",
       "text": "Die **Buchführung** hält alle Geschäftsfälle eines Unternehmens lückenlos und nachprüfbar fest – auf Grundlage von **Belegen**. In Deutschland regeln das vor allem das **Handelsgesetzbuch (HGB)** und für die Steuer die **Abgabenordnung (AO)**. Am Ende jedes Geschäftsjahres steht der **Jahresabschluss** mit Bilanz und Gewinn- und Verlustrechnung."
     },
     {
       "type": "table",
-      "tab": "overview",
+      "tab": "terms",
       "header": true,
       "rows": [
         [

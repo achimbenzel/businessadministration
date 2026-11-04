@@ -1,17 +1,18 @@
-// A chapter's sections: Übersicht, Folien, Begriffe, Formeln, Theorie,
-// Interaktiv, Übungen. Each block may name its section (`tab`); blocks without one are
-// placed by their type, and headings / dividers go with the block after them.
+// A chapter's sections, in tab order: Interaktiv (first, when there is a demo),
+// Folien, Begriffe, Formeln, Theorie, Übungen. Each block may name its section
+// (`tab`); blocks without one are placed by their type, and headings / dividers
+// go with the block after them. There is no overview tab: blocks once marked
+// `overview` open the chapter's first section.
 // Pure functions — the chapter page and the tests use them alike.
 import { stripInline } from './inline.js';
 import { isEmptyBlock } from './blocks.js';
 
 export const SECTIONS = [
-  { key: 'overview', color: 'blue', label: { de: 'Übersicht', en: 'Overview' } },
+  { key: 'interactive', color: 'orange', label: { de: 'Interaktiv', en: 'Interactive' } },
   { key: 'slides', color: 'amber', label: { de: 'Folien', en: 'Slides' } },
   { key: 'terms', color: 'violet', label: { de: 'Begriffe', en: 'Key terms' } },
   { key: 'formulas', color: 'teal', label: { de: 'Formeln', en: 'Formulas' } },
   { key: 'theory', color: 'green', label: { de: 'Theorie', en: 'Theory' } },
-  { key: 'interactive', color: 'orange', label: { de: 'Interaktiv', en: 'Interactive' } },
   { key: 'practice', color: 'pink', label: { de: 'Übungen', en: 'Practice' } },
 ];
 export const SECTION_KEYS = SECTIONS.map((s) => s.key);
@@ -30,18 +31,22 @@ const BY_TYPE = {
 };
 const FOLLOWS_NEXT = new Set(['heading', 'divider']);
 
+const INTRO = 'overview'; // the former overview tab: now the start of the first section
+
 /** The section of every block (same order as `blocks`). */
 export function resolveSections(blocks) {
   const out = new Array(blocks.length);
   let next = 'theory';
   for (let i = blocks.length - 1; i >= 0; i -= 1) {
     const b = blocks[i];
-    if (SECTION_KEYS.includes(b.tab)) out[i] = b.tab;
+    if (SECTION_KEYS.includes(b.tab) || b.tab === INTRO) out[i] = b.tab;
     else if (FOLLOWS_NEXT.has(b.type)) out[i] = next;
     else out[i] = BY_TYPE[b.type] || 'theory';
     next = out[i];
   }
-  return out;
+  const present = new Set(out);
+  const first = SECTION_KEYS.find((k) => present.has(k)) || 'theory';
+  return out.map((k) => (k === INTRO ? first : k));
 }
 
 const firstLine = (s) => String(s || '').split('\n').find((l) => l.trim()) || '';
@@ -130,11 +135,5 @@ export function buildSections(blocks, { lang = 'de', includeEmpty = false } = {}
       return { key: s.key, color: s.color, label: s.label[lang] || s.label.de, blocks: bs, items, count: countOf(s.key, bs, items) };
     })
     .filter((s) => s.blocks.some((b) => b.type !== 'divider'));
-  const content = list.filter((s) => s.key !== 'overview');
-  const tabbed = content.length >= 2;
-  // The overview tab is always there once a chapter is split up — it's the map.
-  if (tabbed && !list.some((s) => s.key === 'overview')) {
-    list.unshift({ key: 'overview', color: 'blue', label: sectionLabel('overview', lang), blocks: [], items: [], count: 0 });
-  }
-  return { list, of, tabbed };
+  return { list, of, tabbed: list.length >= 2 };
 }

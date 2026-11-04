@@ -1,6 +1,6 @@
 {
   "id": "mathe-02-potenzgesetze",
-  "version": 2,
+  "version": 3,
   "subjectId": "mathe-tutorium",
   "lang": "de",
   "after": "mathe-01-summen-produkt",
@@ -10,19 +10,19 @@
   "blocks": [
     {
       "type": "text",
-      "tab": "overview",
+      "tab": "terms",
       "text": "Mit den sechs Potenzgesetzen lassen sich Ausdrücke mit Hochzahlen schnell vereinfachen. Vor jeder Umformung prüfen: **gleiche Basis** (Regeln 1–3) oder **gleicher Exponent** (Regeln 4–5)?"
     },
     {
       "type": "formula",
-      "tab": "overview",
+      "tab": "formulas",
       "title": "Die 6 Regeln auf einen Blick",
       "text": "1   a^{x+y} = a^x \\cdot a^y\n2   a^{x−y} = \\frac{a^x}{a^y}\n3   (a^x)^y = a^{x \\cdot y}\n4   a^x \\cdot b^x = (a \\cdot b)^x\n5   \\frac{a^x}{b^x} = (\\frac{a}{b})^x\n6   a^0 = 1,  a^{−x} = \\frac{1}{a^x}",
       "variables": []
     },
     {
       "type": "callout",
-      "tab": "overview",
+      "tab": "formulas",
       "variant": "tip",
       "title": "Merkhilfe",
       "text": "- Multiplizieren (gleiche Basis) → Exponenten **addieren**\n- Dividieren (gleiche Basis) → Exponenten **subtrahieren**\n- Potenz hoch Zahl → Exponenten **multiplizieren**"

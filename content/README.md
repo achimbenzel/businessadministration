@@ -41,7 +41,7 @@ content/
   "title": "…",
   "summary": "…",
   "blocks": [
-    { "type": "text", "tab": "overview", "text": "**fett**, *kursiv* …" },
+    { "type": "text", "tab": "theory", "text": "**fett**, *kursiv* …" },
     { "type": "definition", "tab": "terms", "term": "Konsumentenrente", "termEn": "consumer surplus (CS)", "text": "…", "textEn": "…" },
     { "type": "formula", "tab": "formulas", "title": "…", "text": "CS = ½ · (P_max − P∗) · Q∗", "variables": [{ "symbol": "CS", "meaning": "…" }], "explanation": "…", "example": "…", "analogy": "…" },
     { "type": "image", "tab": "theory", "file": "img/market-equilibrium.svg", "caption": "…", "alt": "…" },
@@ -66,8 +66,9 @@ content/
 - `blocks` – Bausteine wie in [docs/bausteine.md](../docs/bausteine.md). Bilder und Dateien
   verweisen mit `file` auf eine Datei im Paket (`image`: `file`, `files`: `items[].file`,
   Folien: `slides[].file`).
-  `tab` legt den Abschnitt fest (`overview`, `terms`, `formulas`, `theory`, `interactive`,
-  `practice`); ohne `tab` gilt der Standard nach Typ.
+  `tab` legt den Abschnitt fest (`interactive`, `slides`, `terms`, `formulas`, `theory`,
+  `practice`); ohne `tab` gilt der Standard nach Typ. Die Einleitung kommt oben in den ersten
+  Abschnitt (einen Übersichts-Reiter gibt es nicht; Interaktiv steht vorn, wenn es eine Demo gibt).
 
 Ein Paket mit unbekanntem Fach wird übersprungen (mit Hinweis in der Konsole) und
 beim nächsten Start erneut versucht. `CONTENT_DIR=off` schaltet den Import ab.

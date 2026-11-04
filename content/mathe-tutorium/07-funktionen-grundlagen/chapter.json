@@ -1,6 +1,6 @@
 {
   "id": "mathe-funktionen-grundlagen",
-  "version": 1,
+  "version": 2,
   "subjectId": "mathe-tutorium",
   "lang": "de",
   "after": "mathe-06-gleichungen",
@@ -14,12 +14,12 @@
   "blocks": [
     {
       "type": "text",
-      "tab": "overview",
+      "tab": "terms",
       "text": "Eine **Funktion** ordnet jedem x genau ein y zu: $y = f(x)$. Ihr **Graph** zeigt das als Kurve – fast alles in diesem Kapitel sieht man direkt am Graphen."
     },
     {
       "type": "table",
-      "tab": "overview",
+      "tab": "formulas",
       "header": true,
       "rows": [
         [

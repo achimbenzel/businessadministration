@@ -180,8 +180,9 @@ test('admin on the desktop: create a chapter, add blocks, publish', async () => 
 
   // Read mode: split into sections, with the contents column next to the text.
   await page.click('button[role=tab]:has-text("Ansehen")');
-  await page.waitForSelector('.ch-ov-card');
-  assert.deepEqual(await page.locator('.ch-tab > span:first-of-type').allTextContents(), ['Übersicht', 'Begriffe', 'Theorie', 'Übungen']);
+  await page.waitForSelector('.ch-tabs');
+  assert.deepEqual(await page.locator('.ch-tab > span:first-of-type').allTextContents(), ['Begriffe', 'Theorie', 'Übungen'], 'no overview tab');
+  assert.equal(await page.locator('.ch-ov-card').count(), 0);
   await page.click('.ch-toc-head:has-text("Theorie")');
   await page.waitForSelector('.blocks strong:has-text("Deckungsbeitragsrechnung")');
   assert.match(page.url(), /tab=theory/);
@@ -211,9 +212,8 @@ test('viewer on the phone: read, quiz, flashcards, search', async () => {
   await page.goto(`${srv.base}/kapitel/${c.id}`);
   await page.waitForSelector('.ch-tabs');
   assert.equal(await page.locator('.admin-bar').count(), 0, 'no admin bar for viewers');
-  // Overview first: one card per section. The table lives in "Theorie".
-  assert.equal(await page.locator('.ch-ov-card').count(), 2);
-  await page.click('.ch-ov-card:has-text("Theorie")');
+  // No overview: the chapter opens on its first section, "Theorie", where the table lives.
+  assert.deepEqual(await page.locator('.ch-tab > span:first-of-type').allTextContents(), ['Theorie', 'Übungen']);
   await page.waitForSelector('.blk-table');
   assert.ok(await sideways(page) <= 1, 'chapter page scrolls sideways (table must scroll inside its box)');
   // The contents sheet jumps to the quiz in "Übungen".
@@ -299,11 +299,17 @@ test('bookkeeping trainer: book a transaction, name the change, the balance shee
   const c = (await admin('/api/chapters', { method: 'POST', json: { subjectId: 'accounting', title: 'Buchen üben' } })).data.chapter;
   await admin(`/api/chapters/${c.id}`, {
     method: 'PATCH',
-    json: { status: 'published', blocks: [{ type: 'ledger', title: 'Trainer', focus: 'konten' }, { type: 'ledger', focus: 'bilanz' }] },
+    json: { status: 'published', blocks: [
+      { type: 'definition', term: 'Soll', text: 'Die linke Seite eines Kontos.' },
+      { type: 'ledger', title: 'Trainer', focus: 'konten' }, { type: 'ledger', focus: 'bilanz' },
+    ] },
   });
   const { ctx, page } = await open(PHONE);
   await login(page, 'User', PASSWORDS.user);
   await page.goto(`${srv.base}/kapitel/${c.id}`);
+  // Something interactive: "Interaktiv" is the first tab, and the chapter opens there.
+  await page.waitForSelector('.ch-tabs');
+  assert.deepEqual(await page.locator('.ch-tab > span:first-of-type').allTextContents(), ['Interaktiv', 'Begriffe']);
   const [trainer, balance] = [page.locator('.lg').nth(0), page.locator('.lg').nth(1)];
   await trainer.waitFor();
   // Amounts come with a no-break space before the € sign.

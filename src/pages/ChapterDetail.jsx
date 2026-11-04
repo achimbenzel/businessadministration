@@ -1,7 +1,7 @@
 // A chapter: read it (everyone) or edit it in place (admin, ?bearbeiten=1).
 // Edits save themselves while typing — there's no save button.
 // Chapters with content in several sections (Begriffe, Formeln, …) are read
-// tab by tab (?tab=formulas) with an overview first and a contents list.
+// tab by tab (?tab=formulas) – Interaktiv first, when there is a demo – with a contents list.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
@@ -15,7 +15,7 @@ import PageLoader from '../components/PageLoader.jsx';
 import AutoTextarea from '../components/AutoTextarea.jsx';
 import BlockList from '../components/blocks/BlockList.jsx';
 import BlockEditor from '../components/blocks/BlockEditor.jsx';
-import { SectionTabs, SectionToc, SectionCards, SectionNav, SECTION_TEXT, useScrollSpy } from '../components/chapter/ChapterSections.jsx';
+import { SectionTabs, SectionToc, SectionNav, SECTION_TEXT, useScrollSpy } from '../components/chapter/ChapterSections.jsx';
 import { useToast } from '../components/Toast.jsx';
 import { api } from '../lib/api.js';
 import { useAuth } from '../lib/auth.jsx';
@@ -261,15 +261,8 @@ export default function ChapterDetail() {
           <BlockEditor blocks={chapter.blocks} chapterId={chapter.id} lang={chapter.lang} filter={filter} onChange={(blocks) => edit({ blocks })} />
         ) : tabbed ? (
           <div className="ch-panel" role="tabpanel" aria-label={section.label} key={current}>
-            {current === 'overview' ? (
-              // The map of the chapter comes right after the introduction (the first overview block).
-              <>
-                {section.blocks.length > 0 && <BlockList blocks={section.blocks.slice(0, 1)} chapterId={chapter.id} lang={chapter.lang} />}
-                <SectionCards sections={sections.list} onSelect={selectTab} lang={lang} />
-                {section.blocks.length > 1 && <BlockList blocks={section.blocks.slice(1)} chapterId={chapter.id} lang={chapter.lang} />}
-              </>
-            ) : <BlockList blocks={section.blocks} chapterId={chapter.id} lang={chapter.lang} />}
-            {current !== 'overview' && <SectionNav sections={sections.list} current={current} onSelect={selectTab} lang={lang} />}
+            <BlockList blocks={section.blocks} chapterId={chapter.id} lang={chapter.lang} />
+            <SectionNav sections={sections.list} current={current} onSelect={selectTab} lang={lang} />
           </div>
         ) : (
           <BlockList blocks={chapter.blocks} chapterId={chapter.id} lang={chapter.lang} emptyHint={isAdmin ? <button className="btn" onClick={() => setEditing(true)}><Pencil size={15} /> Inhalte hinzufügen</button> : null} />

@@ -1,6 +1,6 @@
 {
   "id": "efed-01-supply-demand-indifferenz",
-  "version": 4,
+  "version": 5,
   "subjectId": "economical-framework",
   "lang": "de",
   "position": "first",
@@ -10,33 +10,33 @@
   "blocks": [
     {
       "type": "text",
-      "tab": "overview",
+      "tab": "theory",
       "text": "Warum ist Spargel im Mai billiger als im Januar? Warum findet man bei einer Mietpreisbremse kaum eine Wohnung? Und wer gewinnt, wenn ein Land seine Grenzen für Importe öffnet? Antworten liefert das wichtigste Modell der Volkswirtschaftslehre: **Angebot und Nachfrage** (*supply and demand*).\n\nDie Klausur wird auf **Englisch** geschrieben. Deshalb steht hinter jedem deutschen Fachbegriff der englische in Klammern, und jede Definition gibt es zusätzlich so, wie sie in einer englischen Klausur stehen könnte."
     },
     {
       "type": "callout",
-      "tab": "overview",
+      "tab": "theory",
       "variant": "important",
       "title": "Lernziele (learning objectives)",
       "text": "- Nachfrage- und Angebotskurven erklären und zeichnen (*draw demand and supply curves*)\n- Bewegung **entlang** einer Kurve von einer **Verschiebung** der Kurve unterscheiden (*movement along vs. shift*)\n- Gleichgewichtspreis und -menge berechnen (*equilibrium price and quantity*)\n- Konsumenten- und Produzentenrente berechnen und im Diagramm als Flächen finden (*consumer and producer surplus*)\n- Höchst- und Mindestpreise, Weltmarkt und Zoll mit den Flächen A, B, C … analysieren (*price controls, world market, tariff*)"
     },
     {
       "type": "image",
-      "tab": "overview",
+      "tab": "theory",
       "file": "img/market-equilibrium.svg",
       "caption": "Das Grundbild des Kapitels: Nachfrage D und Angebot S schneiden sich im Gleichgewicht E. Fläche A ist die Konsumentenrente (CS), Fläche B die Produzentenrente (PS).",
       "alt": "Marktdiagramm: fallende Nachfragekurve D, steigende Angebotskurve S, Schnittpunkt E bei P∗ und Q∗; darüber Fläche A (Konsumentenrente), darunter Fläche B (Produzentenrente)."
     },
     {
       "type": "callout",
-      "tab": "overview",
+      "tab": "theory",
       "variant": "tip",
       "title": "Die 5 Kernaussagen (key takeaways)",
       "text": "1. Steigt der Preis, sinkt die **nachgefragte** Menge und steigt die **angebotene** Menge.\n2. Im **Gleichgewicht** gilt Q_D = Q_S – es gibt weder Knappheit noch Überschuss.\n3. Ändert sich der **eigene Preis**, bewegt man sich **auf** der Kurve. Ändert sich etwas anderes (Einkommen, Kosten, Geschmack …), **verschiebt** sich die Kurve.\n4. Konsumentenrente + Produzentenrente = **Gesamtwohlfahrt**. Im freien Marktgleichgewicht ist sie am größten.\n5. Höchst-/Mindestpreise und Zölle kosten Wohlfahrt (**Wohlfahrtsverlust**, *deadweight loss*), Freihandel bringt Wohlfahrt."
     },
     {
       "type": "callout",
-      "tab": "overview",
+      "tab": "theory",
       "variant": "info",
       "title": "Ein Beispielmarkt für alles",
       "text": "Alle Formeln, Rechenbeispiele und die Demo nutzen denselben Markt:\n\n**Nachfrage Q_D = 100 − 2P** und **Angebot Q_S = −20 + 4P**\n\nGleichgewicht: P∗ = 20, Q∗ = 60 · Konsumentenrente 900 · Produzentenrente 450. So erkennst du die Zahlen überall wieder und kannst jeden Schritt nachrechnen."

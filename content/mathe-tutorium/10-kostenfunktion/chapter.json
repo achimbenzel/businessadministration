@@ -1,6 +1,6 @@
 {
   "id": "mathe-kostenfunktion",
-  "version": 1,
+  "version": 2,
   "subjectId": "mathe-tutorium",
   "lang": "de",
   "after": "mathe-produktionsfunktionen",
@@ -10,12 +10,12 @@
   "blocks": [
     {
       "type": "text",
-      "tab": "overview",
+      "tab": "terms",
       "text": "Die **Kostenfunktion** C(x) gibt die Gesamtkosten für die Menge x an. Sie besteht aus **Fixkosten**, die immer anfallen – auch bei x = 0 –, und **variablen Kosten**, die mit der Menge wachsen. Teilt man durch x, erhält man die Kosten je Stück."
     },
     {
       "type": "formula",
-      "tab": "overview",
+      "tab": "formulas",
       "title": "Auf einen Blick",
       "text": "C(x) = C_f + C_v(x)\nk(x) = \\frac{C(x)}{x} = k_v(x) + k_f(x)",
       "variables": []

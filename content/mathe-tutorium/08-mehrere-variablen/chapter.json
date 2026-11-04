@@ -1,6 +1,6 @@
 {
   "id": "mathe-mehrere-variablen",
-  "version": 1,
+  "version": 2,
   "subjectId": "mathe-tutorium",
   "lang": "de",
   "after": "mathe-funktionen-grundlagen",
@@ -10,12 +10,12 @@
   "blocks": [
     {
       "type": "text",
-      "tab": "overview",
+      "tab": "terms",
       "text": "Oft hängt eine Größe von **mehreren** Einflussgrößen ab: $y = f(x_1, x_2, \\dots, x_n)$. In der BWL z. B. die Produktionsmenge von Arbeit **und** Material. Mit zwei Variablen lässt sich die Funktion noch zeichnen – als **Fläche im Raum**."
     },
     {
       "type": "callout",
-      "tab": "overview",
+      "tab": "terms",
       "variant": "tip",
       "title": "Der Weg in diesem Kapitel",
       "text": "1. Wertetabelle ausrechnen\n2. als 3D-Fläche zeichnen – von mehreren Seiten\n3. Dimensionen reduzieren: eine Variable festhalten oder z festhalten"

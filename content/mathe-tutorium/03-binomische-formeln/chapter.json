@@ -1,6 +1,6 @@
 {
   "id": "mathe-03-binomische-formeln",
-  "version": 2,
+  "version": 3,
   "subjectId": "mathe-tutorium",
   "lang": "de",
   "after": "mathe-02-potenzgesetze",
@@ -10,12 +10,12 @@
   "blocks": [
     {
       "type": "text",
-      "tab": "overview",
+      "tab": "terms",
       "text": "Die binomischen Formeln sind Abkürzungen fürs Ausmultiplizieren von Klammern mit zwei Gliedern. Rückwärts gelesen helfen sie beim Faktorisieren."
     },
     {
       "type": "formula",
-      "tab": "overview",
+      "tab": "formulas",
       "title": "Die 3 binomischen Formeln auf einen Blick",
       "text": "1   (a + b)^2 = a^2 + 2ab + b^2\n2   (a − b)^2 = a^2 − 2ab + b^2\n3   (a + b)(a − b) = a^2 − b^2",
       "variables": []

@@ -62,7 +62,7 @@ Playwright).
   Budgetgerade, Indifferenzkurven und GRS-vs.-GRT-Vergleich in einem eigenen Bündel.
 - **Inhaltssprache pro Kapitel** (Deutsch/Englisch) – die Beschriftungen in den Bausteinen folgen ihr.
 - **Abschnitte** – Kapitel mit Inhalt in mehreren Bereichen werden in Reitern gelesen:
-  Übersicht · Folien · Begriffe · Formeln · Theorie · Interaktiv · Übungen, mit Übersichtskarten,
+  Interaktiv (zuerst, wenn es eine Demo gibt) · Folien · Begriffe · Formeln · Theorie · Übungen, mit
   Inhaltsverzeichnis (Spalte am Desktop, Blatt am Handy) und „Weiter“ am Ende jedes Reiters.
 - **Formeln zum Verstehen** – Formel-Bausteine mit Symbol-Legende, Erklärung in einfachen
   Worten, Rechenbeispiel und Alltagsvergleich; Definitionen optional mit englischem Begriff.

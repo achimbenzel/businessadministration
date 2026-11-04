@@ -1,6 +1,6 @@
 {
   "id": "mathe-01-summen-produkt",
-  "version": 2,
+  "version": 3,
   "subjectId": "mathe-tutorium",
   "lang": "de",
   "status": "published",
@@ -13,7 +13,7 @@
   "blocks": [
     {
       "type": "text",
-      "tab": "overview",
+      "tab": "terms",
       "text": "**Σ** (Summenzeichen) heißt „addiere alle …“, **Π** (Produktzeichen) heißt „multipliziere alle …“. Unten steht, womit man anfängt, oben, wo man aufhört."
     },
     {

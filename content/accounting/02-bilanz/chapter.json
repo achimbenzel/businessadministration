@@ -1,6 +1,6 @@
 {
   "id": "accounting-02-bilanz",
-  "version": 1,
+  "version": 2,
   "subjectId": "accounting",
   "lang": "de",
   "after": "accounting-01-grundlagen",
@@ -10,12 +10,12 @@
   "blocks": [
     {
       "type": "text",
-      "tab": "overview",
+      "tab": "interactive",
       "text": "Die **Bilanz** stellt zu einem Stichtag gegenüber, **wofür** das Kapital eingesetzt ist (Aktiva, Vermögen) und **woher** es kommt (Passiva, Kapital). Beide Seiten sind immer gleich groß. Jeder Geschäftsfall verändert mindestens zwei Posten – und zwar auf eine von **vier Arten**."
     },
     {
       "type": "table",
-      "tab": "overview",
+      "tab": "interactive",
       "header": true,
       "rows": [
         [

@@ -11,14 +11,13 @@ Jeder Baustein kann zusätzlich `tab` tragen – den Abschnitt, in dem er ersche
 
 ## Abschnitte (Reiter)
 
-Jeder Baustein gehört zu einem **Abschnitt** (`tab`): Übersicht (`overview`), Folien
-(`slides`), Begriffe (`terms`), Formeln (`formulas`), Theorie (`theory`), Interaktiv
-(`interactive`) oder Übungen (`practice`). Hat ein Kapitel Inhalt in mindestens **zwei** Abschnitten, lesen
-Betrachter es Reiter für Reiter:
+Jeder Baustein gehört zu einem **Abschnitt** (`tab`): Interaktiv (`interactive`), Folien
+(`slides`), Begriffe (`terms`), Formeln (`formulas`), Theorie (`theory`) oder Übungen
+(`practice`) – in dieser Reihenfolge, **Interaktiv zuerst**, wenn es eine Demo gibt. Hat ein
+Kapitel Inhalt in mindestens **zwei** Abschnitten, lesen Betrachter es Reiter für Reiter und
+landen direkt im ersten:
 
 - oben eine **Reiterleiste** mit Anzahl (bleibt beim Scrollen sichtbar, scrollt auf dem Handy seitwärts),
-- als erster Reiter die **Übersicht**: Einleitung, danach eine Karte pro Abschnitt mit
-  Vorschau (Begriffe, Formelnamen, Überschriften) und „Los geht’s“, dann die übrigen Übersichts-Bausteine,
 - ein **Inhaltsverzeichnis** – ab 1320 px Breite als Spalte rechts, darunter hinter dem
   Knopf „Inhalt“ als Blatt. Es listet pro Abschnitt Überschriften, Begriffe, Formeln, Demos und
   Quiz-/Kartenblöcke; ein Klick springt hin,
@@ -29,7 +28,8 @@ Der Reiter steht in der Adresse (`?tab=formulas`); Suchtreffer öffnen den passe
 Ohne eigenen Abschnitt gilt ein Standard nach Typ: `slides` → Folien, `definition` → Begriffe, `formula` →
 Formeln, Demos → Interaktiv, `quiz`/`flashcard` → Übungen, alles andere → Theorie.
 Überschriften und Trennlinien gehören zum Abschnitt des **nächsten** Bausteins
-(`src/lib/chapterTabs.js`, mit Unit-Tests).
+(`src/lib/chapterTabs.js`, mit Unit-Tests). Einen eigenen Übersichts-Reiter gibt es nicht mehr:
+Bausteine, die noch `overview` tragen, stehen oben im ersten Abschnitt des Kapitels.
 
 Im **Editor** zeigt jeder Baustein seinen Abschnitt in der Leiste (Auswahlfeld; „Auto ·
 Theorie“ = Standard). Die Reiterleiste filtert dort: „Alle“ oder ein Abschnitt – neue

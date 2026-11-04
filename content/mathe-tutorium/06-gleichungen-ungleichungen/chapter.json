@@ -1,6 +1,6 @@
 {
   "id": "mathe-06-gleichungen",
-  "version": 2,
+  "version": 3,
   "subjectId": "mathe-tutorium",
   "lang": "de",
   "after": "mathe-05-wurzeln",
@@ -10,12 +10,12 @@
   "blocks": [
     {
       "type": "text",
-      "tab": "overview",
+      "tab": "terms",
       "text": "Ein **Term** ist ein Rechenausdruck aus Zahlen, Variablen und Rechenzeichen – ohne Gleichheitszeichen, z. B. $2x + 3$. Verbindet man zwei Terme mit =, entsteht eine **Gleichung**: $2x + 3 = 11$. Mit <, >, ≤ oder ≥ entsteht eine **Ungleichung**: $2x + 3 < 11$. Gelöst wird durch **Umformen**, bis x allein auf einer Seite steht."
     },
     {
       "type": "callout",
-      "tab": "overview",
+      "tab": "terms",
       "variant": "important",
       "title": "Grundregel",
       "text": "Was man auf der einen Seite tut, muss man auch auf der anderen tun. Bei Ungleichungen zusätzlich: Mal oder geteilt durch eine **negative** Zahl und beim **Kehrwert** dreht sich das Zeichen um."

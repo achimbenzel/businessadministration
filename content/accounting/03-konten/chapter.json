@@ -1,6 +1,6 @@
 {
   "id": "accounting-03-konten",
-  "version": 1,
+  "version": 2,
   "subjectId": "accounting",
   "lang": "de",
   "after": "accounting-02-bilanz",
@@ -10,12 +10,12 @@
   "blocks": [
     {
       "type": "text",
-      "tab": "overview",
+      "tab": "interactive",
       "text": "Gebucht wird nicht direkt in der Bilanz, sondern auf **Konten**. Jeder Bilanzposten bekommt ein **Bestandskonto** in T-Form: links **Soll**, rechts **Haben**. Jeder Geschäftsfall wird **doppelt** gebucht – im Soll eines Kontos und im Haben eines anderen, mit demselben Betrag. Das schreibt man als **Buchungssatz**: „Soll an Haben“."
     },
     {
       "type": "callout",
-      "tab": "overview",
+      "tab": "interactive",
       "variant": "important",
       "title": "Die Regeln",
       "text": "- **Aktivkonto:** Anfangsbestand und Zugänge im **Soll**, Abgänge im **Haben**\n- **Passivkonto:** Anfangsbestand und Zugänge im **Haben**, Abgänge im **Soll**\n- **Buchungssatz:** erst das Konto im Soll, dann „an“, dann das Konto im Haben – Soll und Haben sind immer gleich hoch"

@@ -1,6 +1,6 @@
 {
   "id": "mathe-05-wurzeln",
-  "version": 1,
+  "version": 2,
   "subjectId": "mathe-tutorium",
   "lang": "de",
   "after": "mathe-04-logarithmen",
@@ -10,19 +10,19 @@
   "blocks": [
     {
       "type": "text",
-      "tab": "overview",
+      "tab": "terms",
       "text": "Die Wurzel ist die Umkehrung des Potenzierens: $\\sqrt{9} = 3$, weil $3^2 = 9$. Am einfachsten rechnet man, wenn man Wurzeln als **Potenzen** schreibt – dann gelten die Potenzgesetze."
     },
     {
       "type": "formula",
-      "tab": "overview",
+      "tab": "formulas",
       "title": "Die Regeln auf einen Blick",
       "text": "\\sqrt[n]{a} = a^{1/n}\n\\sqrt[n]{a^m} = a^{m/n}\n\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{a \\cdot b}\n\\frac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\frac{a}{b}}",
       "variables": []
     },
     {
       "type": "callout",
-      "tab": "overview",
+      "tab": "formulas",
       "variant": "warning",
       "title": "Nicht definiert",
       "text": "- **Division durch 0:** $\\frac{5}{0}$ gibt es nicht.\n- **Gerade Wurzeln von negativen Zahlen:** $\\sqrt{−4}$ gibt es nicht – keine Zahl mal sich selbst ergibt −4. Ungerade Wurzeln gehen: $\\sqrt[3]{−8} = −2$.\n- **Logarithmen von negativen Zahlen oder 0:** $ln(0)$ und $log(−10)$ gibt es nicht."

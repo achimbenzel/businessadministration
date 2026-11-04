@@ -1,6 +1,6 @@
 {
   "id": "mathe-produktionsfunktionen",
-  "version": 1,
+  "version": 2,
   "subjectId": "mathe-tutorium",
   "lang": "de",
   "after": "mathe-mehrere-variablen",
@@ -10,12 +10,12 @@
   "blocks": [
     {
       "type": "text",
-      "tab": "overview",
+      "tab": "terms",
       "text": "Eine **Produktionsfunktion** beschreibt die Beziehung zwischen **Input** und **Output**: Wie viel Output x lässt sich aus den Inputmengen $r_1, r_2, \\dots$ (Arbeit, Material, Maschinen) herstellen?"
     },
     {
       "type": "table",
-      "tab": "overview",
+      "tab": "formulas",
       "header": true,
       "rows": [
         [

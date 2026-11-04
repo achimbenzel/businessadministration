@@ -27,7 +27,7 @@ test('the bundled chapters are imported first in the subject, in sections, with 
     // Every block sits in a section, and every section has content.
     assert.deepEqual(chapter.blocks.map((b) => b.tab), source.blocks.map((b) => b.tab));
     assert.deepEqual([...new Set(chapter.blocks.map((b) => b.tab))].sort(),
-      ['formulas', 'interactive', 'overview', 'practice', 'terms', 'theory']);
+      ['formulas', 'interactive', 'practice', 'terms', 'theory']);
     // Terms come with the English term and definition, formulas with explanation, example and analogy.
     const terms = chapter.blocks.filter((b) => b.type === 'definition');
     assert.ok(terms.length >= 15 && terms.every((d) => d.tab === 'terms' && d.termEn && d.textEn), `${id}: terms in German and English`);
@@ -80,7 +80,7 @@ test('Mathe-Tutorium: the subject comes with its pack; short chapters with formu
     assert.ok(!chapter.blocks.some((b) => b.type === 'slides'), `${id}: no slide decks`);
     const terms = chapter.blocks.filter((b) => b.type === 'definition');
     assert.ok(terms.length && terms.every((d) => !d.termEn && !d.textEn), `${id}: terms in German only`);
-    const formulas = chapter.blocks.filter((b) => b.type === 'formula' && b.tab === 'formulas');
+    const formulas = chapter.blocks.filter((b) => b.type === 'formula' && b.tab === 'formulas' && !/auf einen Blick/i.test(b.title));
     assert.ok(formulas.length >= 2 && formulas.every((f) => f.explanation && f.example && !f.analogy), `${id}: short formula cards`);
     assert.ok(formulas.every((f) => !/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]/.test(f.text)), `${id}: exponents in math syntax (x^2), not as ²`);
     assert.ok(chapter.blocks.some((b) => b.type === 'image' && b.tab === 'formulas'), `${id}: explained with pictures`);
