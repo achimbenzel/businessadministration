@@ -2,7 +2,8 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { startServer, readJSON } from './helpers.js';
+import fsp from 'node:fs/promises';
+import { startServer, readJSON, tempDir } from './helpers.js';
 
 let srv; let admin; let viewer;
 before(async () => {
@@ -12,7 +13,7 @@ before(async () => {
 });
 after(async () => { await srv?.stop(); });
 
-test('first start: semester 1 with its five subjects', async () => {
+test('first start: semester 1 with its six subjects', async () => {
   const { data } = await viewer('/api/semesters');
   assert.equal(data.semesters.length, 1);
   const [sem] = data.semesters;
@@ -20,7 +21,8 @@ test('first start: semester 1 with its five subjects', async () => {
   assert.deepEqual(sem.subjects.map((s) => s.title), [
     'Personalmanagement & Organisation',
     'Economical Framework for Entrepreneurial Decisions',
-    'Grundlagen der BWL (mit Accounting und Planspiel)',
+    'Grundlagen der BWL',
+    'Accounting',
     'Rechtliche Rahmenbedingungen unternehmerischer Entscheidungen',
     'Kosten- & Leistungsrechnung',
   ]);
@@ -29,7 +31,40 @@ test('first start: semester 1 with its five subjects', async () => {
     assert.ok(s.short && s.icon && s.color);
   }
   const db = await readJSON(path.join(srv.dataDir, 'db.json'));
-  assert.equal(db.schemaVersion, 1);
+  assert.equal(db.schemaVersion, 2);
+});
+
+test('an older database: "Grundlagen der BWL (mit Accounting und Planspiel)" becomes BWL + Accounting, once', async () => {
+  const old = (title) => ({
+    schemaVersion: 1,
+    semesters: [{ id: 'semester-1', number: 1, title: '1. Semester', createdAt: 1, updatedAt: 1 }],
+    subjects: [
+      { id: 'economical-framework', semesterId: 'semester-1', title: 'EFED', order: 0, createdAt: 1, updatedAt: 1 },
+      { id: 'grundlagen-bwl', semesterId: 'semester-1', title, order: 1, createdAt: 1, updatedAt: 1 },
+      { id: 'kosten-leistungsrechnung', semesterId: 'semester-1', title: 'KLR', order: 2, createdAt: 1, updatedAt: 1 },
+    ],
+    chapters: [],
+  });
+  const titles = async (s) => (await (await s.login('user'))('/api/semesters')).data.semesters[0].subjects.map((x) => x.title);
+  const dir = await tempDir();
+  await fsp.writeFile(path.join(dir, 'db.json'), JSON.stringify(old('Grundlagen der BWL (mit Accounting und Planspiel)')));
+  let s = await startServer({ dataDir: dir });
+  assert.deepEqual(await titles(s), ['EFED', 'Grundlagen der BWL', 'Accounting', 'KLR']);
+  assert.match(s.log(), /Datenbank auf Version 2 gebracht/);
+  assert.equal((await readJSON(path.join(dir, 'db.json'))).schemaVersion, 2);
+  // Deleted afterwards: stays deleted.
+  assert.equal((await (await s.login('admin'))('/api/subjects/accounting', { method: 'DELETE' })).status, 200);
+  await s.stop();
+  s = await startServer({ dataDir: dir });
+  assert.deepEqual(await titles(s), ['EFED', 'Grundlagen der BWL', 'KLR']);
+  await s.stop();
+
+  // Renamed in the app before: the name stays, Accounting is added anyway.
+  const dir2 = await tempDir();
+  await fsp.writeFile(path.join(dir2, 'db.json'), JSON.stringify(old('BWL bei Prof. X')));
+  s = await startServer({ dataDir: dir2 });
+  assert.deepEqual(await titles(s), ['EFED', 'BWL bei Prof. X', 'Accounting', 'KLR']);
+  await s.stop();
 });
 
 test('the seed never runs over an existing database', async () => {

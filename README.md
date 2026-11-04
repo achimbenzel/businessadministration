@@ -21,7 +21,8 @@ Playwright).
 - **Semester & Fächer** – angelegt ist das 1. Semester mit:
   - Personalmanagement & Organisation
   - Economical Framework for Entrepreneurial Decisions
-  - Grundlagen der BWL (mit Accounting und Planspiel)
+  - Grundlagen der BWL
+  - Accounting (Buchführung nach HGB, mit Buchungs-Trainer)
   - Rechtliche Rahmenbedingungen unternehmerischer Entscheidungen
   - Kosten- & Leistungsrechnung
 - **Kapitel-Editor (Admin)** – Bausteine hinzufügen (Menü oder „/“ in einem leeren
@@ -46,6 +47,11 @@ Playwright).
   Produktzeichen, Potenzgesetze, binomische Formeln, Logarithmen, Wurzeln, Gleichungen und
   Ungleichungen) und **2 Funktionen** (Grundlagen, mehrere Variablen, Produktions- und
   Kostenfunktionen) – kurze Formelkarten, jede Regel mit Bild oder Graph, Übungen, Karteikarten, Quiz.
+- **Accounting** (1. Semester): Grundlagen der Buchführung in Deutschland (HGB, AO, GoB, Belege,
+  Aufbewahrungsfristen, Inventur/Inventar/Bilanz, Kontenrahmen) mit allen wichtigen Begriffen,
+  Bilanz und Bilanzveränderungen, Konten mit Soll und Haben – und ein **Buchungs-Trainer**:
+  Geschäftsfälle buchen, Aktivtausch/Passivtausch/Bilanzverlängerung/-verkürzung erkennen,
+  Bilanz und T-Konten rechnen mit.
 - **Überschriften im Fach** – gliedern die Kapitelliste (1 Grundlagen → 1.1, 1.2 …); anlegen,
   umbenennen und zusammen mit den Kapiteln per Ziehen sortieren.
 - **Folien** als Baustein – blättern, wischen, Pfeiltasten oder im Vollbild präsentieren.

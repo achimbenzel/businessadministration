@@ -115,7 +115,7 @@ test('viewer on the phone: semester, subjects, no editing', async () => {
   const { ctx, page } = await open(PHONE);
   await login(page, 'User', PASSWORDS.user);
   await page.waitForSelector('.subj-card');
-  assert.equal(await page.locator('.subj-card').count(), 5);
+  assert.equal(await page.locator('.subj-card').count(), 6);
   assert.ok(await sideways(page) <= 1, 'start page scrolls sideways');
 
   // Drawer navigation.
@@ -292,6 +292,60 @@ test('interactive demos: scenarios and sliders move the curves, areas and number
   assert.equal(await readout('GRS (MRS) in A'), '1,6');
   assert.match(await choice.locator('.demo-verdict').textContent(), /mehr Gut 1/);
   assert.ok(await sideways(page) <= 1, 'demo page scrolls sideways');
+  await ctx.close();
+});
+
+test('bookkeeping trainer: book a transaction, name the change, the balance sheet and T-accounts follow', async () => {
+  const c = (await admin('/api/chapters', { method: 'POST', json: { subjectId: 'accounting', title: 'Buchen üben' } })).data.chapter;
+  await admin(`/api/chapters/${c.id}`, {
+    method: 'PATCH',
+    json: { status: 'published', blocks: [{ type: 'ledger', title: 'Trainer', focus: 'konten' }, { type: 'ledger', focus: 'bilanz' }] },
+  });
+  const { ctx, page } = await open(PHONE);
+  await login(page, 'User', PASSWORDS.user);
+  await page.goto(`${srv.base}/kapitel/${c.id}`);
+  const [trainer, balance] = [page.locator('.lg').nth(0), page.locator('.lg').nth(1)];
+  await trainer.waitFor();
+  // Amounts come with a no-break space before the € sign.
+  const plainText = async (loc) => (await loc.textContent()).replace(/\s/g, ' ');
+  const value = (lg, id) => lg.locator(`.lg-row[data-account="${id}"] .lg-val`).evaluate((el) => el.firstChild.textContent.replace(/\s/g, ' '));
+  // Task 1: Waren auf Ziel. Swapped first → hint, then right.
+  await trainer.locator('select[name=soll]').selectOption('verb');
+  await trainer.locator('select[name=haben]').selectOption('waren');
+  await trainer.getByRole('button', { name: 'Buchen', exact: true }).click();
+  await trainer.locator('.lg-msg.bad:has-text("vertauscht")').waitFor();
+  await trainer.locator('select[name=soll]').selectOption('waren');
+  await trainer.locator('select[name=haben]').selectOption('verb');
+  await trainer.getByRole('button', { name: 'Buchen', exact: true }).click();
+  await trainer.locator('.lg-msg.ok:has-text("Waren 2.000 € an Kurzfristige Verbindlichkeiten 2.000 €")').waitFor();
+  assert.equal(await value(trainer, 'waren'), '17.000 €');
+  assert.equal(await trainer.locator('.lg-row.up').count(), 2);
+  await trainer.locator('.lg-type:has-text("Bilanzverlängerung")').click();
+  await trainer.locator('.lg-msg.ok:has-text("Richtig –")').waitFor();
+  assert.match(await plainText(trainer.locator('.lg-total')), /56\.000 € → 58\.000 €/);
+  assert.equal(await trainer.locator('.lg-t').count(), 2, 'T-accounts of the booked accounts');
+  assert.match(await plainText(trainer.locator('.lg-t[data-account="waren"]')), /AB15\.000 €.*SB17\.000 €/);
+  assert.match(await trainer.locator('.lg-score').textContent(), /1 von 2/, 'the booking needed two tries');
+  // Free booking: too much cash out is refused; a valid one is booked and named.
+  await trainer.locator('button[role=tab]:has-text("Frei buchen")').click();
+  await trainer.locator('select[name=soll]').selectOption('verb');
+  await trainer.locator('select[name=haben]').selectOption('kasse');
+  await trainer.locator('input[name=betrag]').fill('5000');
+  await trainer.getByRole('button', { name: 'Buchen', exact: true }).click();
+  await trainer.locator('.lg-msg.bad:has-text("negativen Bestand")').waitFor();
+  await trainer.locator('input[name=betrag]').fill('500');
+  await trainer.getByRole('button', { name: 'Buchen', exact: true }).click();
+  await trainer.locator('.lg-msg.ok:has-text("Bilanzverkürzung")').waitFor();
+  assert.equal(await trainer.locator('.lg-journal li').count(), 2);
+  await trainer.locator('button:has-text("Rückgängig")').click();
+  assert.equal(await trainer.locator('.lg-journal li').count(), 1);
+  // Balance-sheet focus: no Soll/Haben, the change shows after naming it.
+  assert.equal(await balance.locator('select').count(), 0);
+  await balance.locator('.lg-type:has-text("Aktivtausch")').click();
+  await balance.locator('.lg-msg.bad:has-text("Bilanzverlängerung")').waitFor();
+  assert.equal(await balance.locator('.lg-type.right').textContent(), 'Bilanzverlängerung (Aktiv-Passiv-Mehrung)');
+  assert.equal(await value(balance, 'verb'), '10.000 €');
+  assert.ok(await sideways(page) <= 1);
   await ctx.close();
 });
 

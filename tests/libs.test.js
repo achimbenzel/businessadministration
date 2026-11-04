@@ -10,6 +10,7 @@ import { resolveSections, buildSections, sectionLabel, sectionItems } from '../s
 import { parseMath, mathToPlain } from '../src/lib/math.js';
 import { fmtUpdated } from '../src/lib/format.js';
 import { mergeByOrder, numberItems } from '../src/lib/numbering.js';
+import { OPENING, TASKS, balances, totals, changeType, effect, bookingError, tAccount, nextTask, bookingHint } from '../src/lib/ledger.js';
 
 test('inline markdown → tokens', () => {
   assert.deepEqual(parseInline('a **b** c'), [{ t: 'text', v: 'a ' }, { t: 'b', children: [{ t: 'text', v: 'b' }] }, { t: 'text', v: ' c' }]);
@@ -261,4 +262,46 @@ test('chapter numbers: headings make groups 1.1, 1.2, 2.1; without headings 1, 2
   assert.deepEqual(numberItems(items)[4].heading, { id: 'f', title: 'Funktionen' });
   // Chapters above the first heading keep plain numbers.
   assert.deepEqual(nums(mergeByOrder([ch('a', 0), ch('b', 2)], [{ id: 'g', title: 'G', order: 1, createdAt: 1 }])), ['1', 'H1', '1.1']);
+});
+
+test('bookkeeping trainer: Soll/Haben, the four kinds of change, T-accounts', () => {
+  assert.deepEqual(totals(OPENING), { aktiva: 56000, passiva: 56000 }, 'the opening balance sheet balances');
+  // Aktivkonto: Zugang im Soll; Passivkonto: Zugang im Haben.
+  assert.deepEqual(effect('waren', 'verb', 2000), { waren: 2000, verb: 2000 });
+  assert.deepEqual(effect('verb', 'bank', 1500), { verb: -1500, bank: -1500 });
+  assert.equal(changeType('bank', 'forderungen'), 'aktivtausch');
+  assert.equal(changeType('verb', 'darlehen'), 'passivtausch');
+  assert.equal(changeType('waren', 'verb'), 'mehrung');
+  assert.equal(changeType('darlehen', 'bank'), 'minderung');
+
+  // Every task: Aktiva = Passiva afterwards, and the totals move as its kind says.
+  const kinds = new Set();
+  let journal = [];
+  let i = nextTask(OPENING);
+  for (let n = 0; n < TASKS.length; n += 1) {
+    assert.ok(i >= 0, 'all tasks can be booked once, in order, from the opening balance sheet');
+    const t = TASKS[i];
+    const before = totals(balances(journal));
+    journal = [...journal, t];
+    const after = totals(balances(journal));
+    assert.equal(after.aktiva, after.passiva, t.id);
+    const k = changeType(t.soll, t.haben);
+    kinds.add(k);
+    const d = after.aktiva - before.aktiva;
+    assert.equal(Math.sign(d), { aktivtausch: 0, passivtausch: 0, mehrung: 1, minderung: -1 }[k], t.id);
+    assert.ok(bookingHint(t).includes('im Soll') && bookingHint(t).includes('im Haben'), 'the hint names both sides');
+    i = nextTask(balances(journal), i);
+  }
+  assert.equal(kinds.size, 4, 'every kind of change is practised');
+
+  assert.match(bookingError(OPENING, 'bank', 'bank', 10), /verschiedene/);
+  assert.match(bookingError(OPENING, 'verb', 'kasse', 5000), /Kasse hätte dann einen negativen Bestand/);
+  assert.equal(bookingError(OPENING, 'kasse', 'bank', 500), '');
+
+  // T-account Bank after: customer pays 3.000, we pay a supplier 1.500.
+  const t = tAccount('bank', [{ soll: 'bank', haben: 'forderungen', amount: 3000 }, { soll: 'verb', haben: 'bank', amount: 1500 }]);
+  assert.deepEqual(t.soll.map((x) => [x.label, x.amount]), [['AB', 12000], ['Forderungen', 3000]]);
+  assert.deepEqual(t.haben.map((x) => [x.label, x.amount]), [['Kurzfr. Verb.', 1500]]);
+  assert.deepEqual([t.sb, t.sbSide, t.total], [13500, 'haben', 15000], 'SB on the smaller side, both sides add up');
+  assert.equal(tAccount('ek', []).haben[0].label, 'AB', 'a liability account opens on the Haben side');
 });

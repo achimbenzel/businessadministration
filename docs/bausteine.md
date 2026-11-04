@@ -61,6 +61,7 @@ Editor bleiben deutsch.
 | `files` | Medien & Daten | `items[{ src, name, size, type }]` | Dateiliste (Folien, Skripte) zum Öffnen/Herunterladen |
 | `links` | Medien & Daten | `items[{ url, title }]` | Linkliste (nur http/https/mailto) |
 | `supplyDemand` | Interaktiv | `title`, `caption`, `a`, `b`, `c`, `d`, `control` (none/world/ceiling/floor), `controlPrice`, `worldPrice`, `tariff` | Markt-Demo: Q_D = a − b·P, Q_S = c + d·P. Szenarien (Verschiebungen, Marktöffnung mit Importen/Exporten, Importzoll, Höchst-/Mindestpreis), Flächen mit Buchstaben **A, B, C …** (Konsumentenrente, Produzentenrente, Zolleinnahmen, Wohlfahrtsverlust schraffiert), Ergebnistabelle „jetzt vs. Start“, Bedeutung der Flächen mit Gewinnern und Verlierern |
+| `ledger` | Interaktiv | `title`, `caption`, `focus` (konten/bilanz) | **Buchungs-Trainer**: Geschäftsfälle buchen („Soll an Haben“, mit Tipps bei Fehlern), die Art der Bilanzveränderung bestimmen (Aktivtausch, Passivtausch, Bilanzverlängerung, Bilanzverkürzung) und „Frei buchen“. Bilanz mit Aktiva/Passiva und markierten Änderungen, T-Konten mit AB und SB, Grundbuch, Punktestand. `bilanz`: nur die Art der Veränderung, ohne Soll und Haben. Konten: BGA, Waren, Forderungen, Bank, Kasse, Eigenkapital, lang- und kurzfristige Verbindlichkeiten |
 | `consumerChoice` | Interaktiv | `title`, `caption`, `m`, `p1`, `p2`, `alpha` | Demo Haushaltsoptimum: U = x₁^α · x₂^(1−α) und Budgetgerade mit Reglern; zeigt Optimum, Indifferenzkurven, GRT (MRT) = p₁/p₂ und GRS (MRS); „Eigenes Bündel A“ vergleicht GRS und GRT in einem frei gewählten Punkt |
 
 **Interaktive Demos:** Die gespeicherten Zahlen sind der Startzustand – im Editor per
@@ -69,7 +70,8 @@ Zahlenfeld gesetzt. Lernende verändern sie mit Reglern; gespeichert wird dabei 
 damit Verschiebungen erkennbar sind; die Achsen richten sich nach dem Startzustand und
 skalieren beim Verschieben nicht mit. Die Rechnungen stecken in `src/lib/demos.js` und
 `src/lib/market.js` (Flächen A, B, C … wie in den Lehrbuch-Diagrammen; mit Unit-Tests),
-die Texte der Markt-Demo in `src/lib/marketText.js`.
+die Texte der Markt-Demo in `src/lib/marketText.js`. Der Buchungs-Trainer rechnet in
+`src/lib/ledger.js` (Konten, Eröffnungsbilanz, Geschäftsfälle, Regeln für Soll und Haben).
 
 ## Formeln schreiben
 

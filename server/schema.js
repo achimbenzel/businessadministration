@@ -4,7 +4,8 @@
  *
  * Schema changes are additive only: a new field gets a default in its
  * normalizer, so records written by an older version stay valid without a
- * migration.
+ * migration. Changes to the data itself (like splitting a subject in two) run
+ * once per database in migrateDB, keyed by schemaVersion.
  */
 import { list, time, str, line, isId, num } from './schema/base.js';
 import { normalizeSemester } from './schema/semesters.js';
@@ -17,7 +18,7 @@ export * from './schema/subjects.js';
 export * from './schema/chapters.js';
 export * from './schema/headings.js';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export const emptyDB = () => ({
   schemaVersion: SCHEMA_VERSION, semesters: [], subjects: [], headings: [], chapters: [], trash: [], contentImported: [], subjectsImported: [], headingsImported: [],
@@ -61,6 +62,35 @@ export function normalizeDB(d) {
   };
 }
 
+const ACCOUNTING = {
+  id: 'accounting', title: 'Accounting', short: 'ACC', icon: 'coins', color: 'pink',
+  description: 'Buchführung nach HGB: Bilanz, Konten, Soll und Haben – mit Buchungs-Trainer zum Üben.',
+};
+
+/**
+ * One-time changes to databases written by an older version (a lower
+ * schemaVersion): each step runs once, then the database carries the new
+ * version. Returns whether anything ran (the caller saves the database then).
+ */
+const MIGRATIONS = {
+  // 2: "Grundlagen der BWL (mit Accounting und Planspiel)" becomes two subjects,
+  //    Grundlagen der BWL and Accounting (right after it). A renamed subject keeps its name.
+  2: (db, now) => {
+    const bwl = db.subjects.find((s) => s.id === 'grundlagen-bwl');
+    if (!bwl) return;
+    if (bwl.title === 'Grundlagen der BWL (mit Accounting und Planspiel)') Object.assign(bwl, { title: 'Grundlagen der BWL', updatedAt: now });
+    if (db.subjects.some((s) => s.id === ACCOUNTING.id)) return;
+    for (const s of db.subjects) if (s.semesterId === bwl.semesterId && s.order > bwl.order) s.order += 1;
+    db.subjects.push(normalizeSubject({ ...ACCOUNTING, semesterId: bwl.semesterId, order: bwl.order + 1, createdAt: now, updatedAt: now }));
+  },
+};
+
+export function migrateDB(db, fromVersion, now = Date.now()) {
+  const from = Number.isInteger(fromVersion) && fromVersion > 0 ? fromVersion : 1;
+  for (let v = from + 1; v <= SCHEMA_VERSION; v += 1) MIGRATIONS[v]?.(db, now);
+  return from < SCHEMA_VERSION;
+}
+
 /**
  * First start: semester 1 of the M.Sc. Business Administration (Hochschule
  * Mainz) with its subjects. The content is added later in the app; this only
@@ -71,13 +101,14 @@ export function seedDB(now = Date.now()) {
   const subjects = [
     { id: 'personalmanagement-organisation', title: 'Personalmanagement & Organisation', short: 'PO', icon: 'users', color: 'violet' },
     { id: 'economical-framework', title: 'Economical Framework for Entrepreneurial Decisions', short: 'EFED', icon: 'globe', color: 'blue' },
-    { id: 'grundlagen-bwl', title: 'Grundlagen der BWL (mit Accounting und Planspiel)', short: 'BWL', icon: 'briefcase', color: 'teal' },
+    { id: 'grundlagen-bwl', title: 'Grundlagen der BWL', short: 'BWL', icon: 'briefcase', color: 'teal' },
+    ACCOUNTING,
     { id: 'rechtliche-rahmenbedingungen', title: 'Rechtliche Rahmenbedingungen unternehmerischer Entscheidungen', short: 'RECHT', icon: 'scale', color: 'amber' },
     { id: 'kosten-leistungsrechnung', title: 'Kosten- & Leistungsrechnung', short: 'KLR', icon: 'calculator', color: 'green' },
   ];
   return normalizeDB({
     semesters: [{ id: semesterId, number: 1, title: '1. Semester', description: str(''), createdAt: now, updatedAt: now }],
-    subjects: subjects.map((s, i) => ({ ...s, semesterId, description: '', order: i, createdAt: now, updatedAt: now })),
+    subjects: subjects.map((s, i) => ({ description: '', ...s, semesterId, order: i, createdAt: now, updatedAt: now })),
     chapters: [],
     trash: [],
   });

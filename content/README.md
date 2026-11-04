@@ -96,12 +96,14 @@ englischen Begriff in Klammern; Farben und Flächenbuchstaben entsprechen den De
 Die Mathe-Tutorium-Grafiken (nur deutsch) kommen aus `mathe-tutorium/figures.mjs`
 (1 Mathematische Grundlagen) und `mathe-tutorium/figures-funktionen.mjs` (2 Funktionen: Graphen,
 3D-Flächen); gemeinsame Helfer – Koordinatensystem `plot()`, 3D-Fläche `surface()` – stehen in
-`mathe-tutorium/svg.mjs`:
+`mathe-tutorium/svg.mjs`. Die Accounting-Grafiken (Bilanz als Waage, die vier
+Bilanzveränderungen, T-Konten) erzeugt `accounting/figures.mjs` mit denselben Helfern:
 
 ```bash
 node content/economical-framework/figures.mjs
 node content/mathe-tutorium/figures.mjs
 node content/mathe-tutorium/figures-funktionen.mjs
+node content/accounting/figures.mjs
 ```
 
 Damit eine geänderte Abbildung ankommt, `version` in `chapter.json` hochzählen.

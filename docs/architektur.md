@@ -18,7 +18,7 @@ Browser (React SPA)  ──fetch, Cookie + X-Requested-With──▶  Express (s
 
 ```js
 {
-  schemaVersion: 1,
+  schemaVersion: 2,
   semesters: [{ id, number, title, description, createdAt, updatedAt }],
   subjects:  [{ id, semesterId, title, short, description, icon, color, ects, order, … }],
   headings:  [{ id, subjectId, title, order, … }],   // Überschriften – teilen sich order mit den Kapiteln des Fachs
@@ -42,7 +42,10 @@ Browser (React SPA)  ──fetch, Cookie + X-Requested-With──▶  Express (s
 - **Schema-Änderungen nur additiv:** Ein neues Feld bekommt im Normalizer einen
   Default; alte Datensätze bleiben ohne Migration gültig.
 - **Erststart:** Gibt es noch keine Datenbank, legt `seedDB()` das 1. Semester mit
-  seinen fünf Fächern an. Über eine bestehende Datenbank läuft das nie.
+  seinen sechs Fächern an. Über eine bestehende Datenbank läuft das nie.
+- **Migrationen:** Datenänderungen, die sich nicht über Defaults ausdrücken lassen, laufen einmal
+  pro Datenbank (`migrateDB` in `server/schema.js`, nach `schemaVersion`). Version 2 teilt
+  „Grundlagen der BWL (mit Accounting und Planspiel)“ in *Grundlagen der BWL* und *Accounting*.
 - **Dateien** eines Kapitels liegen in `data/chapters/<kapitelId>/<zufall>-<name>`.
 - **Inhaltspakete** (`server/content.js`): Kapitel aus `content/<fach>/<kapitel>/chapter.json`
   werden beim Start einmal übernommen, ihre Abbildungen nach `data/chapters/<id>/` kopiert.

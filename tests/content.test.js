@@ -122,6 +122,31 @@ test('Mathe-Tutorium: the subject comes with its pack; short chapters with formu
   assert.deepEqual((await readJSON(path.join(dataDir, 'db.json'))).headings.filter((h) => h.subjectId === 'mathe-tutorium'), []);
 });
 
+test('Accounting: bookkeeping basics, balance sheet and accounts – with terms, pictures and both trainers', async () => {
+  const srv = await start({ env: { CONTENT_DIR: CONTENT } });
+  const viewer = await srv.login('user');
+  const { data } = await viewer('/api/subjects/accounting');
+  assert.equal(data.subject.title, 'Accounting');
+  assert.deepEqual(data.chapters.map((c) => c.id), ['accounting-01-grundlagen', 'accounting-02-bilanz', 'accounting-03-konten']);
+  const blocks = {};
+  for (const { id } of data.chapters) {
+    blocks[id] = (await viewer(`/api/chapters/${id}`)).data.chapter.blocks;
+    assert.ok(blocks[id].filter((b) => b.type === 'definition').length >= 10, `${id}: the terms`);
+    const images = blocks[id].filter((b) => b.type === 'image');
+    assert.ok(images.length >= 3, `${id}: explained with pictures`);
+    for (const img of images) assert.equal((await viewer(`/data/${img.src}`)).status, 200, img.src);
+  }
+  const text = blocks['accounting-01-grundlagen'].map((b) => JSON.stringify(b)).join(' ');
+  for (const must of ['§ 238 HGB', '§ 241a HGB', '§ 140 AO', 'GoB', 'Belegprinzip', '8 Jahre', 'Inventar', 'SKR 03', 'E-Rechnung']) assert.ok(text.includes(must), must);
+  const trainer = (id) => blocks[id].find((b) => b.type === 'ledger');
+  assert.deepEqual([trainer('accounting-02-bilanz').focus, trainer('accounting-02-bilanz').tab], ['bilanz', 'interactive']);
+  assert.deepEqual([trainer('accounting-03-konten').focus, trainer('accounting-03-konten').tab], ['konten', 'interactive']);
+  const kinds = blocks['accounting-02-bilanz'].filter((b) => b.type === 'formula').map((f) => f.title);
+  assert.deepEqual(kinds, ['Aktivtausch', 'Passivtausch', 'Bilanzverlängerung (Aktiv-Passiv-Mehrung)', 'Bilanzverkürzung (Aktiv-Passiv-Minderung)']);
+  // Found by the search, too.
+  assert.ok((await viewer('/api/search?q=Buchungs-Trainer')).data.results.some((r) => r.id === 'accounting-03-konten'));
+});
+
 test('"heading" in a chapter.json: added once above the chapter — renamed, moved or deleted in the app, it stays so', async () => {
   const dataDir = await tempDir();
   const content = await tempDir();

@@ -6,7 +6,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { nanoid } from 'nanoid';
 import { DATA_DIR, DB_PATH, DB_BAK, BACKUP_DIR, MAX_SNAPSHOTS, SNAPSHOT_INTERVAL_MS } from './config.js';
-import { normalizeDB, seedDB } from './schema.js';
+import { normalizeDB, seedDB, migrateDB } from './schema.js';
 
 export class DBUnavailableError extends Error {
   constructor(cause) {
@@ -64,8 +64,10 @@ export async function loadDB() {
   await fsp.mkdir(DATA_DIR, { recursive: true });
   const raw = await loadRawDB();
   const db = raw ? normalizeDB(raw.db) : seedDB();
+  const migrated = raw ? migrateDB(db, raw.db.schemaVersion) : false; // written by an older version
+  if (migrated) console.log(`  Datenbank auf Version ${db.schemaVersion} gebracht`);
   current = JSON.stringify(db);
-  if (!raw || raw.recovered) await writeDBAtomic(db); // first run, or heal db.json from the fallback
+  if (!raw || raw.recovered || migrated) await writeDBAtomic(db); // first run, heal db.json from the fallback, or migrated
   return db;
 }
 
