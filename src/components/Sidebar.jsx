@@ -1,16 +1,18 @@
 // Navigation: docked on desktop (264 px, or a 64 px icon rail when collapsed),
-// a drawer below 900 px. Semesters with their subjects, search, trash (admin),
-// and who is signed in.
+// a drawer below 900 px. Semesters with their subjects, the ticket board (with
+// the number of open tickets), search, trash (admin), and who is signed in.
 import { NavLink } from 'react-router-dom';
-import { House, Search, Trash2, LogOut, PanelLeftClose, PanelLeftOpen, ShieldCheck, Eye, GraduationCap } from 'lucide-react';
+import { House, Search, Trash2, LogOut, PanelLeftClose, PanelLeftOpen, ShieldCheck, Eye, GraduationCap, Ticket } from 'lucide-react';
 import Logo from './Logo.jsx';
 import SubjectIcon from './SubjectIcon.jsx';
 import { useAuth } from '../lib/auth.jsx';
 import { useCatalog } from '../lib/catalog.jsx';
+import { useTickets } from '../lib/tickets.jsx';
 
 export default function Sidebar({ collapsed, onToggleCollapsed, onSearch, onNavigate, desktop }) {
   const { user, isAdmin, logout } = useAuth();
   const { semesters } = useCatalog();
+  const { open } = useTickets();
   const rail = desktop && collapsed;
   const link = ({ isActive }) => `side-link ${isActive ? 'active' : ''}`;
 
@@ -39,6 +41,10 @@ export default function Sidebar({ collapsed, onToggleCollapsed, onSearch, onNavi
       <nav className="side-nav">
         <NavLink to="/" end className={link} onClick={onNavigate} title="Übersicht">
           <House size={18} /><span className="side-label">Übersicht</span>
+        </NavLink>
+        <NavLink to="/tickets" className={link} onClick={onNavigate} title="Achim-Informatik-Ticket">
+          <Ticket size={18} /><span className="side-label">Achim-Informatik-Ticket</span>
+          {open.length > 0 && <span className="side-count" aria-label={`${open.length} offen`}>{open.length}</span>}
         </NavLink>
 
         {(semesters || []).map((sem) => (

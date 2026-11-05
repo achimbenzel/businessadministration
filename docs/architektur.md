@@ -24,6 +24,7 @@ Browser (React SPA)  ──fetch, Cookie + X-Requested-With──▶  Express (s
   headings:  [{ id, subjectId, title, order, … }],   // Überschriften – teilen sich order mit den Kapiteln des Fachs
   chapters:  [{ id, subjectId, title, summary, status: 'draft'|'published', lang: 'de'|'en', blocks: [...], order, rev, … }],
   trash:     [{ id, kind: 'chapter', item: <Kapitel>, subjectTitle, deletedAt }],
+  tickets:   [{ id, title, text, category: 'fehler'|'wunsch'|'frage'|'sonstiges', author, role, status: 'open'|'done', createdAt, doneAt }],
   contentImported: [{ id, version, rev, at }],   // übernommene Inhaltspakete (Version, Revision danach)
   subjectsImported: [{ id, version, at }],       // Fächer aus subject.json
   headingsImported: [{ id, at }],                // Überschriften aus "heading" in chapter.json

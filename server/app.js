@@ -14,6 +14,7 @@ import catalogRouter from './routes/catalog.js';
 import chaptersRouter, { canSeeChapterFiles } from './routes/chapters.js';
 import trashRouter from './routes/trash.js';
 import searchRouter from './routes/search.js';
+import ticketsRouter from './routes/tickets.js';
 
 export function createApp() {
   const app = express();
@@ -36,6 +37,7 @@ export function createApp() {
   app.use(chaptersRouter());
   app.use(trashRouter());
   app.use(searchRouter());
+  app.use(ticketsRouter());
   app.use('/api', (_req, res) => res.status(404).json({ error: 'not_found', message: 'Unbekannte API-Adresse.' }));
 
   // ---- Uploaded files: signed-in users only, and only files of chapters they may see.

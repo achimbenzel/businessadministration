@@ -81,6 +81,12 @@ export const api = {
   },
 
   // Trash
+  // Achim-Informatik-Ticket
+  tickets: () => request('/api/tickets').then((d) => d.tickets),
+  createTicket: (data) => request('/api/tickets', { method: 'POST', json: data }).then((d) => d.ticket),
+  updateTicket: (id, patch) => request(`/api/tickets/${enc(id)}`, { method: 'PATCH', json: patch }).then((d) => d.ticket),
+  deleteTicket: (id) => request(`/api/tickets/${enc(id)}`, { method: 'DELETE' }),
+
   trash: () => request('/api/trash').then((d) => d.items),
   restoreTrash: (id) => request(`/api/trash/${enc(id)}/restore`, { method: 'POST' }).then((d) => d.chapter),
   purgeTrash: (id) => request(`/api/trash/${enc(id)}`, { method: 'DELETE' }),

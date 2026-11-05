@@ -180,7 +180,7 @@ test('admin on the desktop: create a chapter, add blocks, publish', async () => 
 
   // Read mode: split into sections, with the contents column next to the text.
   await page.click('button[role=tab]:has-text("Ansehen")');
-  await page.waitForSelector('.ch-tabs');
+  await page.waitForSelector('.ch-panel'); // the read view (the editor has a tab bar too)
   assert.deepEqual(await page.locator('.ch-tab > span:first-of-type').allTextContents(), ['Begriffe', 'Theorie', 'Übungen'], 'no overview tab');
   assert.equal(await page.locator('.ch-ov-card').count(), 0);
   await page.click('.ch-toc-head:has-text("Theorie")');
@@ -353,6 +353,52 @@ test('bookkeeping trainer: book a transaction, name the change, the balance shee
   assert.equal(await value(balance, 'verb'), '10.000 €');
   assert.ok(await sideways(page) <= 1);
   await ctx.close();
+});
+
+test('Achim-Informatik-Ticket: the viewer writes a ticket on the phone, the admin ticks it off', async () => {
+  const viewer = await open(PHONE);
+  await login(viewer.page, 'User', PASSWORDS.user);
+  const p = viewer.page;
+  // Through the menu to the board.
+  await p.click('button[aria-label="Menü öffnen"]');
+  await p.click('.sidebar a:has-text("Achim-Informatik-Ticket")');
+  await p.waitForURL(/\/tickets$/);
+  await p.click('button:has-text("Ticket schreiben")');
+  await p.click('.ticket-cat-pick:has-text("Wunsch")');
+  await p.fill('input[name=title]', 'Karteikarten für Accounting');
+  await p.fill('textarea[name=text]', 'Bitte mehr Karten\nzum Thema Bilanz.');
+  await p.fill('input[name=author]', 'Lena');
+  await p.click('button:has-text("Ticket aufhängen")');
+  const card = p.locator('.ticket', { hasText: 'Karteikarten für Accounting' });
+  await card.waitFor();
+  assert.match(await card.textContent(), /Wunsch.*Bitte mehr Karten.*Lena/s);
+  assert.equal(await card.locator('button:has-text("Abhaken")').count(), 0, 'viewers cannot tick off');
+  assert.ok(await sideways(p) <= 1);
+  // It hangs on the start page too.
+  await p.goto(`${srv.base}/`);
+  await p.locator('.tickets-strip .ticket', { hasText: 'Karteikarten für Accounting' }).waitFor();
+  await viewer.ctx.close();
+
+  const adm = await open(DESKTOP);
+  await login(adm.page, 'Admin', PASSWORDS.admin);
+  const a = adm.page;
+  await a.goto(`${srv.base}/tickets`);
+  const open1 = Number(await a.locator('.sidebar a:has-text("Achim-Informatik-Ticket") .side-count').textContent());
+  assert.ok(open1 >= 1, 'the sidebar counts the open tickets');
+  const mine = a.locator('.ticket', { hasText: 'Karteikarten für Accounting' });
+  await mine.locator('button:has-text("Abhaken")').click();
+  await mine.waitFor({ state: 'detached' });
+  await a.click('button[role=tab]:has-text("Erledigt")');
+  const doneCard = a.locator('.ticket.done', { hasText: 'Karteikarten für Accounting' });
+  await doneCard.waitFor();
+  assert.match(await doneCard.textContent(), /erledigt/);
+  const left = await a.locator('.sidebar .side-count').count() ? Number(await a.locator('.sidebar .side-count').textContent()) : 0;
+  assert.equal(left, open1 - 1);
+  // Delete it for good.
+  await doneCard.locator('button[aria-label="Ticket löschen"]').click();
+  await a.click('.modal button:has-text("Löschen")');
+  await doneCard.waitFor({ state: 'detached' });
+  await adm.ctx.close();
 });
 
 test('slides: page through, keys, present; formulas are typeset', async () => {

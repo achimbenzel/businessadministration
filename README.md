@@ -34,6 +34,10 @@ Playwright).
   Fach, „Weiterlernen“ auf der Startseite. Der Fortschritt wird pro Gerät gespeichert.
 - **Suche** (Strg/⌘ + K) über Fächer, Kapitel und den Text aller Bausteine.
 - **Papierkorb** – gelöschte Kapitel bleiben 30 Tage wiederherstellbar.
+- **Achim-Informatik-Ticket** – eigener Punkt in der Navigation (mit Zahl der offenen Tickets):
+  Alle Angemeldeten schreiben Tickets (Fehler, Wunsch, Frage, Sonstiges; Name optional). Sie hängen
+  als Notizen an einer Pinnwand und auf der Übersicht, bis der Admin sie abhakt; Erledigtes lässt
+  sich wieder öffnen oder löschen.
 - **Impressum & Datenschutz** – ohne Anmeldung erreichbar (Links unter dem Login) und in
   der App (unten in der Seitenleiste); Texte in `src/legal/`. Ein **Cookie-Hinweis** erklärt
   beim ersten Besuch, dass nur das Login-Cookie und der lokale Lernfortschritt gespeichert werden.

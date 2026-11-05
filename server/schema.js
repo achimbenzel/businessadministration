@@ -12,16 +12,19 @@ import { normalizeSemester } from './schema/semesters.js';
 import { normalizeSubject } from './schema/subjects.js';
 import { normalizeChapter } from './schema/chapters.js';
 import { normalizeHeading } from './schema/headings.js';
+import { normalizeTicket } from './schema/tickets.js';
 
 export * from './schema/semesters.js';
 export * from './schema/subjects.js';
 export * from './schema/chapters.js';
 export * from './schema/headings.js';
+export * from './schema/tickets.js';
 
 export const SCHEMA_VERSION = 2;
 
 export const emptyDB = () => ({
-  schemaVersion: SCHEMA_VERSION, semesters: [], subjects: [], headings: [], chapters: [], trash: [], contentImported: [], subjectsImported: [], headingsImported: [],
+  schemaVersion: SCHEMA_VERSION, semesters: [], subjects: [], headings: [], chapters: [], trash: [], tickets: [],
+  contentImported: [], subjectsImported: [], headingsImported: [],
 });
 
 // Content packs (content/…/chapter.json) that were imported once — see server/content.js.
@@ -53,6 +56,7 @@ export function normalizeDB(d) {
     headings: list(db.headings, 5000).map(normalizeHeading).filter((h) => h.subjectId),
     chapters: list(db.chapters, 10000).map(normalizeChapter),
     trash: list(db.trash, 10000).map(normalizeTrashEntry).filter((t) => t && t.id),
+    tickets: list(db.tickets, 2000).map(normalizeTicket).filter((t) => t.title),
     contentImported: list(db.contentImported, 10000).map(normalizeImport).filter((x) => x.id),
     // Subjects that came with a content pack (content/<subject>/subject.json), added once.
     subjectsImported: list(db.subjectsImported, 1000)
