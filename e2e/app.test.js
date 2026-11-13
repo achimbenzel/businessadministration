@@ -355,6 +355,40 @@ test('bookkeeping trainer: book a transaction, name the change, the balance shee
   await ctx.close();
 });
 
+test('Kennzahlen-Rechner: 100 Mio € EBITDA, the sliders move the profit and the free cash flow', async () => {
+  const c = (await admin('/api/chapters', { method: 'POST', json: { subjectId: 'grundlagen-bwl', title: 'EBITDA' } })).data.chapter;
+  await admin(`/api/chapters/${c.id}`, {
+    method: 'PATCH',
+    json: { status: 'published', blocks: [{ type: 'kpiFlow', title: 'Rechner', ebitda: 100, abschreibungen: 20, zinsen: 10, steuersatz: 30, ncAufwand: 20, ncErtrag: 0, investitionen: 30, desinvestitionen: 0, wc: 5 }] },
+  });
+  for (const viewport of [PHONE, { viewport: { width: 1280, height: 900 } }]) {
+    const { ctx, page } = await open(viewport);
+    await login(page, 'User', PASSWORDS.user);
+    await page.goto(`${srv.base}/kapitel/${c.id}`);
+    const kf = page.locator('.kf');
+    await kf.waitFor();
+    const node = async (name) => (await kf.locator('.kf-node').filter({ hasText: name }).locator('.kf-node-value').textContent()).replace(/\s/g, ' ');
+    assert.equal(await node('Jahresüberschuss (EAT)'), '49 Mio €');
+    assert.equal(await node('NOPAT'), '59 Mio €');
+    assert.equal(await node('Free Cashflow (FCF)'), '44 Mio €');
+    assert.match((await kf.locator('.kf-tax').textContent()).replace(/\s/g, ' '), /70 × 30 % = 21 Mio €/);
+    // Where the 100 Mio go: the cash flow bar ends with the free cash flow.
+    assert.match((await kf.locator('.kf-bar-block').nth(1).locator('li.rest').textContent()).replace(/\s/g, ' '), /Free Cashflow \(FCF\)44 Mio €44 %/);
+    assert.ok(await sideways(page) <= 1, 'calculator scrolls sideways');
+    // No investments: the free cash flow rises, the annual result stays.
+    await kf.locator('.demo-slider:has-text("Investitionen") input[type=range]').first().fill('0');
+    assert.equal(await node('Free Cashflow (FCF)'), '74 Mio €');
+    assert.equal(await node('Jahresüberschuss (EAT)'), '49 Mio €');
+    // More depreciation (still the non-cash expense): less profit, more cash.
+    await kf.locator('.demo-slider:has-text("Abschreibungen") input[type=range]').fill('40');
+    assert.equal(await node('Jahresüberschuss (EAT)'), '35 Mio €');
+    assert.equal(await node('Free Cashflow (FCF)'), '80 Mio €');
+    await kf.locator('button:has-text("Beispiel zurücksetzen")').click();
+    assert.equal(await node('Free Cashflow (FCF)'), '44 Mio €');
+    await ctx.close();
+  }
+});
+
 test('Achim-Informatik-Ticket: the viewer writes a ticket on the phone, the admin ticks it off', async () => {
   const viewer = await open(PHONE);
   await login(viewer.page, 'User', PASSWORDS.user);

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Wohin gehen 100 Mio Euro EBITDA? Gewinnseite: 20 Abschreibungen, 10 Zinsen, 21 Steuern, 49 Jahresüberschuss. Cashflow-Seite: 21 Steuern, 30 Investitionen, 5 Working Capital, 44 Free Cashflow">
+<title>Wohin gehen 100 Mio Euro EBITDA? Gewinnseite: 20 Abschreibungen, 10 Zinsen, 21 Steuern, 49 Jahresüberschuss. Cashflow-Seite: 21 Steuern, 30 Investitionen, 5 Working Capital, 44 Free Cashflow</title>
+<defs><marker id="arr-bg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#131316"/></marker><marker id="arr-text" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ececef"/></marker><marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a8a8b0"/></marker><marker id="arr-faint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6b75"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2ec5d3"/></marker><marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker><marker id="arr-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f472b6"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#a8a8b0" stroke-opacity="0.5" stroke-width="2"/></pattern></defs>
+<rect width="760" height="400" fill="#131316"/>
+<text x="40" y="34" font-size="20" fill="#ececef" text-anchor="start" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Wohin gehen 100 Mio € EBITDA?</tspan></text>
+<text x="40" y="76" font-size="18" fill="#ececef" text-anchor="start" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Gewinnseite → Jahresüberschuss</tspan></text>
+<rect x="40.0" y="90" width="136.0" height="54" fill="#6b6b75" fill-opacity="0.5" stroke="#131316" stroke-width="2"/>
+<text x="108" y="124" font-size="20" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>20</tspan></text>
+<line x1="108.0" y1="146" x2="108.0" y2="153" stroke="#6b6b75" stroke-width="1"/>
+<text x="108" y="168" font-size="15" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Abschreibungen</tspan></text>
+<rect x="176.0" y="90" width="68.0" height="54" fill="#f472b6" fill-opacity="0.5" stroke="#131316" stroke-width="2"/>
+<text x="210" y="124" font-size="20" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>10</tspan></text>
+<line x1="210.0" y1="146" x2="210.0" y2="175" stroke="#6b6b75" stroke-width="1"/>
+<text x="210" y="190" font-size="15" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Zinsen</tspan></text>
+<rect x="244.0" y="90" width="142.8" height="54" fill="#fbbf24" fill-opacity="0.5" stroke="#131316" stroke-width="2"/>
+<text x="315.4" y="124" font-size="20" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>21</tspan></text>
+<line x1="315.4" y1="146" x2="315.4" y2="153" stroke="#6b6b75" stroke-width="1"/>
+<text x="315.4" y="168" font-size="15" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Steuern</tspan></text>
+<rect x="386.8" y="90" width="333.2" height="54" fill="#a78bfa" fill-opacity="0.85" stroke="#131316" stroke-width="2"/>
+<text x="553.4" y="124" font-size="20" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>49</tspan></text>
+<line x1="553.4" y1="146" x2="553.4" y2="175" stroke="#6b6b75" stroke-width="1"/>
+<text x="553.4" y="190" font-size="15" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Jahresüberschuss</tspan></text>
+<text x="40" y="236" font-size="18" fill="#ececef" text-anchor="start" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Cashflow-Seite → Free Cashflow</tspan></text>
+<rect x="40.0" y="250" width="142.8" height="54" fill="#fbbf24" fill-opacity="0.5" stroke="#131316" stroke-width="2"/>
+<text x="111.39999999999999" y="284" font-size="20" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>21</tspan></text>
+<line x1="111.4" y1="306" x2="111.4" y2="313" stroke="#6b6b75" stroke-width="1"/>
+<text x="111.39999999999999" y="328" font-size="15" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Steuern</tspan></text>
+<rect x="182.8" y="250" width="204.0" height="54" fill="#60a5fa" fill-opacity="0.5" stroke="#131316" stroke-width="2"/>
+<text x="284.79999999999995" y="284" font-size="20" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>30</tspan></text>
+<line x1="284.8" y1="306" x2="284.8" y2="335" stroke="#6b6b75" stroke-width="1"/>
+<text x="284.79999999999995" y="350" font-size="15" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Investitionen</tspan></text>
+<rect x="386.8" y="250" width="34.0" height="54" fill="#f472b6" fill-opacity="0.5" stroke="#131316" stroke-width="2"/>
+<text x="403.79999999999995" y="284" font-size="20" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>5</tspan></text>
+<line x1="403.8" y1="306" x2="403.8" y2="313" stroke="#6b6b75" stroke-width="1"/>
+<text x="403.79999999999995" y="328" font-size="15" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Working Capital</tspan></text>
+<rect x="420.8" y="250" width="299.2" height="54" fill="#34d399" fill-opacity="0.85" stroke="#131316" stroke-width="2"/>
+<text x="570.4" y="284" font-size="20" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>44</tspan></text>
+<line x1="570.4" y1="306" x2="570.4" y2="335" stroke="#6b6b75" stroke-width="1"/>
+<text x="570.4" y="350" font-size="15" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Free Cashflow</tspan></text>
+<text x="40" y="388" font-size="15" fill="#a8a8b0" text-anchor="start" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Abschreibungen kosten kein Geld – auf der Cashflow-Seite werden sie wieder addiert.</tspan></text>
+</svg>

@@ -10,6 +10,7 @@ import { resolveSections, buildSections, sectionLabel, sectionItems } from '../s
 import { parseMath, mathToPlain } from '../src/lib/math.js';
 import { fmtUpdated } from '../src/lib/format.js';
 import { mergeByOrder, numberItems } from '../src/lib/numbering.js';
+import { KPI_DEFAULTS, kpiFlow, kpiSplit } from '../src/lib/kpi.js';
 import { OPENING, TASKS, balances, totals, changeType, effect, bookingError, tAccount, nextTask, bookingHint } from '../src/lib/ledger.js';
 
 test('inline markdown → tokens', () => {
@@ -310,4 +311,22 @@ test('bookkeeping trainer: Soll/Haben, the four kinds of change, T-accounts', ()
   assert.deepEqual(t.haben.map((x) => [x.label, x.amount]), [['Kurzfr. Verb.', 1500]]);
   assert.deepEqual([t.sb, t.sbSide, t.total], [13500, 'haben', 15000], 'SB on the smaller side, both sides add up');
   assert.equal(tAccount('ek', []).haben[0].label, 'AB', 'a liability account opens on the Haben side');
+});
+
+test('from EBITDA to free cash flow: the 100-Mio example, taxes on the EBT on both sides', () => {
+  const r = kpiFlow(KPI_DEFAULTS);
+  assert.deepEqual(r, { ebitda: 100, ebit: 80, ebt: 70, steuern: 21, eat: 49, nopat: 59, bcf: 79, fcf: 44 });
+  // Where the 100 go: profit side 20 + 10 + 21 + 49, cash side 21 + 30 + 5 + 44 (depreciation costs no cash).
+  const s = kpiSplit(KPI_DEFAULTS);
+  assert.deepEqual(s.gewinn.parts.map((x) => [x.key, x.value]), [['abschreibungen', 20], ['zinsen', 10], ['steuern', 21], ['eat', 49]]);
+  assert.deepEqual(s.cash.parts.map((x) => [x.key, x.value]), [['steuern', 21], ['investitionen', 30], ['wc', 5], ['fcf', 44]]);
+  assert.equal(s.gewinn.total, 100);
+  assert.equal(s.cash.total, 100);
+  // Money coming back (lower working capital, sales of assets) is listed as added, not as a piece of the bar.
+  const back = kpiSplit({ ...KPI_DEFAULTS, wc: -10, desinvestitionen: 40 });
+  assert.deepEqual(back.cash.added.map((x) => [x.key, x.value]), [['investitionen', 10], ['wc', 10]]);
+  assert.equal(back.cash.rest.value, 99, 'FCF = 79 − 30 + 40 + 10');
+  // A loss: no taxes, a negative annual result.
+  const loss = kpiFlow({ ...KPI_DEFAULTS, abschreibungen: 85, ncAufwand: 85, zinsen: 20 });
+  assert.deepEqual([loss.ebt, loss.steuern, loss.eat, loss.bcf], [-5, 0, -5, 100]);
 });

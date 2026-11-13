@@ -26,6 +26,7 @@ const BY_TYPE = {
   supplyDemand: 'interactive',
   consumerChoice: 'interactive',
   ledger: 'interactive',
+  kpiFlow: 'interactive',
   quiz: 'practice',
   flashcard: 'practice',
 };
@@ -74,6 +75,7 @@ export function sectionItems(blocks, lang = 'de') {
       case 'supplyDemand': it = { kind: 'demo', title: plain(b.title) || (lang === 'en' ? 'Supply & demand' : 'Angebot & Nachfrage') }; break;
       case 'consumerChoice': it = { kind: 'demo', title: plain(b.title) || (lang === 'en' ? 'Consumer optimum' : 'Haushaltsoptimum') }; break;
       case 'ledger': it = { kind: 'demo', title: plain(b.title) || 'Buchungs-Trainer' }; break;
+      case 'kpiFlow': it = { kind: 'demo', title: plain(b.title) || 'Kennzahlen-Rechner' }; break;
       case 'slides': {
         const n = (b.slides || []).length;
         const what = lang === 'en' ? `${n} ${n === 1 ? 'slide' : 'slides'}` : `${n} ${n === 1 ? 'Folie' : 'Folien'}`;
@@ -110,7 +112,7 @@ function countOf(key, blocks, items) {
   if (key === 'terms') return n(['definition']);
   if (key === 'formulas') return n(['formula']);
   if (key === 'slides') return blocks.reduce((sum, b) => sum + (b.type === 'slides' ? (b.slides || []).length : 0), 0);
-  if (key === 'interactive') return n(['supplyDemand', 'consumerChoice', 'ledger']);
+  if (key === 'interactive') return n(['supplyDemand', 'consumerChoice', 'ledger', 'kpiFlow']);
   if (key === 'practice') return n(['quiz', 'flashcard']) || items.filter((i) => i.kind === 'heading').length;
   return items.filter((i) => i.kind === 'heading' && i.level === 2).length;
 }

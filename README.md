@@ -21,7 +21,7 @@ Playwright).
 - **Semester & Fächer** – angelegt ist das 1. Semester mit:
   - Personalmanagement & Organisation
   - Economical Framework for Entrepreneurial Decisions
-  - Grundlagen der BWL
+  - Grundlagen der BWL (Kennzahlen vom EBITDA zum Free Cashflow, mit Rechner)
   - Accounting (Buchführung nach HGB, mit Buchungs-Trainer)
   - Rechtliche Rahmenbedingungen unternehmerischer Entscheidungen
   - Kosten- & Leistungsrechnung
@@ -56,6 +56,10 @@ Playwright).
   Bilanz und Bilanzveränderungen, Konten mit Soll und Haben – und ein **Buchungs-Trainer**:
   Geschäftsfälle buchen, Aktivtausch/Passivtausch/Bilanzverlängerung/-verkürzung erkennen,
   Bilanz und T-Konten rechnen mit.
+- **Grundlagen der BWL** (1. Semester): **Vom EBITDA zum Free Cashflow** – Flussdiagramm mit
+  Gewinnseite (EBIT → EBT → Jahresüberschuss) und Cashflow-Seite (NOPAT → Brutto-Cashflow → Free
+  Cashflow), Wasserfälle und ein **Kennzahlen-Rechner**: an 100 Mio € EBITDA sehen, wo wie viel
+  Geld abgeht und was am Ende übrig bleibt.
 - **Überschriften im Fach** – gliedern die Kapitelliste (1 Grundlagen → 1.1, 1.2 …); anlegen,
   umbenennen und zusammen mit den Kapiteln per Ziehen sortieren.
 - **Folien** als Baustein – blättern, wischen, Pfeiltasten oder im Vollbild präsentieren.

@@ -147,6 +147,33 @@ test('Accounting: bookkeeping basics, balance sheet and accounts – with terms,
   assert.ok((await viewer('/api/search?q=Buchungs-Trainer')).data.results.some((r) => r.id === 'accounting-03-konten'));
 });
 
+test('BWL: from EBITDA to the free cash flow – flowchart, waterfalls and the calculator with the 100-Mio example', async () => {
+  const srv = await start({ env: { CONTENT_DIR: CONTENT } });
+  const viewer = await srv.login('user');
+  const { data } = await viewer('/api/subjects/grundlagen-bwl');
+  assert.deepEqual(data.chapters.map((c) => c.id), ['bwl-01-ebitda-cashflow']);
+  assert.deepEqual(data.headings.map((h) => h.title), ['Kennzahlen']);
+  const { chapter, number } = (await viewer('/api/chapters/bwl-01-ebitda-cashflow')).data;
+  assert.equal(number, '1.1');
+  const { blocks } = chapter;
+  // The calculator opens the chapter, with the lecture's example.
+  const calc = blocks.find((b) => b.type === 'kpiFlow');
+  assert.equal(calc.tab, 'interactive');
+  assert.deepEqual([calc.ebitda, calc.abschreibungen, calc.zinsen, calc.steuersatz, calc.investitionen, calc.wc], [100, 20, 10, 30, 30, 5]);
+  const images = blocks.filter((b) => b.type === 'image');
+  assert.deepEqual(images.map((i) => i.src.replace(/^.*\/[0-9a-f]{8}-/, '')).sort(),
+    ['ebitda-flussdiagramm.svg', 'wasserfall-cashflow.svg', 'wasserfall-gewinnseite.svg', 'wohin-gehen-100-mio.svg']);
+  for (const img of images) assert.equal((await viewer(`/data/${img.src}`)).status, 200, img.src);
+  const terms = blocks.filter((b) => b.type === 'definition').map((d) => d.term);
+  for (const t of ['EBITDA', 'EBIT', 'EBT', 'Jahresüberschuss (EAT)', 'NOPAT', 'Brutto-Cashflow (BCF)', 'Working Capital (WC)', 'Free Cashflow (FCF)', 'Fremdkapital (FK)']) {
+    assert.ok(terms.includes(t), t);
+  }
+  assert.deepEqual(blocks.filter((b) => b.type === 'formula').map((f) => f.title),
+    ['EBIT', 'EBT', 'Steuern', 'Jahresüberschuss', 'NOPAT', 'Brutto-Cashflow', 'Free Cashflow']);
+  assert.ok(blocks.filter((b) => b.type === 'formula').every((f) => f.explanation && f.example));
+  assert.ok((await viewer('/api/search?q=Kennzahlen-Rechner')).data.results.some((r) => r.id === 'bwl-01-ebitda-cashflow'));
+});
+
 test('"heading" in a chapter.json: added once above the chapter — renamed, moved or deleted in the app, it stays so', async () => {
   const dataDir = await tempDir();
   const content = await tempDir();

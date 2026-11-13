@@ -3,7 +3,7 @@
 // The server cleans the same fields (server/schema/chapters.js) — keep in sync.
 import {
   Type, Heading2, List, Quote, Minus, Lightbulb, BookMarked, ChevronRight, Sigma, Layers, CircleHelp,
-  Table, Image, Paperclip, Link2, ChartLine, ChartSpline, Presentation, Scale,
+  Table, Image, Paperclip, Link2, ChartLine, ChartSpline, Presentation, Scale, Workflow,
 } from 'lucide-react';
 
 export const rid = () => Math.random().toString(36).slice(2, 10);
@@ -43,13 +43,17 @@ export const BLOCK_META = {
     label: 'Buchungs-Trainer', icon: Scale, hint: 'Interaktiv: Bilanz, T-Konten, Soll und Haben, Bilanzveränderungen',
     create: () => ({ title: '', caption: '', focus: 'konten' }),
   },
+  kpiFlow: {
+    label: 'Kennzahlen-Rechner', icon: Workflow, hint: 'Interaktiv: vom EBITDA zum Jahresüberschuss und Free Cashflow',
+    create: () => ({ title: '', caption: '', ebitda: 100, abschreibungen: 20, zinsen: 10, steuersatz: 30, ncAufwand: 20, ncErtrag: 0, investitionen: 30, desinvestitionen: 0, wc: 5 }),
+  },
 };
 
 export const BLOCK_GROUPS = [
   { key: 'basic', label: 'Grundlagen', types: ['text', 'heading', 'list', 'quote', 'divider'] },
   { key: 'learn', label: 'Lernen', types: ['definition', 'callout', 'toggle', 'formula', 'slides', 'flashcard', 'quiz'] },
   { key: 'media', label: 'Medien & Daten', types: ['table', 'image', 'files', 'links'] },
-  { key: 'interactive', label: 'Interaktiv', types: ['supplyDemand', 'consumerChoice', 'ledger'] },
+  { key: 'interactive', label: 'Interaktiv', types: ['supplyDemand', 'consumerChoice', 'ledger', 'kpiFlow'] },
 ];
 
 export const blockMeta = (type) => BLOCK_META[type] || BLOCK_META.text;
@@ -61,7 +65,7 @@ const blank = (s) => !String(s ?? '').trim();
 /** A block without content — hidden from viewers. */
 export function isEmptyBlock(b) {
   switch (b.type) {
-    case 'divider': case 'supplyDemand': case 'consumerChoice': case 'ledger': return false;
+    case 'divider': case 'supplyDemand': case 'consumerChoice': case 'ledger': case 'kpiFlow': return false;
     case 'heading': case 'text': return blank(b.text);
     case 'list': return (b.items || []).every(blank);
     case 'quote': case 'formula': return blank(b.text);
