@@ -60,6 +60,12 @@ Playwright).
   Gewinnseite (EBIT → EBT → Jahresüberschuss) und Cashflow-Seite (NOPAT → Brutto-Cashflow → Free
   Cashflow), Wasserfälle und ein **Kennzahlen-Rechner**: an 100 Mio € EBITDA sehen, wo wie viel
   Geld abgeht und was am Ende übrig bleibt.
+- **Präsentationen mit Live-Umfrage** (Admin, Menü „Präsentationen“) – PowerPoint als Folien im
+  Browser, Referentenansicht (aktuelle/nächste Folie, Notizen, Timer, Uhrzeit, Stimmen),
+  Publikumsansicht im Vollbild auf dem Beamer (zweiter Bildschirm oder zweites Gerät). Auf einer
+  Folie ein QR-Code: Das Publikum stimmt ohne Anmeldung am Handy ab, die nächste Folie zeigt das
+  Ergebnis live als Kuchendiagramm; „Ergebnisse löschen“ für Testläufe. Siehe
+  [praesentationen/README.md](praesentationen/README.md).
 - **Überschriften im Fach** – gliedern die Kapitelliste (1 Grundlagen → 1.1, 1.2 …); anlegen,
   umbenennen und zusammen mit den Kapiteln per Ziehen sortieren.
 - **Folien** als Baustein – blättern, wischen, Pfeiltasten oder im Vollbild präsentieren.
@@ -135,7 +141,7 @@ eine fertige `docker-compose.yml` bei (`docker compose up -d`, Details ebenfalls
 
 ```
 ├── index.html              Einstieg (viewport-fit=cover, Manifest, Apple-Meta-Tags)
-├── vite.config.js          Dev-Server 4200, Proxy /api + /data → 4300
+├── vite.config.js          Dev-Server 4200, Proxy /api + /data + /folien → 4300
 ├── .env.example            Vorlage für die .env (Passwörter)
 ├── public/                 manifest.webmanifest, icons/
 ├── data/                   ⚠️ gitignored – Datenbank und hochgeladene Dateien
@@ -151,7 +157,9 @@ eine fertige `docker-compose.yml` bei (`docker compose up -d`, Details ebenfalls
 │   ├── http.js             Fehler-Handler, Host-/CSRF-/Security-Header-Guards
 │   ├── content.js          Inhaltspakete aus content/ beim Start importieren
 │   ├── files.js, upload.js Dateinamen, Pfadprüfung, Uploads
-│   └── routes/             catalog (Semester/Fächer), chapters, trash, search
+│   ├── presentations.js    Präsentationen aus praesentationen/ (Folien, Notizen, Umfragen)
+│   ├── polls.js, live.js   Stimmen (data/polls.json), Live-Ereignisse (Server-Sent Events)
+│   └── routes/             catalog (Semester/Fächer), chapters, trash, search, tickets, presentations
 ├── src/
 │   ├── main.jsx, App.jsx   React-Root, Login-Schranke, Shell, Routen (lazy)
 │   ├── pages/              eine Datei pro Seite
@@ -159,6 +167,7 @@ eine fertige `docker-compose.yml` bei (`docker compose up -d`, Details ebenfalls
 │   ├── lib/                Logik ohne UI (api, auth, autosave, blocks, inline …)
 │   └── styles/             base.css + eine Datei pro Bereich (siehe README dort)
 ├── content/                Inhaltspakete (Kapitel + Abbildungen), einmal importiert
+├── praesentationen/        PowerPoints als Folienbilder + Notizen, Umfragen (build.py)
 ├── tests/                  API-/Unit-Tests (node:test)
 ├── e2e/                    Browser-Tests (Playwright, Handy + Desktop)
 ├── scripts/                Lizenz-Check, Icon-Generator

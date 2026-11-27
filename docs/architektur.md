@@ -13,6 +13,12 @@ Browser (React SPA)  ──fetch, Cookie + X-Requested-With──▶  Express (s
 - **Entwicklung:** Vite (4200) liefert das Frontend und leitet `/api` und `/data`
   an Express (4300) weiter – eine Origin, Cookies funktionieren wie in Produktion.
 - **Produktion:** ein Prozess auf 4300 liefert API, `/data` und `dist/` aus.
+- **Präsentationen** (`server/presentations.js`, `polls.js`, `live.js`): Folienbilder und Notizen
+  kommen fertig aus `praesentationen/` (mit `build.py` aus der PowerPoint erzeugt), `/folien/…`
+  nur angemeldet. Stimmen der öffentlichen Abstimmungsseite `/vote/…` liegen getrennt in
+  `data/polls.json` – öffentliche Schreibzugriffe berühren `db.json` nie. Referenten- und
+  Publikumsansicht halten sich auf einem Rechner per BroadcastChannel, über Geräte hinweg per
+  Server-Sent Events (`/api/presentations/<id>/events`) im Gleichschritt.
 
 ## Datenmodell (`data/db.json`)
 

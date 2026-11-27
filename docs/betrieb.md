@@ -108,6 +108,16 @@ Getestet mit Docker 29 / Compose 5: Start, Host-Prüfung (fremde Domain → 403)
 
 Den Token widerrufen: auf GitHub löschen und auf dem Server `rm ~/.git-credentials`.
 
+## Präsentationen und Live-Umfragen
+
+- Die Abstimmungsseiten `/vote/…` sind öffentlich (ohne Anmeldung) – sie zeigen nur die Frage
+  und nehmen eine Stimme an. Die Adresse auf dem QR-Code: `PUBLIC_URL` in der `.env`, sonst die
+  erste Domain aus `ALLOWED_HOSTS` mit `https://`.
+- Live-Updates laufen über Server-Sent Events (`/api/presentations/<id>/events`), ganz normales
+  HTTPS – in Nginx Proxy Manager ist nichts einzustellen (der Server schickt `X-Accel-Buffering: no`
+  und alle 25 s ein Lebenszeichen).
+- Neue oder geänderte PowerPoint: siehe [praesentationen/README.md](../praesentationen/README.md).
+
 ## Passwörter ändern
 
 Neues Passwort in die `.env` schreiben und den Server neu starten. Alle Geräte
@@ -120,6 +130,7 @@ Alle Inhalte liegen in `data/`:
 - `data/db.json` – Semester, Fächer, Kapitel, Papierkorb
 - `data/chapters/` – hochgeladene Dateien
 - `data/backups/` – automatische Snapshots der Datenbank (die letzten 10)
+- `data/polls.json` – Stimmen der Live-Umfragen (Präsentationen)
 
 Für ein Backup genügt es, den ganzen Ordner `data/` zu kopieren. Wiederherstellen:
 Server stoppen, `data/` zurückkopieren (oder einen Snapshot aus `data/backups/`
@@ -129,7 +140,7 @@ als `data/db.json` ablegen), Server starten.
 
 - Gelöschte Bilder/Dateien eines Bausteins bleiben auf der Platte, bis das ganze
   Kapitel aus dem Papierkorb gelöscht wird.
-- Keine Live-Aktualisierung zwischen Geräten; gleichzeitiges Bearbeiten desselben
+- Keine Live-Aktualisierung zwischen Geräten (außer bei Präsentationen); gleichzeitiges Bearbeiten desselben
   Kapitels wird erkannt (409) statt zusammengeführt.
 - Kein Offline-Modus (Service Worker).
 - Der Lernfortschritt liegt pro Gerät im Browser, nicht auf dem Server.

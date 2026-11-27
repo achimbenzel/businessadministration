@@ -1,0 +1,23 @@
+{
+  "id": "mitarbeiterbindung",
+  "version": 1,
+  "title": "Mitarbeiterbindung in KMU",
+  "subtitle": "Personalmanagement · Gruppenpräsentation",
+  "source": "Praesentation_Mitarbeiterbindung.pptx",
+  "polls": [
+    {
+      "id": "arbeitgeber",
+      "question": "Was würde Sie bei Ihrem jetzigen Arbeitgeber halten?",
+      "hint": "Ein anderes Unternehmen bietet Ihnen eine vergleichbare Stelle an. Eine Antwort pro Person.",
+      "options": [
+        "Gehalt und Zusatzleistungen",
+        "Team und Arbeitsklima",
+        "Meine Führungskraft",
+        "Flexibilität bei Zeit und Ort",
+        "Entwicklung und Weiterbildung"
+      ],
+      "qr": { "slide": 3, "box": [7.1, 36, 28.4, 48] },
+      "results": { "slide": 4, "box": [4.5, 24, 91, 64] }
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "source": "Praesentation_Mitarbeiterbindung.pptx",
+  "slides": [
+    {
+      "file": "folie-01.png",
+      "thumb": "klein/folie-01.jpg",
+      "notes": "SPRECHTEXT (ca. 30 Sek.)\n„Herzlich willkommen zu unserer Präsentation ‚Mitarbeiterbindung in KMU‘. Wir sind [Namen]. In den nächsten gut 40 Minuten klären wir die Begriffe, schauen auf aktuelle Zahlen und ein Praxisbeispiel – und Sie werden selbst aktiv.“"
+    },
+    {
+      "file": "folie-02.png",
+      "thumb": "klein/folie-02.jpg",
+      "notes": "SPRECHTEXT (ca. 1 Min.)\n„Wir starten mit einer kurzen Umfrage. Dann klären wir die Begriffe KMU, Mittelstand und Mitarbeiterbindung, zeigen mit aktuellen Zahlen, warum das Thema für KMU so drängend ist, und stellen die Maßnahmen nach Herzer et al. vor. Im Praxisbeispiel TechDivision prüfen wir diese Maßnahmen, leiten unsere Forschungsfrage ab – und am Ende lösen Sie eine kurze Fallaufgabe und wir diskutieren.“\n\nZEITPLAN (Ziel: ca. 43 Min., Vorgabe 40–45 Min.)\n- Folie 1–4    Begrüßung, Gliederung, Einstiegsumfrage + Ergebnis ca. 4 Min.\n- Folie 5–9    Termini ..................................... ca. 4,25 Min.\n- Folie 10–15   Warum Mitarbeiterbindung in KMU, Studienlage ...... ca. 5,75 Min.\n- Folie 16–21  Maßnahmen nach Herzer et al. ................... ca. 5,75 Min.\n- Folie 22–31  Praxisbeispiel und Forschungsfrage .............. ca. 12,25 Min.\n- Folie 32     Fallaufgabe (Paararbeit + Plenum) ............... ca. 5 Min.\n- Folie 33     Diskussion .................................. ca. 5 Min. (Puffer)\n- Folie 34     Fazit ....................................... ca. 1 Min.\nSumme Vortrag ca. 31 Min., interaktive Teile ca. 12,5 Min.\nKürzen, falls die Zeit knapp wird: Diskussion auf 2 Fragen (Folie 33), Folie 13 und Folie 28 nur in einem Satz.\nVerlängern, falls Zeit übrig ist: in der Fallaufgabe mehr Paare vorstellen lassen."
+    },
+    {
+      "file": "folie-03.png",
+      "thumb": "klein/folie-03.jpg",
+      "notes": "INTERAKTION (ca. 2 Min.)\n„Bevor wir in die Theorie gehen, eine kurze Frage an Sie: Stellen Sie sich vor, ein anderes Unternehmen bietet Ihnen eine vergleichbare Stelle an. Was würde Sie am ehesten bei Ihrem jetzigen Arbeitgeber halten? Scannen Sie dazu den QR-Code mit der Handy-Kamera und tippen Sie eine Antwort an.“\n- Optionen A bis E kurz vorlesen, ca. 1 Minute abstimmen lassen.\n- Die Zahl der Stimmen steht oben in der Referentenansicht. Wenn kaum noch neue dazukommen: weiter zur nächsten Folie – dort erscheint das Ergebnis als Kuchendiagramm.\nHinweis: Die Antwortoptionen sind bewusst so gewählt, dass sie zu den Maßnahmen nach Herzer et al. passen (Führung, Flexibilität, Weiterbildung) und mit Gehalt einen materiellen Gegenpol bieten."
+    },
+    {
+      "file": "folie-04.png",
+      "thumb": "klein/folie-04.jpg",
+      "notes": "ERGEBNIS (ca. 1 Min.)\n- Das Kuchendiagramm baut sich live auf, unten steht die Zahl der Stimmen.\n- Ergebnis laut zusammenfassen, z. B.: „Die meisten haben B gewählt, nur wenige A.“\n- Überleitung: „Genau um diese Frage – was Menschen an ein Unternehmen bindet – geht es heute. Wir kommen am Ende in der Diskussion darauf zurück.“"
+    },
+    {
+      "file": "folie-05.png",
+      "thumb": "klein/folie-05.jpg",
+      "notes": "SPRECHTEXT (ca. 15 Sek.)\n„Zuerst klären wir, worüber wir eigentlich sprechen.“"
+    },
+    {
+      "file": "folie-06.png",
+      "thumb": "klein/folie-06.jpg",
+      "notes": "SPRECHTEXT (ca. 1 Min.)\n„KMU steht für kleine und mittlere Unternehmen. Im Alltag – und sogar beim Institut für Mittelstandsforschung – werden KMU und Mittelstand oft gleichbedeutend verwendet. In der Forschung ist das aber umstritten (Welter et al. 2014). Die Frage ist also: Wo verläuft die Grenze? Das klären die nächsten zwei Folien.“"
+    },
+    {
+      "file": "folie-07.png",
+      "thumb": "klein/folie-07.jpg",
+      "notes": "SPRECHTEXT (ca. 1 Min.)\n„Beim Mittelstand ist die Größe nicht entscheidend. Es geht um qualitative Merkmale: Wer führt das Unternehmen, wem gehört es, und ist es wirtschaftlich unabhängig? Historisch stammt der Begriff aus dem Mittelalter und beschrieb die Schicht zwischen Adel und Klerus und der unfreien Landbevölkerung (Hausch 2004). Heute wird ‚Mittelstand‘ auch für die mittlere Einkommensschicht verwendet (Goebel et al. 2010).“\nKÜRZBAR: Den historischen Teil nur in einem Satz erwähnen.\n\nHINWEIS AUS DEM FAKTENCHECK\n- Goebel et al. (2010) sprechen von der „Mittelschicht“ (Haushalte mit 70–150 % des mittleren Einkommens), nicht vom „Mittelstand“ als Unternehmensbegriff. Falls jemand nachfragt: Der Begriff ist doppeldeutig – gesellschaftlich (Schicht) und wirtschaftlich (Unternehmen)."
+    },
+    {
+      "file": "folie-08.png",
+      "thumb": "klein/folie-08.jpg",
+      "notes": "SPRECHTEXT (ca. 1 Min.)\n„Bei KMU ist die Größe entscheidend: Eingeordnet wird nach Umsatz und/oder Beschäftigtenzahl (Welter et al. 2014). Die Europäische Kommission und das IfM Bonn haben dafür eigene Grenzen. Rechts sehen Sie die Definition des IfM als Matrix: Ein KMU hat bis 499 Beschäftigte und bis 50 Millionen Euro Jahresumsatz. Innerhalb davon unterscheidet das IfM Kleinst-, Klein- und mittlere Unternehmen.“\nHINTERGRUND\n- Die EU-Definition zieht die Grenze bei unter 250 Beschäftigten. Darauf bezieht sich später das Praxisbeispiel (über 160 Beschäftigte = KMU nach beiden Definitionen).\n- Die Matrix ist nach der Grafik des IfM Bonn (2021) neu gezeichnet; Inhalt unverändert."
+    },
+    {
+      "file": "folie-09.png",
+      "thumb": "klein/folie-09.jpg",
+      "notes": "SPRECHTEXT (ca. 1,5 Min.)\n„Was meinen wir mit Mitarbeiterbindung? Gemeint sind Verbundenheit, Zugehörigkeit und Identifikation der Mitarbeitenden mit dem Unternehmen. Ziel professioneller Personalarbeit ist es, Leistungs- und Potenzialträger möglichst langfristig zu halten. Im Vordergrund steht die emotionale Bindung – also nicht nur der Vertrag oder das Gehalt. Umgesetzt wird das über verschiedene Instrumente des Personalmarketings (Broich 2015).“\nRückbezug: „Bei der Umfrage vorhin haben viele … gewählt – das passt / passt nicht zur emotionalen Bindung.“"
+    },
+    {
+      "file": "folie-10.png",
+      "thumb": "klein/folie-10.jpg",
+      "notes": "SPRECHTEXT (ca. 15 Sek.)\n„Warum ist das gerade für KMU so wichtig?“"
+    },
+    {
+      "file": "folie-11.png",
+      "thumb": "klein/folie-11.jpg",
+      "notes": "SPRECHTEXT (ca. 1 Min.)\n„Broich nennt mehrere Herausforderungen: den strukturellen und demografischen Wandel, veränderte Wertmaßstäbe der Beschäftigten und zunehmenden Wettbewerbsdruck. KMU konkurrieren dabei mit großen, oft internationalen Unternehmen um dieselben Leute. Wie groß das Problem aktuell ist, zeigt eine neue Studie.“"
+    },
+    {
+      "file": "folie-12.png",
+      "thumb": "klein/folie-12.jpg",
+      "notes": "SPRECHTEXT (ca. 1,5 Min.)\n„Aktuelle Zahlen liefert die KOFA-Studie von Herzer et al. aus dem Jahr 2025. Befragt wurden 815 Personalverantwortliche im IW-Personalpanel, und zwar von Juni bis August 2024.\nErstens: 2024 konnten im Schnitt rund 487.000 offene Stellen rechnerisch nicht besetzt werden – das sind 39,2 % aller offenen Stellen.\nZweitens: 90,7 % der Betriebe sagen, dass Beschäftigte heute höhere Ansprüche an Arbeitgeber stellen als früher. Das ist der Wertewandel von der vorigen Folie in Zahlen.\nDrittens: 75,5 % sagen, dass sie heute mehr Aufwand betreiben als früher, um Beschäftigte zu finden und zu binden.“\nHINTERGRUND\n- Herzer et al. 2025, S. 5 (487.029; 39,2 %), S. 8 (90,7 %), S. 9 (75,5 %); Befragung 11.6.–31.8.2024, S. 6; in den Abbildungen n = 812.\n- Zu 75,5 %: Nach Größe steigt die Zustimmung (1–49 Beschäftigte: 75,0 %, 50–249: 89,4 %, ab 250: 96,6 %; Abbildung S. 9) – nur nennen, wenn gefragt.\n- Alle Werte sind Einschätzungen der Personalverantwortlichen, keine objektiven Messungen."
+    },
+    {
+      "file": "folie-13.png",
+      "thumb": "klein/folie-13.jpg",
+      "notes": "SPRECHTEXT (ca. 45 Sek.)\n„Die gute Nachricht: Bindung lohnt sich. Die Betriebe nutzen im Schnitt mehr als sechs von elf abgefragten Bindungsstrategien. Nur 2,2 % sehen bei keiner davon besonderen Erfolg. Beim Recruiting sind es 6,8 % – also gut dreimal so viele.“\nHINTERGRUND\n- 6,8 %: Herzer et al. 2025, S. 11 (Recruiting); 2,2 % und „elf Ansätze“: S. 16 (Bindung).\n- „Gut dreimal so viele“: 6,8 / 2,2 ≈ 3,1."
+    },
+    {
+      "file": "folie-14.png",
+      "thumb": "klein/folie-14.jpg",
+      "notes": "SPRECHTEXT (ca. 1,25 Min.)\n„Was bedeutet das für KMU? Kleine Betriebe haben deutlich seltener klassische Instrumente. Eine Arbeitgebermarke pflegen 38,4 % der kleinen gegenüber 81,2 % der großen Betriebe, eine betriebliche Altersvorsorge bieten 61,9 % gegenüber 86,4 %, ein Arbeitgebersiegel haben 7,5 % gegenüber 36,1 %. Beim Siegel ist der Abstand fast das Fünffache.“\nHINTERGRUND\n- Herzer et al. 2025, S. 10. Die Studie definiert „klein“ und „groß“ im Text nicht über Beschäftigtenzahlen; in den Abbildungen werden die Größenklassen 1–49, 50–249 und ab 250 Beschäftigte verwendet.\n- 36,1 / 7,5 ≈ 4,8."
+    },
+    {
+      "file": "folie-15.png",
+      "thumb": "klein/folie-15.jpg",
+      "notes": "SPRECHTEXT (ca. 1 Min.)\n„Die Studie betont aber auch die Stärken kleinerer Betriebe: Sie sind schnell, haben kurze Entscheidungswege, sprechen Menschen persönlich an und finden individuelle Lösungen.\nUnsere Folgerung daraus: KMU können eher über Nähe und Kultur binden als über Budget. Ob das in der Praxis funktioniert, sehen wir gleich am Beispiel.“\nHINTERGRUND\n- Herzer et al. 2025, S. 4, 10, 23.\n- „Unsere Folgerung“ ist unsere Einordnung, kein Studienergebnis – so sagen, falls jemand nachfragt."
+    },
+    {
+      "file": "folie-16.png",
+      "thumb": "klein/folie-16.jpg",
+      "notes": "SPRECHTEXT (ca. 15 Sek.)\n„Welche Maßnahmen helfen dabei konkret?“"
+    },
+    {
+      "file": "folie-17.png",
+      "thumb": "klein/folie-17.jpg",
+      "notes": "SPRECHTEXT (ca. 1,5 Min.)\n„Herzer et al. nennen sieben Bindungsinstrumente, die aus Sicht der Unternehmen am erfolgreichsten sind: eine vertrauensvolle Führungskultur, flexible Arbeitszeitmodelle, mobiles Arbeiten, die Einbindung in Veränderungsprozesse, Mitarbeitendengespräche, Weiterbildung und Unterstützung bei Kinderbetreuung und Pflege.  Zwei davon schauen wir uns genauer an: flexible Arbeitszeiten und die Führungskultur. Die anderen fünf greifen wir im Praxisbeispiel auf.“\nHINTERGRUND\n- Herzer et al. 2025, S. 17.\n- In Abbildung 6 (S. 17) stehen die sieben in einer bestimmten Reihenfolge, beginnend mit Kinderbetreuung und Pflege. Ob das eine Rangfolge nach Wirksamkeit ist, vor dem Vortrag im Original prüfen; bis dahin nicht von einer Rangfolge sprechen."
+    },
+    {
+      "file": "folie-18.png",
+      "thumb": "klein/folie-18.jpg",
+      "notes": "SPRECHTEXT (ca. 1 Min.)\n„Bei flexiblen Arbeitszeitmodellen verteilen Beschäftigte ihre Aufgaben eigenverantwortlich auf die Arbeitszeit – etwa mit Gleitzeit, Vertrauensarbeitszeit, Telearbeit oder Arbeitszeitkonten. KMU verbessern so ihre Wettbewerbsfähigkeit, die Motivation und die Lebensqualität der Beschäftigten; das kann auch die Leistung steigern.“"
+    },
+    {
+      "file": "folie-19.png",
+      "thumb": "klein/folie-19.jpg",
+      "notes": "SPRECHTEXT (ca. 1 Min.)\n„Die Wirkung auf die Bindung: Beschäftigte identifizieren sich stärker mit dem Unternehmen, weil sich Beruf und Familie besser vereinbaren lassen. Das Image des Unternehmens steigt, und die Fluktuation sinkt – das spart Personalkosten.“\nHINTERGRUND\n- Laut Herzer et al. (2025, S. 18) könnte sich die Mehrheit der Eltern in Teilzeit bei mehr Flexibilität Vollzeit vorstellen.\nHINWEIS AUS DEM FAKTENCHECK\n- Folie 18 und 19 haben keine Quellenangabe. Bitte die Quelle ergänzen, aus der die Aussagen stammen (vermutlich Broich 2015)."
+    },
+    {
+      "file": "folie-20.png",
+      "thumb": "klein/folie-20.jpg",
+      "notes": "SPRECHTEXT (ca. 1 Min.)\n„Die zweite Maßnahme: eine vertrauensvolle Führungskultur. Führungskräfte müssen die Ziele des Unternehmens mit den Interessen der Mitarbeitenden in Einklang bringen. Eine positive Führungskultur sorgt für Zufriedenheit und ein gutes Betriebsklima. Aber: Ist Betriebsklima messbar? Diese Frage nehmen wir mit in die Diskussion.“"
+    },
+    {
+      "file": "folie-21.png",
+      "thumb": "klein/folie-21.jpg",
+      "notes": "SPRECHTEXT (ca. 1 Min.)\n„Führungskräfte sind Vorbilder. Was sie tun, wirkt sich direkt auf Motivation und Leistung aus. Zufriedenheit, Motivation und Commitment hängen stark von ihnen ab – entscheidend ist vor allem, wie sie Dialog führen und Anerkennung geben. Wie das in einem echten KMU aussieht, zeigt jetzt das Praxisbeispiel.“\nHINTERGRUND\n- Herzer et al. 2025, S. 17: 90,6 % der Betriebe setzen auf Führungskultur, 69,5 % davon bewerten sie als besonders wirkungsvoll (kommt auf Folie 28).\nHINWEIS AUS DEM FAKTENCHECK\n- Folie 20 und 21 haben keine Quellenangabe. Bitte ergänzen."
+    },
+    {
+      "file": "folie-22.png",
+      "thumb": "klein/folie-22.jpg",
+      "notes": "SPRECHTEXT (ca. 30 Sek.)\n„Meine Kolleginnen und Kollegen haben bisher geklärt, was KMU sind, warum Mitarbeiterbindung für sie wichtig ist und welche Maßnahmen Herzer et al. nennen. Ich zeige jetzt, wie das in der Praxis aussieht – am Beispiel eines mittelständischen IT-Unternehmens, das die IHK für München und Oberbayern als Praxisbeispiel dokumentiert hat. Ich vergleiche das Beispiel mit den sieben Kategorien, ziehe Erkenntnisse und leite daraus unsere Forschungsfrage ab. Danach sind Sie mit einer Fallaufgabe dran.“\n\nHINTERGRUND\n- Quelle des Beispiels: IHK für München und Oberbayern, Ratgeber Fachkräfte/Recruiting, „TechDivision GmbH: Informiert und involviert“. Der Beitrag nennt kein Veröffentlichungsdatum und bezieht sich auf die Zeit ab März 2020 (Beginn der Remote-Arbeit).\n- Es ist ein Praxisbericht, keine wissenschaftliche Studie. Das solltest du ehrlich sagen, falls jemand fragt.\n\nWARUM DIESES BEISPIEL (falls gefragt; ersetzt die frühere Folie „Roter Faden“)\n- KMU mit hohem Bindungsdruck: IT-Fachkräfte sind am Markt knapp.\n- Öffentlich dokumentiert und nachprüfbar (IHK-Praxisbeispiel).\n- Die Maßnahmen lassen sich den 7 Kategorien nach Herzer et al. zuordnen.\n- Grenze: Einzelfall, Selbstauskunft, kein Beleg für Verallgemeinerbarkeit – genau das ist Anlass für die Hausarbeit."
+    },
+    {
+      "file": "folie-23.png",
+      "thumb": "klein/folie-23.jpg",
+      "notes": "SPRECHTEXT (ca. 1,25 Min.)\n„TechDivision wurde 2006 gegründet und ist ein IT-Dienstleister, der Unternehmen im Mittelstand bei der Digitalisierung unterstützt. Es gibt zwei Standorte, Kolbermoor und Hamburg, und über 160 Beschäftigte – vor allem Softwareentwickler, Systemadministratoren, IT-Projektleiter und Online-Marketing-Manager. Nach der Beschäftigtenzahl ist das ein KMU, so wie wir es auf Folie 8 definiert haben. Den Fachkräftemangel kennen Sie schon von Folie 12 – hier zeigt er sich ganz konkret.\nDer Punkt ist die Ausgangslage: Der Arbeitsmarkt für IT-Fachkräfte ist laut IHK ‚leer gefegt‘, und das Unternehmen ist auf einem straffen Wachstumskurs. Wer wächst, aber Leute verliert, kommt nicht voran. Deshalb ist Mitarbeiterbindung hier kein Nebenthema, sondern Voraussetzung für die Strategie.“\n\nHINTERGRUND\n- Geschäftsführung: Mitgründer Josef Willkommer; er wird im IHK-Beitrag zitiert.\n- Fachkräftelücke: Im Jahresdurchschnitt 2024 konnten rechnerisch ca. 487.000 offene Stellen nicht besetzt werden, rund 39,2 % aller offenen Stellen (Herzer et al. 2025, S. 5).\n- Warum Bindung statt nur Recruiting? Laut Herzer et al. nutzen Betriebe im Schnitt mehr als sechs der elf abgefragten Bindungsstrategien, und nur 2,2 % der Betriebe sehen bei keiner davon besonderen Erfolg; Bei Recruiting-Strategien sind es 6,8 %, bei Bindung also seltener ohne Erfolg (S. 16).\n- Anknüpfung an die Folie „Herausforderungen“ deiner Kollegin: Wettbewerbsdruck und demografischer Wandel zeigen sich hier konkret als Fachkräftemangel.\nHINWEIS AUS DEM FAKTENCHECK\n- Gründungsjahr: Der IHK-Beitrag und ein Firmenporträt von TechDivision nennen 2006. Branchenverzeichnisse (z. B. wer-zu-wem.de, rosenheimjobs.de) nennen 1997. Falls jemand fragt: Wir folgen der IHK-Quelle; das ältere Datum betrifft vermutlich eine Vorgängerfirma.\n- Folie 8 nennt die IfM-Grenze (bis 499 Beschäftigte); nach EU-Definition liegt die Grenze bei unter 250. TechDivision ist nach beiden ein KMU."
+    },
+    {
+      "file": "folie-24.png",
+      "thumb": "klein/folie-24.jpg",
+      "notes": "SPRECHTEXT (ca. 2 Min.)\n„Was macht TechDivision konkret? Vier Bausteine – und ich ordne jeden gleich einer Kategorie von Herzer et al. zu.\nErstens: Freiräume. Die Teams teilen ihre Arbeit weitgehend selbst ein. Die Bedingung ist: Das Ergebnis stimmt und der Kunde ist zufrieden. Das ist gelebte Vertrauenskultur – Führung über Ergebnisse statt über Kontrolle.\nZweitens: Offene Information. Alle vier Wochen, freitags, gibt es den ‚Bericht zur Lage der Nation‘: Geschäftszahlen, Neueinstellungen, neue Projekte und die Ergebnisse der Mitarbeiterbefragungen. Das bindet die Leute in die Entwicklung des Unternehmens ein.\nDrittens: Dialog. Jahresgespräche mit jedem Mitarbeitenden und regelmäßige Stimmungsumfragen. Im Homeoffice waren die Umfragen zunächst wöchentlich, später alle zwei bis vier Wochen.\nViertens: das Wir-Gefühl. Vier Firmenveranstaltungen im Jahr – vor Corona zum Beispiel Angrillen, ein Familien-Sommerfest, der Besuch des Rosenheimer Herbstfests und die Weihnachtsfeier. Im Homeoffice wurden daraus digitale Treffen. Diesen vierten Baustein finden Sie in der Herzer-Liste nicht – dazu komme ich am Ende.“\n\nHINTERGRUND\n- Das ist die Verbindung zur Theorie deiner Kollegin: Folie 20/20 (Führungskultur: Dialog- und Bestätigungsverhalten) ist hier konkret: Feedback, Offenheit, Ergebnisorientierung.\n- „Vertrauensarbeitszeit“ (Folie 18) liegt nahe an den Freiräumen, ist im Beitrag aber nicht ausdrücklich so benannt. Deshalb auf der Folie „weitgehend selbst einteilen“, nicht „Vertrauensarbeitszeit“.\n- Die Zuordnung der Bausteine zu Kategorien ist unsere Einordnung, nicht die des IHK-Beitrags."
+    },
+    {
+      "file": "folie-25.png",
+      "thumb": "klein/folie-25.jpg",
+      "notes": "SPRECHTEXT (ca. 1,5 Min.)\n„Wirkt das Ganze? Laut Geschäftsführer Josef Willkommer liegt die Kündigungsquote ‚im unteren Prozentbereich‘. Außerdem kommen viele Bewerbungen aus dem Umfeld der eigenen Mitarbeitenden – das spricht dafür, dass sie gern dort arbeiten und das Unternehmen weiterempfehlen. Er sieht auch eine Grenze: Digitale Treffen kamen gut an, ersetzen gemeinsame Präsenzveranstaltungen aber nicht vollständig.\nWichtig ist die Einordnung: Das ist die Selbstauskunft des Unternehmens. Es gibt keine genauen Zahlen und keine unabhängige Evaluation. Das Beispiel zeigt also, was funktionieren kann – es beweist es nicht.“\n\nHINTERGRUND\n- Anknüpfung an Folie 19 deiner Kollegin („Fluktuation nimmt ab → senkt Personalkosten“) und Folie 20 („Ist Betriebsklima messbar?“): Hier sieht man genau dieses Messproblem.\n- Empfehlungen: Herzer et al. nennen Mitarbeiterempfehlungen als erfolgreichsten Recruiting-Weg (75,5 % der Betriebe nutzen sie, 60,3 % davon bewerten sie als besonders erfolgreich, S. 12). Gute Bindung und gutes Recruiting hängen also zusammen – Bindung zahlt auf Gewinnung ein.\n- Kritischer Punkt für die Diskussion: Befragungen sind laut Herzer et al. in rund jedem dritten Unternehmen verbreitet, gelten aber nur selten als besonders wirksam (S. 21). TechDivision nutzt sie dagegen aktiv und kombiniert sie mit dem Bericht zur Lage – vermutlich entscheidet, ob man aus den Ergebnissen etwas macht (das ist unsere Vermutung, nicht belegt)."
+    },
+    {
+      "file": "folie-26.png",
+      "thumb": "klein/folie-26.jpg",
+      "notes": "SPRECHTEXT (ca. 1,5 Min.)\n„Jetzt legen wir TechDivision neben die sieben Kategorien von Herzer et al. Vier sind klar erkennbar: die vertrauensvolle Führungskultur durch die Freiräume der Teams, die Einbindung durch den ‚Bericht zur Lage der Nation‘, die Mitarbeitendengespräche und das mobile Arbeiten seit März 2020.\nFlexible Arbeitszeiten sind nur teilweise belegt: Die Teams teilen ihre Arbeit selbst ein, konkrete Modelle werden aber nicht genannt.\nWeiterbildung und Kinderbetreuung oder Pflege kommen im Beitrag nicht vor. Wichtig: Nicht genannt heißt nicht, dass es das nicht gibt – der IHK-Beitrag ist ein kurzer Praxisbericht, keine vollständige Bestandsaufnahme.“\nHINTERGRUND\n- Die Zuordnung ist unsere Einordnung, nicht die des IHK-Beitrags.\n- Ein Arbeitgeberporträt von TechDivision auf rosenheimjobs.de erwähnt „vielseitige Weiterbildungsmöglichkeiten“. Das ist eine Selbstdarstellung des Unternehmens und nicht Teil unseres Praxisbeispiels – nur erwähnen, falls jemand nachfragt."
+    },
+    {
+      "file": "folie-27.png",
+      "thumb": "klein/folie-27.jpg",
+      "notes": "SPRECHTEXT (ca. 1 Min.)\n„Was sagt die Studie zur Einbindung in Veränderungsprozesse? Diese Strategie bewerten kleine Betriebe am häufigsten als besonders erfolgreich: 47,8 %, mittlere 38,4 %, große nur 28,9 %. Das spricht dafür, dass KMU hier einen Heimvorteil haben – kurze Wege, persönlicher Kontakt. Genau das macht TechDivision mit dem ‚Bericht zur Lage der Nation‘.“\nHINTERGRUND\n- Herzer et al. 2025, S. 19. Die Werte sind Einschätzungen der Personalverantwortlichen („besonders erfolgreich“), keine gemessene Wirkung.\n- Ob sich die Prozentwerte auf alle Betriebe der Größenklasse oder nur auf die Nutzer der Maßnahme beziehen, ist im Text nicht eindeutig – vor dem Vortrag im Original prüfen."
+    },
+    {
+      "file": "folie-28.png",
+      "thumb": "klein/folie-28.jpg",
+      "notes": "SPRECHTEXT (ca. 1,5 Min.)\n„Drei weitere Befunde passen zum Beispiel. Erstens: Führungskultur. 90,6 % der Betriebe setzen auf eine vertrauensvolle Führungskultur, und knapp 70 % von ihnen bewerten sie als besonders wirkungsvoll – das ist der Kern bei TechDivision.\nZweitens: Mitarbeitendengespräche. 82 % führen sie heute, 2020 waren es 74,6 %.\nDrittens – und das ist die Lücke: Unterstützung bei Kinderbetreuung und Pflege. Betriebe mit einem solchen Angebot haben zu 56,1 % eine sehr geringe Fluktuation, Betriebe ohne Angebot zu 43,9 %. Das ist ein Zusammenhang, kein Beweis für Ursache und Wirkung. Bei TechDivision ist dazu nichts dokumentiert.“\nHINTERGRUND\n- Herzer et al. 2025, S. 17 (Führungskultur; Kinderbetreuung/Pflege), S. 18 (Gespräche).\n- Weiterbildung: Klare Weiterbildungs- oder Entwicklungspfade gibt es nur in knapp der Hälfte der Betriebe (S. 20).\n- Flexibilität: Die meisten Eltern, die wegen der Kinderbetreuung in Teilzeit arbeiten, könnten sich bei mehr Flexibilität bei Zeit und Ort Vollzeit vorstellen (S. 18)."
+    },
+    {
+      "file": "folie-29.png",
+      "thumb": "klein/folie-29.jpg",
+      "notes": "SPRECHTEXT (ca. 1,25 Min.)\n„Was nehmen wir aus dem Beispiel mit? Drei Dinge.\nErstens: Es ist ein Bündel. Vier der sieben Kategorien sind klar erkennbar, eine teilweise. TechDivision verlässt sich nicht auf eine einzelne Maßnahme, sondern kombiniert Vertrauen, Information und Dialog.\nZweitens: Der Schwerpunkt liegt auf Kultur und Kommunikation. Das sind Dinge, die vor allem Haltung und Zeit erfordern, weniger Budget – das ist unsere Einordnung. Die Studie sieht als Stärken von KMU Schnelligkeit, persönliche Ansprache, kurze Entscheidungswege und individuelle Lösungen. Das passt zusammen.\nDrittens: Es bleiben Lücken. Weiterbildung und Vereinbarkeit sind nicht dokumentiert. Und das Wir-Gefühl durch Events und Familieneinbindung kommt in der Herzer-Liste gar nicht vor. Die sieben Kategorien sind also nicht das ganze Bild. Außerdem wissen wir nicht, welcher Baustein wirklich den Unterschied macht.“\n\nHINTERGRUND\n- Herzer et al. schreiben, dass kleinere Betriebe durch Tempo, persönliche Ansprache und individuelle Lösungen punkten können (S. 4, S. 23).\n- Aber: KMU haben weniger Mittel für klassische Instrumente. Beispiele aus der Studie: Arbeitgebermarke 38,4 % (kleine) vs. 81,2 % (große), Betriebliche Altersvorsorge 61,9 % vs. 86,4 %, Arbeitgebersiegel 7,5 % vs. 36,1 % (S. 10). Das ist der Link zur nächsten Folie."
+    },
+    {
+      "file": "folie-30.png",
+      "thumb": "klein/folie-30.jpg",
+      "notes": "SPRECHTEXT (ca. 1 Min., Zahlen sind von Folie 12 und 14 bekannt – nur kurz erinnern)\n„Wie kommen wir von diesem Beispiel zu unserer Forschungsfrage? In drei Schritten.\nDer Befund: KMU stehen unter Druck. Es fehlen Fachkräfte, und 90,7 % der Betriebe in der Studie stimmen zu, dass Beschäftigte heute höhere Ansprüche an Arbeitgeber stellen. Gleichzeitig haben kleine Unternehmen weniger Mittel: Nur 38,4 % der kleinen Betriebe haben eine Arbeitgebermarke, bei den großen sind es 81,2 %.\nDie Lücke: TechDivision zeigt, was wirken kann. Aber wir wissen nicht, welcher Faktor entscheidend ist, ob es sich übertragen lässt, und wie ein KMU mit begrenzten Mitteln gezielt vorgehen sollte.\nDaraus folgt: Wir fragen erstens nach den Faktoren, die Bindung beeinflussen – und zweitens danach, wie das Personalmanagement sie gezielt einsetzen kann.“\n\nHINTERGRUND\n- 90,7 % Zustimmung zu „höhere Ansprüche“ und 75,5 % mit mehr Aufwand für Recruiting und Bindung als früher: Herzer et al. 2025, S. 8–9.\n- Arbeitgebermarke 38,4 % vs. 81,2 % (kleine vs. große Unternehmen): S. 10.\n- Zusammenhang zu Folie 11 deiner Kollegin („Herausforderungen“): strukturelle, demografische Veränderungen, Wertewandel, Wettbewerbsdruck – das ist der Befund."
+    },
+    {
+      "file": "folie-31.png",
+      "thumb": "klein/folie-31.jpg",
+      "notes": "SPRECHTEXT (ca. 1 Min.)\n„Unsere Forschungsfrage lautet: [Frage vorlesen]. Sie hat zwei Teile. Erstens: Welche Faktoren beeinflussen die Bindung in KMU? Im Beispiel haben wir Führung, Information, Dialog und Flexibilität gesehen – und das Wir-Gefühl als möglichen weiteren Faktor. Zweitens: Wie kann das Personalmanagement diese Faktoren gezielt einsetzen? Das ist die Frage nach den Instrumenten und danach, was ein KMU mit begrenzten Mitteln priorisieren sollte. Beides untersuchen wir in der Hausarbeit auf Basis wissenschaftlicher Literatur. Jetzt sind Sie dran – mit einer kurzen Fallaufgabe.“\n\nHINTERGRUND\n- Faktoren und Maßnahmen sind nicht dasselbe: Ein Faktor ist das, was Bindung beeinflusst (z. B. Führungsqualität, Zufriedenheit, Entwicklungsperspektiven); eine Maßnahme ist das Instrument, mit dem ein Unternehmen darauf einwirkt (z. B. Mitarbeitendengespräch). Die Frage verbindet beides: erst Faktoren verstehen, dann Maßnahmen gezielt wählen.\n- Die Hausarbeit schreiben andere Gruppenmitglieder. Wir stellen hier nur die Hinleitung dar und greifen den Ergebnissen nicht vor. Auf Nachfragen zum Inhalt: „Das untersuchen wir in der Hausarbeit.“\n- Die Anknüpfungspunkte auf der Folie sind unsere Beobachtungen aus dem Beispiel, keine Ergebnisse. Bitte mit den Verfassern der Hausarbeit abstimmen, ob die Teilfragen so formuliert werden sollen."
+    },
+    {
+      "file": "folie-32.png",
+      "thumb": "klein/folie-32.jpg",
+      "notes": "INTERAKTION (ca. 5 Min.: 2 Min. Paararbeit, 3 Min. Plenum)\n„Jetzt sind Sie dran. Stellen Sie sich vor, Sie übernehmen die Personalarbeit in diesem Metallbaubetrieb. 45 Beschäftigte, ländliche Region, zwei erfahrene Fachkräfte sind im letzten Jahr gegangen, und es gibt kaum Budget. Bitte wählen Sie zu zweit zwei der sieben Maßnahmen aus und begründen Sie: Welchen Bindungsfaktor sprechen Sie an – und kostet das eher Geld oder eher Zeit? Sie haben zwei Minuten.“\nMODERATION\n- Nach 2 Minuten zwei bis drei Paare vorstellen lassen; Maßnahmen an der Tafel mitzählen.\n- Leitfrage im Plenum: „Was lässt sich von TechDivision übertragen, was nicht?“\n- Mögliche Impulse: Führungskultur und Gespräche kosten vor allem Zeit (passt zu den KMU-Stärken, Folie 15). Homeoffice ist im Metallbau nur begrenzt möglich – hier sind flexible Arbeitszeiten realistischer. Kinderbetreuung und Pflege werden selten angeboten, sind aber mit sehr geringer Fluktuation verbunden (56,1 % vs. 43,9 %, Herzer et al. 2025, S. 17).\n- Verbindung zur Forschungsfrage, Teil 2: genau diese Frage – gezielter Einsatz mit knappen Mitteln – untersucht die Hausarbeit.\n- Das Fallbeispiel ist erfunden; so ankündigen."
+    },
+    {
+      "file": "folie-33.png",
+      "thumb": "klein/folie-33.jpg",
+      "notes": "MODERATION (ca. 5 Min., Puffer: je nach Restzeit 2–3 Fragen auswählen)\n1) Übertragbarkeit: TechDivision hat einen besonders engen IT-Arbeitsmarkt. Was gilt auch für Handwerk, Handel, Pflege? Impuls: Die Studie sieht KMU-Stärken in Schnelligkeit, persönlicher Ansprache und kurzen Entscheidungswegen (Folie 15).\n2) Grenzen von Homeoffice und Selbstorganisation: Der Geschäftsführer sieht digitale Treffen nicht als vollen Ersatz für Präsenzveranstaltungen (Folie 25). Wie hält man das Wir-Gefühl, wenn alle remote arbeiten?\n3) Materiell vs. immateriell: Auf das Ergebnis der Einstiegsumfrage (Folie 3) zurückkommen: „Am Anfang haben die meisten von Ihnen … gewählt.“ Keine richtige Antwort; Anknüpfung an Folie 9 (Broich 2015): emotionale Bindung steht im Vordergrund.\n4) Messbarkeit: Knüpft an Folie 20 („Ist Betriebsklima messbar?“) und die fehlenden Zahlen bei TechDivision an. Mögliche Kennzahlen: Fluktuationsquote, Betriebszugehörigkeit, Mitarbeiterbefragung, Weiterempfehlung.\nHinweis: Die frühere Frage zur Priorisierung bei knappem Budget steckt jetzt in der Fallaufgabe (Folie 32)."
+    },
+    {
+      "file": "folie-34.png",
+      "thumb": "klein/folie-34.jpg",
+      "notes": "SPRECHTEXT (ca. 1 Min.)\n„Zum Schluss vier Kernaussagen. Erstens: Mitarbeiterbindung ist vor allem emotionale Bindung. Zweitens: Der Druck auf KMU wächst, und sie haben weniger Mittel als große Unternehmen. Drittens: Sie haben aber eigene Stärken – TechDivision zeigt, wie ein Bündel aus Führung, Information und Dialog aussehen kann, auch wenn die Wirkung nur als Selbstauskunft belegt ist. Und viertens: Offen bleibt, welche Faktoren wirklich entscheiden und wie man sie gezielt einsetzt. Das untersuchen wir in der Hausarbeit. Vielen Dank für Ihre Aufmerksamkeit und Ihre Beiträge!“\nHINTERGRUND\n- 1: Broich 2015 (Folie 9). 2: Herzer et al. 2025 (Folie 12–15). 3: IHK o. D. (Folie 23–29). 4: Forschungsfrage (Folie 31).\nHANDLUNGSAUFFORDERUNG\n- Auf die letzte Zeile der Folie hinweisen: Folien und Quellen stehen auf OLAT; Praxiserfahrungen aus den eigenen Unternehmen sind willkommen – gern auch per Mail für die Hausarbeit."
+    },
+    {
+      "file": "folie-35.png",
+      "thumb": "klein/folie-35.jpg",
+      "notes": "Abschlussfolie – während der letzten Worte des Fazits einblenden und stehen lassen, bis die Fragen beantwortet sind.\nSPRECHTEXT: „Vielen Dank für eure Aufmerksamkeit! Wir freuen uns auf eure Fragen.“"
+    },
+    {
+      "file": "folie-36.png",
+      "thumb": "klein/folie-36.jpg",
+      "notes": "Quellenfolie – nicht vortragen, nur kurz zeigen.\nHinweis: Die Folien inkl. Quellenübersicht dem Dozenten einen Tag vorher per E-Mail schicken, ausgedruckt mitbringen und nach dem Vortrag über OLAT bereitstellen.\nOFFEN: Die Adresse der IfM-Seite und das Abrufdatum bitte selbst im Browser prüfen; die Seite war für uns nicht direkt abrufbar."
+    }
+  ]
+}

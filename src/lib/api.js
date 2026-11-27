@@ -93,6 +93,15 @@ export const api = {
 
   // Search
   search: (q, signal) => request(`/api/search?q=${enc(q)}`, { signal }).then((d) => d.results),
+
+  // Presentations with live polls
+  presentations: () => request('/api/presentations').then((d) => d.presentations),
+  presentation: (id) => request(`/api/presentations/${enc(id)}`),
+  showSlide: (id, state) => request(`/api/presentations/${enc(id)}/state`, { method: 'POST', json: state }).then((d) => d.state),
+  resetPoll: (pollId) => request(`/api/polls/${enc(pollId)}/votes`, { method: 'DELETE' }),
+  // The voting page (no login).
+  publicPoll: (pollId) => request(`/api/public/polls/${enc(pollId)}`),
+  vote: (pollId, option) => request(`/api/public/polls/${enc(pollId)}/vote`, { method: 'POST', json: { option } }).then((d) => d.voted),
 };
 
 /** URL of an uploaded file (blocks store paths like "chapters/<id>/<name>"). */

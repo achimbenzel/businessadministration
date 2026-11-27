@@ -15,6 +15,8 @@ import chaptersRouter, { canSeeChapterFiles } from './routes/chapters.js';
 import trashRouter from './routes/trash.js';
 import searchRouter from './routes/search.js';
 import ticketsRouter from './routes/tickets.js';
+import presentationsRouter, { publicPollsRouter } from './routes/presentations.js';
+import { getPresentation, slideFile } from './presentations.js';
 
 export function createApp() {
   const app = express();
@@ -30,6 +32,7 @@ export function createApp() {
   app.use(express.json({ limit: '5mb' }));
   app.get('/api/health', (_req, res) => res.json({ ok: true }));
   app.use(authRouter());
+  app.use(publicPollsRouter()); // the voting page behind the QR code: no login
   // Everything below needs a signed-in user; writes additionally check for
   // the admin role in their routes (requireAdmin).
   app.use('/api', requireAuth);
@@ -38,6 +41,7 @@ export function createApp() {
   app.use(trashRouter());
   app.use(searchRouter());
   app.use(ticketsRouter());
+  app.use(presentationsRouter());
   app.use('/api', (_req, res) => res.status(404).json({ error: 'not_found', message: 'Unbekannte API-Adresse.' }));
 
   // ---- Uploaded files: signed-in users only, and only files of chapters they may see.
@@ -50,12 +54,22 @@ export function createApp() {
     app.use(`/data/${root}`, express.static(path.join(DATA_DIR, root), { dotfiles: 'deny', index: false, fallthrough: false, setHeaders: dataHeaders }));
   }
 
+  // ---- Slide images of the presentations: signed-in users only.
+  app.get(/^\/folien\/([a-z0-9-]+)\/((?:klein\/)?folie-\d{2,3}\.(?:png|jpg))$/, requireAuth, (req, res) => {
+    const p = getPresentation(req.params[0]);
+    const file = p && slideFile(p, req.params[1]);
+    if (!file) return res.status(404).end();
+    // The URL carries the version (?v=…): a new build gets new addresses.
+    return res.sendFile(file, { headers: { 'Cache-Control': 'private, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff' } });
+  });
+  app.use('/folien', (_req, res) => res.status(404).end());
+
   // ---- The built frontend (production). The page itself is public — it only
   // shows the login until /api/auth/me says who you are.
   if (fs.existsSync(path.join(DIST_DIR, 'index.html'))) {
     app.use('/assets', express.static(path.join(DIST_DIR, 'assets'), { immutable: true, maxAge: '1y', fallthrough: false }));
     app.use(express.static(DIST_DIR, { index: false, maxAge: '1h' }));
-    app.get(/^(?!\/(api|data)\/).*/, (_req, res) => {
+    app.get(/^(?!\/(api|data|folien)\/).*/, (_req, res) => {
       res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.join(DIST_DIR, 'index.html'));
     });

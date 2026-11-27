@@ -12,6 +12,8 @@ import { createApp } from './app.js';
 import { cleanTmp } from './upload.js';
 import { purgeOldTrash } from './routes/trash.js';
 import { importContentPacks } from './content.js';
+import { loadPresentations } from './presentations.js';
+import { flushPolls } from './polls.js';
 
 const { errors, warnings } = checkAuthConfig();
 if (errors.length) {
@@ -26,6 +28,9 @@ await fsp.mkdir(DATA_DIR, { recursive: true });
 await loadDB();
 const LABEL = { imported: 'Kapitel aus content/ neu importiert', updated: 'Kapitel aus content/ aktualisiert', draft: 'Kapitel aus content/: neue Version als Entwurf', subject: 'Fach aus content/ angelegt', subjectUpdated: 'Fach aus content/ aktualisiert', heading: 'Überschrift aus content/ angelegt' };
 for (const { id, action } of await importContentPacks()) console.log(`  ${LABEL[action]}: ${id}`);
+for (const p of loadPresentations().values()) {
+  console.log(`  Präsentation: ${p.title} (${p.slides.length} Folien${p.polls.length ? `, Umfrage: ${p.polls.map((x) => `/vote/${x.id}`).join(', ')}` : ''})`);
+}
 await cleanTmp().catch(() => {});
 await purgeOldTrash().catch((err) => console.warn('  trash purge failed:', err.message));
 
@@ -47,6 +52,7 @@ server.on('error', (err) => {
 async function shutdown() {
   server.close();
   await drainWrites();
+  await flushPolls();
   process.exit(0);
 }
 process.on('SIGINT', shutdown);

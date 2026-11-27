@@ -18,7 +18,11 @@ before(async () => {
   if (!fs.existsSync(path.join(ROOT, 'dist/index.html'))) throw new Error('No build found — run `npm run build` first.');
   srv = await startServer({ env: { NODE_ENV: 'production' } });
   admin = await srv.login('admin');
-  browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
+  // PW_CHANNEL=chrome: an installed Chrome; PW_EXECUTABLE_PATH: a browser build other than Playwright's own.
+  browser = await chromium.launch({
+    ...(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}),
+    ...(process.env.PW_EXECUTABLE_PATH ? { executablePath: process.env.PW_EXECUTABLE_PATH } : {}),
+  });
 });
 after(async () => {
   await browser?.close();
@@ -474,6 +478,90 @@ test('slides: page through, keys, present; formulas are typeset', async () => {
   await page.click('.ch-tab:has-text("Formeln")');
   await page.waitForSelector('.blk-formula .m-op');
   await ctx.close();
+});
+
+test('presentation: presenter and audience window in step, voting on the phone without login, live pie chart, reset', async () => {
+  const pres = '/praesentationen/mitarbeiterbindung';
+  // Admin on the laptop: through the menu to the presentation, then present from slide 3.
+  const { ctx, page } = await open(DESKTOP);
+  await login(page, 'Admin', PASSWORDS.admin);
+  await page.click('.sidebar >> text=Präsentationen');
+  await page.click('.pr-card');
+  await page.waitForSelector('.pr-poll');
+  assert.equal(await page.locator('.pr-thumb').count(), 36);
+  await page.locator('.pr-thumb').nth(2).click();
+  await page.waitForURL(/referent\?folie=3$/);
+  const votes = () => page.locator('.pr-votes').getAttribute('data-total');
+  await page.locator('.pr-current .pr-qr-tile img').waitFor();
+  assert.ok(await page.locator('.pr-current .pr-qr-tile img').evaluate((img) => img.complete && img.naturalWidth > 0), 'the QR code is shown');
+  assert.equal(await votes(), '0');
+  assert.match(await page.locator('.pr-notes-text').textContent(), /QR-Code/);
+
+  // The audience window (same browser) follows.
+  const audience = await ctx.newPage();
+  await audience.goto(`${srv.base}${pres}/publikum`);
+  await audience.locator('.pr-audience .pr-slide[data-slide="3"] .pr-qr').waitFor();
+
+  // Phone without login: scan → vote.
+  const phone = await open(PHONE, { allow401: true });
+  const qrUrl = new URL(await page.locator('.pr-qr-url').first().textContent(), 'http://x').pathname;
+  assert.equal(qrUrl.replace(/^.*\/vote\//, '/vote/'), '/vote/arbeitgeber');
+  await phone.page.goto(`${srv.base}/vote/arbeitgeber`);
+  await phone.page.locator('.vote-option:has-text("Team und Arbeitsklima")').click();
+  await phone.page.click('.vote-send');
+  await phone.page.locator('.vote-done:has-text("B – Team und Arbeitsklima")').waitFor();
+  assert.equal(await phone.page.locator('.cookie').count(), 0, 'no cookie banner over the answers');
+  assert.ok(await sideways(phone.page) <= 1, 'voting page scrolls sideways');
+  await phone.page.reload();
+  await phone.page.locator('.vote-done').waitFor(); // one vote per browser: remembered
+  await page.locator('.pr-votes[data-total="1"]').waitFor();
+  await audience.locator('.pr-qr-count[data-total="1"]').waitFor();
+
+  // Next slide: the results, live on both screens.
+  await page.keyboard.press('ArrowRight');
+  await audience.locator('.pr-audience .pr-slide[data-slide="4"] .pr-results').waitFor();
+  const legend = (p, letter) => p.locator(`.pr-legend li:has(.pr-legend-letter:text-is("${letter}")) .pr-legend-count`);
+  assert.equal(await legend(audience, 'B').textContent(), '1');
+  const other = await open(PHONE, { allow401: true });
+  await other.page.goto(`${srv.base}/vote/arbeitgeber`);
+  await other.page.locator('.vote-option:has-text("Flexibilität")').click();
+  await other.page.click('.vote-send');
+  await other.page.locator('.vote-done').waitFor();
+  await audience.locator('.pr-results-total:has-text("2 Stimmen")').waitFor();
+  assert.equal(await legend(audience, 'D').textContent(), '1');
+  assert.equal(await legend(page, 'D').textContent(), '1');
+  assert.match(await audience.locator('.pr-pie').getAttribute('aria-label'), /B: 1, C: 0, D: 1/);
+
+  // Keys in the audience window (the clicker often talks to it), black screen.
+  await audience.keyboard.press('ArrowLeft');
+  await page.locator('.pr-bar-pos b[data-index="2"]').waitFor();
+  await page.keyboard.press('b');
+  await audience.locator('.pr-black').waitFor();
+  await page.keyboard.press('b');
+  await audience.locator('.pr-black').waitFor({ state: 'detached' });
+
+  // Reset after the test run: everything back to 0, the phone may vote again.
+  await page.locator('.pr-side-poll button:has-text("Löschen")').click();
+  await page.locator('.modal button:has-text("Löschen")').click();
+  await page.locator('.pr-votes[data-total="0"]').waitFor();
+  await audience.locator('.pr-qr-count[data-total="0"]').waitFor();
+  await phone.page.reload();
+  await phone.page.locator('.vote-send').waitFor();
+  assert.ok(await sideways(page) <= 1 && await sideways(audience) <= 1);
+  await phone.ctx.close();
+  await other.ctx.close();
+  await ctx.close();
+
+  // The viewer: no menu entry, no presenter view – the audience view on another computer is allowed.
+  const viewer = await open(PHONE);
+  await login(viewer.page, 'User', PASSWORDS.user);
+  await viewer.page.click('button[aria-label="Menü öffnen"]');
+  assert.equal(await viewer.page.locator('.sidebar >> text=Präsentationen').count(), 0);
+  await viewer.page.goto(`${srv.base}${pres}/referent`);
+  await viewer.page.locator('text=Nur für Admins').waitFor();
+  await viewer.page.goto(`${srv.base}${pres}/publikum`);
+  await viewer.page.locator('.pr-audience .pr-slide').waitFor();
+  await viewer.ctx.close();
 });
 
 test('no script errors, console errors or CSP violations on any page', () => {

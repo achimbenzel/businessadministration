@@ -110,7 +110,7 @@ export function readCookie(req, name) {
 
 // COOKIE_SECURE: "true" / "false" / "auto" (default — Secure whenever the
 // request came over HTTPS, also behind a trusted reverse proxy).
-function secureFor(req) {
+export function secureFor(req) {
   const v = String(process.env.COOKIE_SECURE || 'auto').toLowerCase();
   if (v === 'true' || v === '1') return true;
   if (v === 'false' || v === '0') return false;

@@ -2,7 +2,7 @@
 // a drawer below 900 px. Semesters with their subjects, the ticket board (with
 // the number of open tickets), search, trash (admin), and who is signed in.
 import { NavLink } from 'react-router-dom';
-import { House, Search, Trash2, LogOut, PanelLeftClose, PanelLeftOpen, ShieldCheck, Eye, GraduationCap, Ticket } from 'lucide-react';
+import { House, Search, Trash2, LogOut, PanelLeftClose, PanelLeftOpen, ShieldCheck, Eye, GraduationCap, Ticket, Presentation } from 'lucide-react';
 import Logo from './Logo.jsx';
 import SubjectIcon from './SubjectIcon.jsx';
 import { useAuth } from '../lib/auth.jsx';
@@ -64,6 +64,9 @@ export default function Sidebar({ collapsed, onToggleCollapsed, onSearch, onNavi
         {isAdmin && (
           <div className="side-group">
             {!rail && <div className="side-group-head side-group-static"><span className="side-label">Verwaltung</span></div>}
+            <NavLink to="/praesentationen" className={link} onClick={onNavigate} title="Präsentationen">
+              <Presentation size={18} /><span className="side-label">Präsentationen</span>
+            </NavLink>
             <NavLink to="/papierkorb" className={link} onClick={onNavigate} title="Papierkorb">
               <Trash2 size={18} /><span className="side-label">Papierkorb</span>
             </NavLink>
