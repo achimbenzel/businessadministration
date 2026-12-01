@@ -1,0 +1,535 @@
+{
+  "id": "bwl-01-ebitda-cashflow",
+  "version": 1,
+  "subjectId": "grundlagen-bwl",
+  "lang": "de",
+  "status": "published",
+  "heading": {
+    "id": "bwl-kennzahlen",
+    "title": "Kennzahlen"
+  },
+  "title": "Vom EBITDA zum Free Cashflow",
+  "summary": "Wie aus dem EBITDA der Jahresüberschuss und der Free Cashflow werden – mit Flussdiagramm und Rechner für 100 Mio €.",
+  "blocks": [
+    {
+      "type": "text",
+      "tab": "interactive",
+      "text": "Ein Unternehmen erwirtschaftet **100 Mio € EBITDA**. Wie viel davon bleibt am Ende übrig? Vom EBITDA führen zwei Wege nach unten:"
+    },
+    {
+      "type": "list",
+      "tab": "interactive",
+      "style": "bullet",
+      "items": [
+        "Die **Gewinnseite** endet beim **Jahresüberschuss**: *Was bleibt den Eigentümern?*",
+        "Die **Cashflow-Seite** endet beim **Free Cashflow**: *Wie viel Geld erzeugt das operative Geschäft?*"
+      ]
+    },
+    {
+      "type": "text",
+      "tab": "interactive",
+      "text": "Verschieb die Regler. An jedem Pfeil steht, wie viel abgeht – unten siehst du, wohin die 100 Mio € fließen."
+    },
+    {
+      "type": "kpiFlow",
+      "tab": "interactive",
+      "title": "100 Mio € EBITDA – was bleibt übrig?",
+      "ebitda": 100,
+      "abschreibungen": 20,
+      "zinsen": 10,
+      "steuersatz": 30,
+      "ncAufwand": 20,
+      "ncErtrag": 0,
+      "investitionen": 30,
+      "desinvestitionen": 0,
+      "wc": 5
+    },
+    {
+      "type": "callout",
+      "tab": "interactive",
+      "variant": "tip",
+      "title": "Probier aus",
+      "text": "- **Investitionen auf 0:** Der Free Cashflow steigt auf 74 Mio € – der Jahresüberschuss bleibt bei 49 Mio €.\n- **Zinsen auf 0:** Der Jahresüberschuss steigt auf 56 Mio € – der Free Cashflow *sinkt* auf 41 Mio €, weil ohne Zinsen mehr Steuern anfallen.\n- **Abschreibungen auf 40:** Der Jahresüberschuss sinkt auf 35 Mio €, der Free Cashflow steigt auf 50 Mio € – weniger Steuern, und die Abschreibungen kommen auf der Cashflow-Seite zurück."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "EBITDA",
+      "text": "Ergebnis **vor** Zinsen, Steuern und Abschreibungen: was das operative Geschäft erwirtschaftet. Im Beispiel 100 Mio €."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Abschreibungen",
+      "text": "Der Wertverlust von Anlagen (Maschinen, Gebäude), als Aufwand über die Nutzungsdauer verteilt. Senken den Gewinn, kosten in diesem Jahr aber **kein Geld** – bezahlt wurde beim Kauf."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Rückstellungen",
+      "text": "Aufwand für Verpflichtungen, deren Höhe oder Zeitpunkt noch unsicher ist (z. B. Prozesskosten, Pensionen). Senken den Gewinn – das Geld fließt erst später."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Rücklagen",
+      "text": "Teil des Eigenkapitals: Gewinne, die im Unternehmen bleiben. Im Schema der Vorlesung stehen sie mit Abschreibungen und Rückstellungen auf dem ersten Pfeil."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "EBIT",
+      "text": "Ergebnis vor Zinsen und Steuern = EBITDA − Abschreibungen. Das **operative Ergebnis** – unabhängig davon, wie das Unternehmen finanziert ist. Im Beispiel 80 Mio €."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Fremdkapital (FK)",
+      "text": "Geld von Gläubigern: Kredite, Darlehen, Anleihen. Dafür zahlt das Unternehmen **Zinsen**."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "EBT",
+      "text": "Ergebnis vor Steuern = EBIT − Zinsen aufs FK. Im Beispiel 70 Mio €."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Steuern",
+      "text": "Ertragsteuern auf den Gewinn: EBT × Steuersatz. Bei einem Verlust (EBT < 0) fallen keine an. Im Beispiel 70 × 30 % = 21 Mio €."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Jahresüberschuss (EAT)",
+      "text": "Ergebnis nach Steuern = EBT − Steuern. Gehört den **Eigentümern**: ausschütten oder im Unternehmen lassen. Im Beispiel 49 Mio €."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "NOPAT",
+      "text": "Gewinn vor Zinsen, aber nach Steuern = EBIT − Steuern. Was das Geschäft nach Steuern verdient – ohne die Finanzierung. Im Beispiel 59 Mio €."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "nicht zahlungswirksam",
+      "text": "Aufwand oder Ertrag, der den Gewinn ändert, ohne dass Geld fließt. Aufwand: Abschreibungen, neue Rückstellungen. Ertrag: aufgelöste Rückstellungen, Zuschreibungen."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Brutto-Cashflow (BCF)",
+      "text": "NOPAT + nicht zahlungswirksamer Aufwand − nicht zahlungswirksamer Ertrag: das Geld, das das operative Geschäft hereinbringt – **vor** Investitionen. Im Beispiel 79 Mio €."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Investitionen / Desinvestitionen",
+      "text": "Investitionen: Geld für neue Anlagen (Maschinen, Gebäude, Software) – fließt **ab**. Desinvestitionen: Verkauf von Anlagen – Geld fließt **zu**."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Working Capital (WC)",
+      "text": "Vorräte + Forderungen − kurzfristige Verbindlichkeiten aus Lieferungen und Leistungen. **Steigt** es, ist mehr Geld im Geschäft gebunden (Geld geht ab); **sinkt** es, wird Geld frei."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Free Cashflow (FCF)",
+      "text": "Brutto-Cashflow − Investitionen + Desinvestitionen − Erhöhung WC: das Geld, das nach allen Investitionen übrig bleibt – für **alle Kapitalgeber**. Im Beispiel 44 Mio €."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Kapitalgeber",
+      "text": "Wer dem Unternehmen Geld gibt: **Eigenkapitalgeber** (Eigentümer, bekommen Ausschüttungen) und **Fremdkapitalgeber** (Banken, Gläubiger, bekommen Zinsen und Tilgung)."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "EBIT",
+      "text": "EBIT = EBITDA − Abschreibungen",
+      "variables": [],
+      "explanation": "Der erste Schritt – für **beide** Seiten gleich: Abschreibungen (und Rückstellungen) abziehen.",
+      "example": "100 − 20 = 80 Mio €"
+    },
+    {
+      "type": "heading",
+      "tab": "formulas",
+      "text": "Gewinnseite",
+      "level": 2
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "EBT",
+      "text": "EBT = EBIT − Zinsen",
+      "variables": [],
+      "explanation": "Die Fremdkapitalgeber bekommen ihre Zinsen.",
+      "example": "80 − 10 = 70 Mio €"
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Steuern",
+      "text": "Steuern = EBT · s",
+      "variables": [
+        {
+          "symbol": "s",
+          "meaning": "Steuersatz"
+        }
+      ],
+      "explanation": "Besteuert wird der Gewinn **nach** Zinsen – Zinsen senken also die Steuern. Bei Verlust: keine Steuern.",
+      "example": "70 · 30 % = 21 Mio €"
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Jahresüberschuss",
+      "text": "EAT = EBT − Steuern",
+      "variables": [],
+      "explanation": "Was den Eigentümern bleibt.",
+      "example": "70 − 21 = 49 Mio €"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/wasserfall-gewinnseite.svg",
+      "caption": "Gewinnseite Schritt für Schritt: Von 100 Mio € gehen Abschreibungen, Zinsen und Steuern ab – 49 Mio € bleiben den Eigentümern.",
+      "alt": "Wasserfall-Diagramm: EBITDA 100, minus Abschreibungen 20, EBIT 80, minus Zinsen 10, EBT 70, minus Steuern 21, Jahresüberschuss 49 Mio Euro."
+    },
+    {
+      "type": "heading",
+      "tab": "formulas",
+      "text": "Cashflow-Seite",
+      "level": 2
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "NOPAT",
+      "text": "NOPAT = EBIT − Steuern",
+      "variables": [],
+      "explanation": "Dieselben Steuern wie links, aber vom **EBIT** abgezogen: Zinsen kommen auf der Cashflow-Seite nicht vor – sie gehören zur Finanzierung, nicht zum Geschäft.",
+      "example": "80 − 21 = 59 Mio €"
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Brutto-Cashflow",
+      "text": "BCF = NOPAT + nicht zahlungswirksamer Aufwand − nicht zahlungswirksamer Ertrag",
+      "variables": [],
+      "explanation": "Abschreibungen haben den Gewinn gesenkt, aber kein Geld gekostet – also wieder dazu.",
+      "example": "59 + 20 = 79 Mio €"
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Free Cashflow",
+      "text": "FCF = BCF − Investitionen + Desinvestitionen − Erhöhung WC",
+      "variables": [],
+      "explanation": "Neue Anlagen und mehr Vorräte oder Forderungen binden Geld; Verkäufe und ein sinkendes Working Capital setzen Geld frei.",
+      "example": "79 − 30 + 0 − 5 = 44 Mio €"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/wasserfall-cashflow.svg",
+      "caption": "Cashflow-Seite Schritt für Schritt: Die Abschreibungen gehen erst ab und kommen dann zurück – am Ende bleiben 44 Mio € Free Cashflow.",
+      "alt": "Wasserfall-Diagramm: EBITDA 100, minus Abschreibungen 20, EBIT 80, minus Steuern 21, NOPAT 59, plus Abschreibungen 20, Brutto-Cashflow 79, minus Investitionen 30, minus Erhöhung Working Capital 5, Free Cashflow 44 Mio Euro."
+    },
+    {
+      "type": "heading",
+      "tab": "theory",
+      "text": "Das Modell im Überblick",
+      "level": 2
+    },
+    {
+      "type": "image",
+      "tab": "theory",
+      "file": "img/ebitda-flussdiagramm.svg",
+      "caption": "Vom EBITDA zum Jahresüberschuss (links) und zum Free Cashflow (rechts). Die Steuern werden einmal berechnet – vom EBT – und auf beiden Seiten abgezogen.",
+      "alt": "Flussdiagramm: Oben EBITDA, Pfeil minus Abschreibungen, Rücklagen, Rückstellungen zu EBIT. Links Gewinnseite: minus Zinsen aufs FK zu EBT, minus Steuern zu Jahresüberschuss. Rechts Cashflow-Seite: minus Steuern zu NOPAT, plus nicht zahlungswirksamer Aufwand, minus nicht zahlungswirksamer Ertrag zu Brutto-Cashflow, minus Investitionen und Erhöhung Working Capital, plus Desinvestitionen und Senkung Working Capital zum operativen Free Cashflow, grün hervorgehoben. In der Mitte ein gelber Kasten Steuern: EBT mal Steuersatz, gestrichelte Pfeile zu beiden Steuer-Abzügen. Unten links eine Legende."
+    },
+    {
+      "type": "text",
+      "tab": "theory",
+      "text": "Oben steht das **EBITDA** – das, was das Geschäft erwirtschaftet. Ziehst du die Abschreibungen ab, erhältst du das **EBIT**, das operative Ergebnis. Danach teilt sich der Weg."
+    },
+    {
+      "type": "heading",
+      "tab": "theory",
+      "text": "Gewinnseite: Was bleibt den Eigentümern?",
+      "level": 2
+    },
+    {
+      "type": "text",
+      "tab": "theory",
+      "text": "Von den 80 Mio € EBIT bekommen zuerst die Banken ihre **Zinsen** (10), dann das Finanzamt die **Steuern** (21). Übrig bleibt der **Jahresüberschuss** von 49 Mio €. Er gehört den Eigentümern: ausschütten oder im Unternehmen lassen."
+    },
+    {
+      "type": "heading",
+      "tab": "theory",
+      "text": "Cashflow-Seite: Wie viel Geld erzeugt das Geschäft?",
+      "level": 2
+    },
+    {
+      "type": "text",
+      "tab": "theory",
+      "text": "Gewinn ist nicht gleich Geld. Die Cashflow-Seite fragt, wie viel **Geld** wirklich hereinkommt:"
+    },
+    {
+      "type": "list",
+      "tab": "theory",
+      "style": "number",
+      "items": [
+        "Vom EBIT gehen die Steuern ab → **NOPAT** 59 Mio €. Die Zinsen werden hier **nicht** abgezogen – sie gehören zur Finanzierung.",
+        "Abschreibungen haben den Gewinn gesenkt, aber kein Geld gekostet → wieder dazu: **Brutto-Cashflow** 79 Mio €.",
+        "Neue Maschinen (30) und ein höheres Working Capital (5) binden Geld → **Free Cashflow** 44 Mio €."
+      ]
+    },
+    {
+      "type": "image",
+      "tab": "theory",
+      "file": "img/wohin-gehen-100-mio.svg",
+      "caption": "Dieselben 100 Mio €, zwei Blickwinkel: Oben, wem der Gewinn zusteht – unten, wohin das Geld fließt.",
+      "alt": "Zwei gestapelte Balken über 100 Mio Euro. Gewinnseite: Abschreibungen 20, Zinsen 10, Steuern 21, Jahresüberschuss 49. Cashflow-Seite: Steuern 21, Investitionen 30, Working Capital 5, Free Cashflow 44."
+    },
+    {
+      "type": "callout",
+      "tab": "theory",
+      "variant": "important",
+      "title": "Warum 49 und nicht 44?",
+      "text": "Der Jahresüberschuss zieht die **Zinsen** ab, der Free Cashflow nicht. Dafür zieht der Free Cashflow **Investitionen** und das **Working Capital** ab, und die Abschreibungen kommen zurück. Der Free Cashflow geht an **alle** Kapitalgeber: 10 Mio € Zinsen an die Banken, die übrigen 34 Mio € stehen den Eigentümern zur Verfügung."
+    },
+    {
+      "type": "callout",
+      "tab": "theory",
+      "variant": "info",
+      "title": "Zinsen sparen Steuern",
+      "text": "Die Steuern werden vom EBT berechnet – also **nach** Zinsen. Ohne Zinsen wären es 80 × 30 % = 24 Mio € Steuern statt 21. Probier es im Rechner aus: Zinsen auf 0 – der Free Cashflow sinkt."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Aufgaben",
+      "level": 2
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**1.** EBITDA 50 Mio €, Abschreibungen 10 Mio €, Zinsen 5 Mio €, Steuersatz 30 %. Berechne EBIT, EBT, Steuern und Jahresüberschuss."
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung",
+      "text": "EBIT = 50 − 10 = 40 Mio €\nEBT = 40 − 5 = 35 Mio €\nSteuern = 35 × 30 % = 10,5 Mio €\nJahresüberschuss = 35 − 10,5 = **24,5 Mio €**"
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**2.** Gleiches Unternehmen. Die Abschreibungen sind der einzige nicht zahlungswirksame Aufwand, es wird für 12 Mio € investiert, und das Working Capital **sinkt** um 3 Mio €. Berechne NOPAT, Brutto-Cashflow und Free Cashflow."
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung",
+      "text": "NOPAT = 40 − 10,5 = 29,5 Mio €\nBrutto-Cashflow = 29,5 + 10 = 39,5 Mio €\nFree Cashflow = 39,5 − 12 + 3 = **30,5 Mio €** (das sinkende Working Capital setzt Geld frei)"
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**3.** Im 100-Mio-Beispiel steigen die Abschreibungen von 20 auf 40 Mio €. Was passiert mit Jahresüberschuss und Free Cashflow? Erst schätzen, dann im Rechner prüfen."
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung",
+      "text": "Jahresüberschuss: 49 → **35 Mio €** (EBIT 60, EBT 50, Steuern 15).\nFree Cashflow: 44 → **50 Mio €** (NOPAT 45, + 40 Abschreibungen = 85, − 30 − 5).\nMehr Abschreibungen senken den Gewinn – aber auch die Steuern. Und auf der Cashflow-Seite kommen sie wieder dazu."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Karteikarten",
+      "level": 2
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "EBIT",
+      "back": "EBITDA − Abschreibungen"
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "EBT",
+      "back": "EBIT − Zinsen aufs FK"
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Jahresüberschuss (EAT)",
+      "back": "EBT − Steuern (Steuern = EBT × Steuersatz)"
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "NOPAT",
+      "back": "EBIT − Steuern"
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Brutto-Cashflow",
+      "back": "NOPAT + nicht zahlungswirksamer Aufwand − nicht zahlungswirksamer Ertrag"
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Free Cashflow",
+      "back": "Brutto-Cashflow − Investitionen + Desinvestitionen − Erhöhung WC"
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Working Capital",
+      "back": "Vorräte + Forderungen − kurzfristige Verbindlichkeiten aus Lieferungen und Leistungen"
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Welche Frage beantwortet die Gewinnseite – welche die Cashflow-Seite?",
+      "back": "Gewinnseite: Was bleibt den Eigentümern?\nCashflow-Seite: Wie viel Geld erzeugt das operative Geschäft?"
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Quiz",
+      "level": 2
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Welche Größe enthält die Zinsen **nicht** als Abzug?",
+      "options": [
+        {
+          "text": "NOPAT",
+          "correct": true
+        },
+        {
+          "text": "Gewinn nach Zinsen",
+          "correct": false
+        },
+        {
+          "text": "EBT",
+          "correct": false
+        },
+        {
+          "text": "Jahresüberschuss",
+          "correct": false
+        }
+      ],
+      "explanation": "NOPAT = EBIT − Steuern: Die Zinsen gehören zur Finanzierung und kommen auf der Cashflow-Seite nicht vor."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Warum werden Abschreibungen auf der Cashflow-Seite wieder addiert?",
+      "options": [
+        {
+          "text": "Weil sie zu den Investitionen gehören.",
+          "correct": false
+        },
+        {
+          "text": "Weil sie an die Banken gezahlt werden.",
+          "correct": false
+        },
+        {
+          "text": "Sie senken den Gewinn, kosten in diesem Jahr aber kein Geld.",
+          "correct": true
+        },
+        {
+          "text": "Weil sie die Steuern erhöhen.",
+          "correct": false
+        }
+      ],
+      "explanation": "Bezahlt wurde die Maschine beim Kauf. Die Abschreibung verteilt nur den Wertverlust auf die Jahre – es fließt kein Geld."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Das Working Capital steigt um 5 Mio €. Was passiert mit dem Free Cashflow?",
+      "options": [
+        {
+          "text": "Er sinkt um 5 Mio € × Steuersatz.",
+          "correct": false
+        },
+        {
+          "text": "Er sinkt um 5 Mio €.",
+          "correct": true
+        },
+        {
+          "text": "Er steigt um 5 Mio €.",
+          "correct": false
+        },
+        {
+          "text": "Er bleibt gleich.",
+          "correct": false
+        }
+      ],
+      "explanation": "Mehr Vorräte und Forderungen binden Geld – das fehlt im Free Cashflow."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "EBIT 80 Mio €, Zinsen 10 Mio €, Steuersatz 30 %. Wie hoch sind die Steuern?",
+      "options": [
+        {
+          "text": "21 Mio €",
+          "correct": true
+        },
+        {
+          "text": "30 Mio €",
+          "correct": false
+        },
+        {
+          "text": "49 Mio €",
+          "correct": false
+        },
+        {
+          "text": "24 Mio €",
+          "correct": false
+        }
+      ],
+      "explanation": "Steuern = EBT × Steuersatz = (80 − 10) × 30 % = 21 Mio €. 24 wären 30 % vom EBIT."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Für wen ist der Free Cashflow da?",
+      "options": [
+        {
+          "text": "Nur für die Banken.",
+          "correct": false
+        },
+        {
+          "text": "Nur für das Finanzamt.",
+          "correct": false
+        },
+        {
+          "text": "Nur für die Eigentümer.",
+          "correct": false
+        },
+        {
+          "text": "Für alle Kapitalgeber – Eigentümer und Fremdkapitalgeber.",
+          "correct": true
+        }
+      ],
+      "explanation": "Aus dem Free Cashflow werden Zinsen und Tilgung an die Fremdkapitalgeber gezahlt; der Rest steht den Eigentümern zur Verfügung."
+    }
+  ]
+}

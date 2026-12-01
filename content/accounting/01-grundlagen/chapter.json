@@ -1,0 +1,522 @@
+{
+  "id": "accounting-01-grundlagen",
+  "version": 2,
+  "subjectId": "accounting",
+  "lang": "de",
+  "position": "first",
+  "status": "published",
+  "title": "Grundlagen der Buchführung",
+  "summary": "Was in Deutschland für die Buchführung gilt: HGB und AO, GoB, Belege, Aufbewahrung, Inventur, Inventar und Bilanz – und die wichtigsten Begriffe.",
+  "blocks": [
+    {
+      "type": "text",
+      "tab": "terms",
+      "text": "Die **Buchführung** hält alle Geschäftsfälle eines Unternehmens lückenlos und nachprüfbar fest – auf Grundlage von **Belegen**. In Deutschland regeln das vor allem das **Handelsgesetzbuch (HGB)** und für die Steuer die **Abgabenordnung (AO)**. Am Ende jedes Geschäftsjahres steht der **Jahresabschluss** mit Bilanz und Gewinn- und Verlustrechnung."
+    },
+    {
+      "type": "table",
+      "tab": "terms",
+      "header": true,
+      "rows": [
+        [
+          "Frage",
+          "Kurz gesagt"
+        ],
+        [
+          "Wer muss Bücher führen?",
+          "jeder Kaufmann (§ 238 HGB) – kleine Einzelkaufleute sind befreit (§ 241a HGB)"
+        ],
+        [
+          "Wie?",
+          "doppelt (Soll und Haben) und nach den GoB"
+        ],
+        [
+          "Womit?",
+          "keine Buchung ohne Beleg"
+        ],
+        [
+          "Wie lange aufbewahren?",
+          "10 Jahre Bücher und Abschlüsse, 8 Jahre Buchungsbelege, 6 Jahre Geschäftsbriefe"
+        ],
+        [
+          "Was kommt heraus?",
+          "Jahresabschluss: Bilanz + GuV (§ 242 HGB)"
+        ]
+      ]
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Buchführung",
+      "text": "Die lückenlose, zeitlich und sachlich geordnete Aufzeichnung aller Geschäftsfälle eines Unternehmens auf Grundlage von Belegen."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Geschäftsfall (Geschäftsvorfall)",
+      "text": "Ein Vorgang, der Vermögen oder Kapital verändert – z. B. Wareneinkauf, Zahlung eines Kunden, Aufnahme eines Darlehens."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Beleg",
+      "text": "Der schriftliche Nachweis eines Geschäftsfalls: Rechnung, Quittung, Kontoauszug, Lohnliste. Grundregel: **keine Buchung ohne Beleg**."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Kaufmann",
+      "text": "Wer ein Handelsgewerbe betreibt (§ 1 HGB); auch GmbH und AG sind Kaufleute kraft Rechtsform. Kaufleute müssen Bücher führen."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "HGB und AO",
+      "text": "Das **Handelsgesetzbuch** regelt die Buchführung der Kaufleute (§§ 238 ff.), die **Abgabenordnung** die steuerliche Buchführungspflicht (§§ 140, 141)."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Buchführungspflicht",
+      "text": "Pflicht, Bücher nach den GoB zu führen: für Kaufleute nach § 238 HGB; befreit sind Einzelkaufleute mit höchstens 800.000 € Umsatz und 80.000 € Gewinn (§ 241a HGB)."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Einnahmen-Überschuss-Rechnung (EÜR)",
+      "text": "Vereinfachte Gewinnermittlung (Einnahmen minus Ausgaben) für alle, die nicht buchführungspflichtig sind – z. B. Freiberufler."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "GoB",
+      "text": "**Grundsätze ordnungsmäßiger Buchführung**: Die Buchführung muss vollständig, richtig, zeitgerecht, geordnet und für einen sachverständigen Dritten nachprüfbar sein."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "GoBD",
+      "text": "Die Regeln der Finanzverwaltung (BMF-Schreiben) für die **elektronische** Buchführung: z. B. Unveränderbarkeit, Nachvollziehbarkeit, Aufbewahrung digitaler Belege."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Doppelte Buchführung (Doppik)",
+      "text": "Jeder Geschäftsfall wird zweimal gebucht – im Soll eines Kontos und im Haben eines anderen. Dadurch lässt sich der Erfolg über Bilanz **und** GuV ermitteln."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Inventur",
+      "text": "Die Bestandsaufnahme aller Vermögensteile und Schulden zu einem Stichtag – durch Zählen, Messen, Wiegen oder Bewerten."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Inventar",
+      "text": "Das ausführliche Verzeichnis, das bei der Inventur entsteht: alle Vermögensteile und Schulden nach Art, Menge und Wert (§ 240 HGB)."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Bilanz",
+      "text": "Die kurz gefasste Gegenüberstellung von Vermögen (Aktiva) und Kapital (Passiva) zu einem Stichtag. Beide Seiten sind gleich groß."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Gewinn- und Verlustrechnung (GuV)",
+      "text": "Stellt die Aufwendungen und Erträge eines Geschäftsjahres gegenüber; der Unterschied ist der Gewinn oder Verlust."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Jahresabschluss",
+      "text": "Bilanz und GuV zum Ende des Geschäftsjahres (§ 242 HGB); Kapitalgesellschaften ergänzen einen Anhang und meist einen Lagebericht."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Kontenrahmen und Kontenplan",
+      "text": "Ein **Kontenrahmen** ist eine Mustergliederung aller Konten mit Nummern (z. B. DATEV SKR 03, SKR 04 oder der Industriekontenrahmen IKR). Der **Kontenplan** sind die Konten, die ein Unternehmen daraus tatsächlich nutzt."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Grundbuch (Journal)",
+      "text": "Hält alle Buchungen in **zeitlicher** Reihenfolge fest – jeweils als Buchungssatz."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Hauptbuch",
+      "text": "Ordnet dieselben Buchungen **sachlich** nach Konten (Sachkonten, T-Konten)."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Aufbewahrungsfrist",
+      "text": "So lange müssen Unterlagen aufbewahrt werden: 10 Jahre Bücher, Inventare und Jahresabschlüsse, 8 Jahre Buchungsbelege, 6 Jahre Handels- und Geschäftsbriefe."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "E-Rechnung",
+      "text": "Eine Rechnung in einem strukturierten elektronischen Format (z. B. XRechnung, ZUGFeRD). Seit 2025 müssen Unternehmen sie empfangen können; das Ausstellen wird bis 2028 Pflicht."
+    },
+    {
+      "type": "heading",
+      "tab": "theory",
+      "text": "Wer muss Bücher führen?",
+      "level": 2
+    },
+    {
+      "type": "text",
+      "tab": "theory",
+      "text": "Nach **§ 238 HGB** ist jeder **Kaufmann** verpflichtet, Bücher zu führen. **Einzelkaufleute** sind befreit, wenn sie an zwei aufeinanderfolgenden Stichtagen höchstens **800.000 € Umsatz** und **80.000 € Gewinn** haben (§ 241a HGB). GmbH und AG sind immer buchführungspflichtig. Wer nicht buchführungspflichtig ist – etwa Freiberufler –, ermittelt den Gewinn mit der **Einnahmen-Überschuss-Rechnung**."
+    },
+    {
+      "type": "image",
+      "tab": "theory",
+      "file": "img/buchfuehrungspflicht.svg",
+      "caption": "Kaufleute müssen Bücher führen – außer kleinen Einzelkaufleuten. Wer nicht muss, rechnet mit der EÜR.",
+      "alt": "Entscheidungsbaum: Kaufmann nach HGB? Nein: keine Pflicht nach HGB, EÜR. Ja: Einzelkaufmann mit höchstens 800.000 Euro Umsatz und 80.000 Euro Gewinn? Ja: befreit nach § 241a HGB. Nein: buchführungspflichtig nach § 238 HGB."
+    },
+    {
+      "type": "text",
+      "tab": "theory",
+      "text": "Steuerlich gilt dasselbe: Wer nach dem HGB Bücher führen muss, muss es auch für das Finanzamt (**§ 140 AO**). Darüber hinaus verpflichtet **§ 141 AO** Gewerbetreibende ab denselben Grenzen, sobald das Finanzamt es mitteilt."
+    },
+    {
+      "type": "heading",
+      "tab": "theory",
+      "text": "Grundsätze ordnungsmäßiger Buchführung (GoB)",
+      "level": 2
+    },
+    {
+      "type": "text",
+      "tab": "theory",
+      "text": "Die Buchführung muss so beschaffen sein, dass sich ein **sachverständiger Dritter** in angemessener Zeit einen Überblick verschaffen kann (§ 238 Abs. 1 HGB). Daraus folgen die Grundsätze:"
+    },
+    {
+      "type": "list",
+      "tab": "theory",
+      "style": "bullet",
+      "items": [
+        "**Vollständigkeit** – alle Geschäftsfälle werden erfasst, keiner fehlt.",
+        "**Richtigkeit** – wahrheitsgemäß, mit den richtigen Beträgen und Konten.",
+        "**Zeitgerechtheit** – zeitnah buchen, Kasse täglich.",
+        "**Ordnung** – übersichtlich, nach einem festen System (Kontenrahmen).",
+        "**Nachprüfbarkeit** – jeder Schritt lässt sich vom Abschluss bis zum Beleg zurückverfolgen.",
+        "**Belegprinzip** – keine Buchung ohne Beleg.",
+        "**Unveränderbarkeit** – nichts radieren oder überschreiben; Fehler werden durch eine neue Buchung korrigiert (§ 239 HGB)."
+      ]
+    },
+    {
+      "type": "image",
+      "tab": "theory",
+      "file": "img/beleg-grundbuch-hauptbuch.svg",
+      "caption": "Vom Beleg ins Grundbuch (zeitlich), ins Hauptbuch (sachlich, Konten) und in den Abschluss.",
+      "alt": "Vier Kästen mit Pfeilen: Beleg (Rechnung, Kontoauszug, Quittung), Grundbuch (zeitlich, Buchungssätze), Hauptbuch (sachlich, T-Konten), Abschluss (Bilanz und GuV)."
+    },
+    {
+      "type": "heading",
+      "tab": "theory",
+      "text": "Aufbewahrungsfristen (§ 257 HGB, § 147 AO)",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "tab": "theory",
+      "header": true,
+      "rows": [
+        [
+          "Unterlagen",
+          "Frist"
+        ],
+        [
+          "Bücher, Inventare, Jahresabschlüsse, Eröffnungsbilanz",
+          "10 Jahre"
+        ],
+        [
+          "Buchungsbelege (Rechnungen, Kontoauszüge, Quittungen)",
+          "8 Jahre (seit 2025, vorher 10)"
+        ],
+        [
+          "empfangene und abgesandte Handels- und Geschäftsbriefe",
+          "6 Jahre"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "tab": "theory",
+      "text": "Die Frist beginnt mit dem Ende des Kalenderjahres, in dem die Unterlage entstanden ist."
+    },
+    {
+      "type": "heading",
+      "tab": "theory",
+      "text": "Inventur, Inventar und Bilanz",
+      "level": 2
+    },
+    {
+      "type": "text",
+      "tab": "theory",
+      "text": "Zu Beginn und am Ende jedes Geschäftsjahres wird **Inventur** gemacht. Das Ergebnis ist das **Inventar** – eine ausführliche Liste. Die **Bilanz** fasst es kurz zusammen."
+    },
+    {
+      "type": "image",
+      "tab": "theory",
+      "file": "img/inventur-inventar-bilanz.svg",
+      "caption": "Inventur ist die Tätigkeit, das Inventar die Liste, die Bilanz die kurze Übersicht.",
+      "alt": "Drei Kästen mit Pfeilen: Inventur (zählen, messen, wiegen), Inventar (ausführliches Verzeichnis, § 240 HGB), Bilanz (kurze Übersicht, Aktiva gleich Passiva)."
+    },
+    {
+      "type": "heading",
+      "tab": "theory",
+      "text": "Kontenrahmen",
+      "level": 2
+    },
+    {
+      "type": "text",
+      "tab": "theory",
+      "text": "Damit überall gleich gebucht wird, nutzen Unternehmen einen **Kontenrahmen** mit nummerierten Konten in zehn Kontenklassen (0–9). Am weitesten verbreitet sind die DATEV-Rahmen **SKR 03** (nach dem Ablauf im Betrieb gegliedert) und **SKR 04** (nach dem Aufbau von Bilanz und GuV); in der Industrie oft der **IKR**."
+    },
+    {
+      "type": "callout",
+      "tab": "theory",
+      "variant": "info",
+      "title": "Aktuell: E-Rechnung",
+      "text": "Seit 1. Januar 2025 müssen alle Unternehmen elektronische Rechnungen (z. B. XRechnung, ZUGFeRD) **empfangen** können. Ausstellen müssen sie ab 2027 Unternehmen mit mehr als 800.000 € Vorjahresumsatz, ab 2028 alle (bei Rechnungen an andere Unternehmen im Inland)."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Bilanzgleichung",
+      "text": "Aktiva = Passiva\nVermögen = Eigenkapital + Fremdkapital",
+      "variables": [],
+      "explanation": "Jeder Euro Vermögen ist entweder mit eigenem oder mit fremdem Geld finanziert – beide Seiten der Bilanz sind deshalb **immer gleich groß**.",
+      "example": "Vermögen 56.000 € = Eigenkapital 30.000 € + Fremdkapital 26.000 €"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/bilanz-waage.svg",
+      "caption": "Bilanz kommt vom italienischen „bilancia“, der Waage: Aktiva und Passiva sind immer im Gleichgewicht.",
+      "alt": "Waage im Gleichgewicht: links Aktiva (Vermögen, wofür ist das Geld eingesetzt), rechts Passiva (Kapital, woher kommt das Geld). Darunter: Aktiva gleich Passiva."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Eigenkapital (Reinvermögen)",
+      "text": "Eigenkapital = Vermögen − Schulden",
+      "variables": [],
+      "explanation": "Was übrig bleibt, wenn man vom Vermögen alle Schulden abzieht – das gehört den Eigentümern.",
+      "example": "Vermögen 56.000 € − Schulden 26.000 € = Eigenkapital 30.000 €"
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Jahresabschluss",
+      "text": "Jahresabschluss = Bilanz + GuV",
+      "variables": [],
+      "explanation": "Jeder Kaufmann stellt zum Ende des Geschäftsjahres Bilanz und Gewinn- und Verlustrechnung auf (§ 242 HGB). Kapitalgesellschaften ergänzen einen Anhang.",
+      "example": "Die Bilanz zeigt den Stand am 31.12., die GuV, wie der Gewinn im Jahr entstanden ist."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Aufgaben",
+      "level": 2
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 1.** Muss die Einzelkauffrau Lena (Umsatz 450.000 €, Gewinn 60.000 €, beide Jahre) Bücher nach HGB führen? Und die Muster-GmbH mit 300.000 € Umsatz?"
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "Lena: nein – beide Grenzen (800.000 € Umsatz, 80.000 € Gewinn) sind eingehalten, sie ist nach § 241a HGB befreit und kann die EÜR nutzen.\nDie GmbH: ja – Kapitalgesellschaften sind immer buchführungspflichtig."
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 2.** Wie lange müssen eine Eingangsrechnung, ein Jahresabschluss und ein Geschäftsbrief aufbewahrt werden?"
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "Eingangsrechnung (Buchungsbeleg): 8 Jahre\nJahresabschluss: 10 Jahre\nGeschäftsbrief: 6 Jahre"
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 3.** Ein Unternehmen hat 80.000 € Vermögen und 35.000 € Schulden. Wie hoch ist das Eigenkapital?"
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "Eigenkapital = Vermögen − Schulden = 80.000 € − 35.000 € = **45.000 €**"
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Karteikarten",
+      "level": 2
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Welches Gesetz schreibt Kaufleuten die Buchführung vor?",
+      "back": "§ 238 HGB (Handelsgesetzbuch); steuerlich §§ 140, 141 AO."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Wann ist ein Einzelkaufmann von der Buchführung befreit?",
+      "back": "Bei höchstens 800.000 € Umsatz und 80.000 € Gewinn an zwei aufeinanderfolgenden Stichtagen (§ 241a HGB)."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Was bedeutet GoB?",
+      "back": "Grundsätze ordnungsmäßiger Buchführung: vollständig, richtig, zeitgerecht, geordnet, nachprüfbar – keine Buchung ohne Beleg."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Inventur, Inventar, Bilanz?",
+      "back": "Inventur = Bestandsaufnahme (Tätigkeit), Inventar = ausführliche Liste, Bilanz = kurze Übersicht Aktiva/Passiva."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Aufbewahrungsfristen?",
+      "back": "10 Jahre Bücher und Abschlüsse, 8 Jahre Buchungsbelege, 6 Jahre Geschäftsbriefe."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Grundbuch und Hauptbuch?",
+      "back": "Grundbuch: alle Buchungen zeitlich (Journal). Hauptbuch: dieselben Buchungen sachlich nach Konten."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Bilanzgleichung?",
+      "back": "Aktiva = Passiva, also Vermögen = Eigenkapital + Fremdkapital."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Was gehört zum Jahresabschluss?",
+      "back": "Bilanz und GuV (§ 242 HGB); bei Kapitalgesellschaften zusätzlich der Anhang."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Quiz",
+      "level": 2
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Was ist das Inventar?",
+      "options": [
+        {
+          "text": "das ausführliche Verzeichnis aller Vermögensteile und Schulden",
+          "correct": true
+        },
+        {
+          "text": "die Liste aller Buchungssätze",
+          "correct": false
+        },
+        {
+          "text": "die kurz gefasste Bilanz",
+          "correct": false
+        },
+        {
+          "text": "die Bestandsaufnahme durch Zählen und Wiegen",
+          "correct": false
+        }
+      ],
+      "explanation": "Inventur ist die Tätigkeit, das Inventar die Liste, die Bilanz die Kurzfassung."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Wie lange müssen Buchungsbelege seit 2025 aufbewahrt werden?",
+      "options": [
+        {
+          "text": "8 Jahre",
+          "correct": true
+        },
+        {
+          "text": "3 Jahre",
+          "correct": false
+        },
+        {
+          "text": "10 Jahre",
+          "correct": false
+        },
+        {
+          "text": "6 Jahre",
+          "correct": false
+        }
+      ],
+      "explanation": "Das Vierte Bürokratieentlastungsgesetz hat die Frist für Buchungsbelege von 10 auf 8 Jahre verkürzt."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Welcher Grundsatz heißt „Keine Buchung ohne Beleg“?",
+      "options": [
+        {
+          "text": "Vollständigkeit",
+          "correct": false
+        },
+        {
+          "text": "Bilanzwahrheit",
+          "correct": false
+        },
+        {
+          "text": "Belegprinzip",
+          "correct": true
+        },
+        {
+          "text": "Zeitgerechtheit",
+          "correct": false
+        }
+      ],
+      "explanation": "Jede Buchung braucht einen Beleg als Nachweis – so bleibt sie nachprüfbar."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Wer ist immer buchführungspflichtig?",
+      "options": [
+        {
+          "text": "jeder Kleingewerbetreibende",
+          "correct": false
+        },
+        {
+          "text": "ein Freiberufler",
+          "correct": false
+        },
+        {
+          "text": "ein Einzelkaufmann mit 50.000 € Umsatz",
+          "correct": false
+        },
+        {
+          "text": "eine GmbH",
+          "correct": true
+        }
+      ],
+      "explanation": "Kapitalgesellschaften sind Kaufleute kraft Rechtsform und unabhängig von Umsatz und Gewinn buchführungspflichtig."
+    }
+  ]
+}

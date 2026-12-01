@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Wasserfall der Gewinnseite: EBITDA 100, minus Abschreibungen 20 ergibt EBIT 80, minus Zinsen 10 ergibt EBT 70, minus Steuern 21 ergibt Jahresüberschuss 49 Mio Euro">
+<title>Wasserfall der Gewinnseite: EBITDA 100, minus Abschreibungen 20 ergibt EBIT 80, minus Zinsen 10 ergibt EBT 70, minus Steuern 21 ergibt Jahresüberschuss 49 Mio Euro</title>
+<defs><marker id="arr-bg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#131316"/></marker><marker id="arr-text" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ececef"/></marker><marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a8a8b0"/></marker><marker id="arr-faint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6b75"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2ec5d3"/></marker><marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker><marker id="arr-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f472b6"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#a8a8b0" stroke-opacity="0.5" stroke-width="2"/></pattern></defs>
+<rect width="760" height="400" fill="#131316"/>
+<text x="30" y="34" font-size="20" fill="#ececef" text-anchor="start" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Gewinnseite: 100 Mio € EBITDA → 49 Mio € Jahresüberschuss</tspan></text>
+<line x1="30" y1="330" x2="730" y2="330" stroke="#6b6b75" stroke-width="1.5"/>
+<rect x="48.0" y="90.0" width="64.0" height="240.0" rx="5" fill="#60a5fa" fill-opacity="0.8" stroke="#60a5fa" stroke-width="2"/>
+<text x="80" y="81" font-size="17" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>100</tspan></text>
+<text x="80" y="356" font-size="15" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>EBITDA</tspan></text>
+<line x1="112.0" y1="90.0" x2="148.0" y2="90.0" stroke="#6b6b75" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="148.0" y="90.0" width="64.0" height="48.0" rx="5" fill="#f472b6" fill-opacity="0.45" stroke="#f472b6" stroke-width="2"/>
+<text x="180" y="81" font-size="17" fill="#f472b6" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>−20</tspan></text>
+<text x="180" y="356" font-size="15" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Abschrei-</tspan></text>
+<text x="180" y="375" font-size="15" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>bungen</tspan></text>
+<line x1="212.0" y1="138.0" x2="248.0" y2="138.0" stroke="#6b6b75" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="248.0" y="138.0" width="64.0" height="192.0" rx="5" fill="#60a5fa" fill-opacity="0.8" stroke="#60a5fa" stroke-width="2"/>
+<text x="280" y="129" font-size="17" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>80</tspan></text>
+<text x="280" y="356" font-size="15" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>EBIT</tspan></text>
+<line x1="312.0" y1="138.0" x2="348.0" y2="138.0" stroke="#6b6b75" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="348.0" y="138.0" width="64.0" height="24.0" rx="5" fill="#f472b6" fill-opacity="0.45" stroke="#f472b6" stroke-width="2"/>
+<text x="380" y="129" font-size="17" fill="#f472b6" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>−10</tspan></text>
+<text x="380" y="356" font-size="15" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Zinsen</tspan></text>
+<line x1="412.0" y1="162.0" x2="448.0" y2="162.0" stroke="#6b6b75" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="448.0" y="162.0" width="64.0" height="168.0" rx="5" fill="#a78bfa" fill-opacity="0.8" stroke="#a78bfa" stroke-width="2"/>
+<text x="480" y="153" font-size="17" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>70</tspan></text>
+<text x="480" y="356" font-size="15" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>EBT</tspan></text>
+<line x1="512.0" y1="162.0" x2="548.0" y2="162.0" stroke="#6b6b75" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="548.0" y="162.0" width="64.0" height="50.4" rx="5" fill="#fbbf24" fill-opacity="0.45" stroke="#fbbf24" stroke-width="2"/>
+<text x="580" y="153" font-size="17" fill="#fbbf24" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>−21</tspan></text>
+<text x="580" y="356" font-size="15" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Steuern</tspan></text>
+<text x="580" y="375" font-size="15" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>30 % v. EBT</tspan></text>
+<line x1="612.0" y1="212.4" x2="648.0" y2="212.4" stroke="#6b6b75" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="648.0" y="212.4" width="64.0" height="117.6" rx="5" fill="#a78bfa" fill-opacity="0.8" stroke="#a78bfa" stroke-width="2"/>
+<text x="680" y="203.4" font-size="17" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>49</tspan></text>
+<text x="680" y="356" font-size="15" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Jahres-</tspan></text>
+<text x="680" y="375" font-size="15" fill="#ececef" text-anchor="middle" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>überschuss</tspan></text>
+</svg>

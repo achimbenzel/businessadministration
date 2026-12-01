@@ -1,20 +1,23 @@
-// Start page: continue learning, the semesters with their subjects, recent changes.
+// Start page: continue learning, the semesters with their subjects, the open
+// tickets of Achim-Informatik-Ticket, recent changes.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Clock, Plus, Settings2, GraduationCap } from 'lucide-react';
+import { ArrowRight, BookOpen, Clock, Plus, Settings2, GraduationCap, CircleCheck } from 'lucide-react';
 import SubjectCard from '../components/SubjectCard.jsx';
 import SubjectIcon from '../components/SubjectIcon.jsx';
 import SemesterDialog from '../components/SemesterDialog.jsx';
 import Empty from '../components/Empty.jsx';
+import { TicketCard, TicketDialog } from '../components/Tickets.jsx';
 import PageLoader from '../components/PageLoader.jsx';
 import { useToast } from '../components/Toast.jsx';
 import { api } from '../lib/api.js';
 import { useAuth } from '../lib/auth.jsx';
 import { useCatalog } from '../lib/catalog.jsx';
+import { useTickets } from '../lib/tickets.jsx';
 import { useLoad } from '../lib/useLoad.js';
 import { useLastChapter, useLearned } from '../lib/progress.js';
 import { usePageTitle } from '../lib/pageTitle.js';
-import { fmtRelative } from '../lib/format.js';
+import { fmtUpdated } from '../lib/format.js';
 import '../styles/catalog.css';
 
 export default function HomePage() {
@@ -85,6 +88,8 @@ export default function HomePage() {
         <button className="add-row" onClick={() => setNewSemester(true)}><Plus size={17} /> Semester hinzufügen</button>
       )}
 
+      <TicketsStrip />
+
       {recent.data?.length > 0 && (
         <section className="section">
           <div className="section-head"><h2>Zuletzt aktualisiert</h2></div>
@@ -95,9 +100,10 @@ export default function HomePage() {
                 <span className="row-text">
                   <strong>{c.title}</strong>
                   <small>{c.subject?.title}</small>
+                  <small className="row-when"><Clock size={12} /> {fmtUpdated(c.updatedAt)}</small>
                 </span>
                 {c.status === 'draft' && <span className="badge badge-draft">Entwurf</span>}
-                <span className="row-meta"><Clock size={13} /> {fmtRelative(c.updatedAt)}</span>
+                <span className="row-meta"><Clock size={13} /> {fmtUpdated(c.updatedAt)}</span>
               </Link>
             ))}
           </div>
@@ -116,5 +122,30 @@ export default function HomePage() {
           }} />
       )}
     </div>
+  );
+}
+
+// The open tickets hang on the start page too (the newest three); the admin ticks them off right here.
+function TicketsStrip() {
+  const { tickets, open } = useTickets();
+  const [writing, setWriting] = useState(false);
+  if (!tickets) return null;
+  return (
+    <section className="section tickets-strip">
+      <div className="section-head">
+        <h2><Link to="/tickets">Achim-Informatik-Ticket</Link></h2>
+        <span className="section-meta">{open.length ? `${open.length} offen` : 'alles erledigt'}</span>
+        <Link to="/tickets" className="btn btn-ghost btn-sm section-link">Alle <ArrowRight size={15} /></Link>
+      </div>
+      {open.length > 0 ? (
+        <div className="ticket-board">
+          {open.slice(0, 3).map((t) => <TicketCard key={t.id} ticket={t} compact />)}
+        </div>
+      ) : (
+        <p className="tickets-empty"><CircleCheck size={17} /> Keine offenen Tickets.</p>
+      )}
+      <button className="add-row" onClick={() => setWriting(true)}><Plus size={17} /> Ticket schreiben</button>
+      {writing && <TicketDialog onClose={() => setWriting(false)} />}
+    </section>
   );
 }

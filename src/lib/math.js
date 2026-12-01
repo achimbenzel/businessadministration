@@ -5,6 +5,7 @@
 //   x^2  a^{x+y}  e^(−rt)        exponent (one digit run or one letter, or a group)
 //   a_i  x_{n+1}  P_max  Q_D     index (a run of letters/digits, or a group)
 //   \sum_{i=1}^{n}  \prod_{i=1}^{n}   Σ / Π with limits above and below
+//   \lim_{x \to \infty}             lim with the limit below
 //   \frac{a}{b}  \sqrt{x}  \sqrt[3]{x}  \bar{x} (mean)
 //   \cdot \times \neq \leq \geq \pm \infty \to \Rightarrow \Leftrightarrow \dots \approx
 //   {…} groups,  \{ \} \_ \^ \$ \% \\ for the characters themselves
@@ -18,7 +19,7 @@ const SYMBOLS = {
   alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ', epsilon: 'ε', lambda: 'λ', mu: 'μ', pi: 'π',
   rho: 'ρ', sigma: 'σ', Sigma: 'Σ', tau: 'τ', phi: 'φ', omega: 'ω', partial: '∂',
 };
-const BIG_OPS = { sum: 'Σ', prod: 'Π' };
+const BIG_OPS = { sum: 'Σ', prod: 'Π', lim: 'lim' };
 
 /** Parse a formula into nodes: text | scripts { sub, sup } | op { sym, sub, sup } | frac | sqrt | bar. */
 export function parseMath(input) {

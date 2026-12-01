@@ -27,7 +27,7 @@ test('the bundled chapters are imported first in the subject, in sections, with 
     // Every block sits in a section, and every section has content.
     assert.deepEqual(chapter.blocks.map((b) => b.tab), source.blocks.map((b) => b.tab));
     assert.deepEqual([...new Set(chapter.blocks.map((b) => b.tab))].sort(),
-      ['formulas', 'interactive', 'overview', 'practice', 'terms', 'theory']);
+      ['formulas', 'interactive', 'practice', 'terms', 'theory']);
     // Terms come with the English term and definition, formulas with explanation, example and analogy.
     const terms = chapter.blocks.filter((b) => b.type === 'definition');
     assert.ok(terms.length >= 15 && terms.every((d) => d.tab === 'terms' && d.termEn && d.textEn), `${id}: terms in German and English`);
@@ -53,7 +53,7 @@ test('the bundled chapters are imported first in the subject, in sections, with 
   assert.equal((await viewer('/api/subjects/economical-framework/cards')).data.cards.length, cards);
 });
 
-test('Mathe-Tutorium: the subject comes with its pack, chapters with slide decks and pictures', async () => {
+test('Mathe-Tutorium: the subject comes with its pack; short chapters with formulas and pictures, under two headings', async () => {
   const dataDir = await tempDir();
   let srv = await start({ dataDir, env: { CONTENT_DIR: CONTENT } });
   let admin = await srv.login('admin');
@@ -61,18 +61,53 @@ test('Mathe-Tutorium: the subject comes with its pack, chapters with slide decks
   const math = subjects[subjects.length - 1];
   assert.deepEqual([math.id, math.title, math.icon], ['mathe-tutorium', 'Mathe-Tutorium', 'sigma'], 'added at the end of semester 1');
   const { data } = await admin('/api/subjects/mathe-tutorium');
-  assert.deepEqual(data.chapters.map((c) => c.id), ['mathe-01-summen-produkt', 'mathe-02-potenzgesetze', 'mathe-03-binomische-formeln']);
+  assert.deepEqual(data.chapters.map((c) => c.id), [
+    'mathe-01-summen-produkt', 'mathe-02-potenzgesetze', 'mathe-03-binomische-formeln',
+    'mathe-04-logarithmen', 'mathe-05-wurzeln', 'mathe-06-gleichungen',
+    'mathe-funktionen-grundlagen', 'mathe-mehrere-variablen', 'mathe-produktionsfunktionen', 'mathe-kostenfunktion',
+  ]);
+  assert.ok(data.chapters.every((c) => !/^\d/.test(c.title)), 'titles without numbering');
+  // 1 Mathematische Grundlagen → 1.1 … 1.6, 2 Funktionen → 2.1 … 2.4
+  assert.deepEqual(data.headings.map((h) => [h.title, h.order]), [['Mathematische Grundlagen', 0], ['Funktionen', 7]]);
+  const num = async (id) => { const d = (await admin(`/api/chapters/${id}`)).data; return `${d.number} ${d.heading.title}`; };
+  assert.equal(await num('mathe-01-summen-produkt'), '1.1 Mathematische Grundlagen');
+  assert.equal(await num('mathe-06-gleichungen'), '1.6 Mathematische Grundlagen');
+  assert.equal(await num('mathe-funktionen-grundlagen'), '2.1 Funktionen');
+  assert.equal(await num('mathe-kostenfunktion'), '2.4 Funktionen');
+  assert.match(srv.log(), /Überschrift aus content\/ angelegt: mathe-funktionen/);
   for (const { id } of data.chapters) {
     const { chapter } = (await admin(`/api/chapters/${id}`)).data;
-    const deck = chapter.blocks.find((b) => b.type === 'slides');
-    assert.ok(deck && deck.tab === 'slides' && deck.slides.length >= 10, `${id}: a slide deck in the "Folien" section`);
-    assert.ok(deck.slides.every((x) => x.title), `${id}: every slide has a title`);
-    for (const img of deck.slides.filter((x) => x.image)) {
-      assert.match(img.image, new RegExp(`^chapters/${id}/[0-9a-f]{8}-[\\w.-]+\\.svg$`));
-      assert.equal((await admin(`/data/${img.image}`)).status, 200, img.image);
+    assert.ok(!chapter.blocks.some((b) => b.type === 'slides'), `${id}: no slide decks`);
+    const terms = chapter.blocks.filter((b) => b.type === 'definition');
+    assert.ok(terms.length && terms.every((d) => !d.termEn && !d.textEn), `${id}: terms in German only`);
+    const formulas = chapter.blocks.filter((b) => b.type === 'formula' && b.tab === 'formulas' && !/auf einen Blick/i.test(b.title));
+    assert.ok(formulas.length >= 2 && formulas.every((f) => f.explanation && f.example && !f.analogy), `${id}: short formula cards`);
+    assert.ok(formulas.every((f) => !/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]/.test(f.text)), `${id}: exponents in math syntax (x^2), not as ²`);
+    assert.ok(chapter.blocks.some((b) => b.type === 'image' && b.tab === 'formulas'), `${id}: explained with pictures`);
+    for (const img of chapter.blocks.filter((b) => b.type === 'image')) {
+      assert.equal((await admin(`/data/${img.src}`)).status, 200, img.src);
     }
-    assert.ok(chapter.blocks.some((b) => b.type === 'formula' && /\^|\\sum|\\frac/.test(b.text)), `${id}: formulas in math syntax`);
   }
+  const sums = (await admin('/api/chapters/mathe-01-summen-produkt')).data.chapter;
+  assert.deepEqual(sums.blocks.filter((b) => b.type === 'formula').map((f) => f.title), ['Summenzeichen', 'Produktzeichen']);
+  const block = async (id, pred) => (await admin(`/api/chapters/${id}`)).data.chapter.blocks.find(pred);
+  assert.ok(await block('mathe-04-logarithmen', (b) => b.type === 'callout' && /ln\(a \+ b\)/.test(b.title)), 'ln(a + b) cannot be split');
+  const undefinedNote = await block('mathe-05-wurzeln', (b) => b.type === 'callout' && b.title === 'Nicht definiert');
+  for (const what of ['Division durch 0', 'Gerade Wurzeln von negativen Zahlen', 'Logarithmen von negativen Zahlen oder 0']) {
+    assert.ok(undefinedNote.text.includes(what), what);
+  }
+  assert.equal((await block('mathe-06-gleichungen', (b) => b.type === 'definition')).term, 'Term', 'equations start with the term');
+  // Inequalities: each sign rule with its picture.
+  const eq = (await admin('/api/chapters/mathe-06-gleichungen')).data.chapter.blocks.filter((b) => b.tab === 'formulas');
+  for (const rule of ['Multiplikation mit einer negativen Zahl', 'Division durch eine negative Zahl', 'Kehrwertbildung']) {
+    assert.ok(eq.some((b) => b.type === 'formula' && b.title === rule), rule);
+  }
+  assert.equal(eq.filter((b) => b.type === 'image').length, 4, 'balance, balance out of level, number line, reciprocal');
+  // Functions: the first exercise is the zeros of x^5 − 40x, with its graph.
+  const fx = (await admin('/api/chapters/mathe-funktionen-grundlagen')).data.chapter.blocks.filter((b) => b.tab === 'practice');
+  const first = fx.findIndex((b) => b.type === 'text' && b.text.startsWith('**Aufgabe 1.**'));
+  assert.match(fx[first].text, /x\^5 − 40x/);
+  assert.equal(fx[first + 1].type, 'image');
 
   // Deleted by the admin (with its chapters): not brought back at the next start.
   for (const { id } of data.chapters) {
@@ -84,6 +119,126 @@ test('Mathe-Tutorium: the subject comes with its pack, chapters with slide decks
   srv = await start({ dataDir, env: { CONTENT_DIR: CONTENT } });
   admin = await srv.login('admin');
   assert.equal((await admin('/api/subjects/mathe-tutorium')).status, 404);
+  assert.deepEqual((await readJSON(path.join(dataDir, 'db.json'))).headings.filter((h) => h.subjectId === 'mathe-tutorium'), []);
+});
+
+test('Accounting: bookkeeping basics, balance sheet and accounts – with terms, pictures and both trainers', async () => {
+  const srv = await start({ env: { CONTENT_DIR: CONTENT } });
+  const viewer = await srv.login('user');
+  const { data } = await viewer('/api/subjects/accounting');
+  assert.equal(data.subject.title, 'Accounting');
+  assert.deepEqual(data.chapters.map((c) => c.id), ['accounting-01-grundlagen', 'accounting-02-bilanz', 'accounting-03-konten']);
+  const blocks = {};
+  for (const { id } of data.chapters) {
+    blocks[id] = (await viewer(`/api/chapters/${id}`)).data.chapter.blocks;
+    assert.ok(blocks[id].filter((b) => b.type === 'definition').length >= 10, `${id}: the terms`);
+    const images = blocks[id].filter((b) => b.type === 'image');
+    assert.ok(images.length >= 3, `${id}: explained with pictures`);
+    for (const img of images) assert.equal((await viewer(`/data/${img.src}`)).status, 200, img.src);
+  }
+  const text = blocks['accounting-01-grundlagen'].map((b) => JSON.stringify(b)).join(' ');
+  for (const must of ['§ 238 HGB', '§ 241a HGB', '§ 140 AO', 'GoB', 'Belegprinzip', '8 Jahre', 'Inventar', 'SKR 03', 'E-Rechnung']) assert.ok(text.includes(must), must);
+  const trainer = (id) => blocks[id].find((b) => b.type === 'ledger');
+  assert.deepEqual([trainer('accounting-02-bilanz').focus, trainer('accounting-02-bilanz').tab], ['bilanz', 'interactive']);
+  assert.deepEqual([trainer('accounting-03-konten').focus, trainer('accounting-03-konten').tab], ['konten', 'interactive']);
+  const kinds = blocks['accounting-02-bilanz'].filter((b) => b.type === 'formula').map((f) => f.title);
+  assert.deepEqual(kinds, ['Aktivtausch', 'Passivtausch', 'Bilanzverlängerung (Aktiv-Passiv-Mehrung)', 'Bilanzverkürzung (Aktiv-Passiv-Minderung)']);
+  // Found by the search, too.
+  assert.ok((await viewer('/api/search?q=Buchungs-Trainer')).data.results.some((r) => r.id === 'accounting-03-konten'));
+});
+
+test('BWL: from EBITDA to the free cash flow – flowchart, waterfalls and the calculator with the 100-Mio example', async () => {
+  const srv = await start({ env: { CONTENT_DIR: CONTENT } });
+  const viewer = await srv.login('user');
+  const { data } = await viewer('/api/subjects/grundlagen-bwl');
+  assert.deepEqual(data.chapters.map((c) => c.id), ['bwl-01-ebitda-cashflow']);
+  assert.deepEqual(data.headings.map((h) => h.title), ['Kennzahlen']);
+  const { chapter, number } = (await viewer('/api/chapters/bwl-01-ebitda-cashflow')).data;
+  assert.equal(number, '1.1');
+  const { blocks } = chapter;
+  // The calculator opens the chapter, with the lecture's example.
+  const calc = blocks.find((b) => b.type === 'kpiFlow');
+  assert.equal(calc.tab, 'interactive');
+  assert.deepEqual([calc.ebitda, calc.abschreibungen, calc.zinsen, calc.steuersatz, calc.investitionen, calc.wc], [100, 20, 10, 30, 30, 5]);
+  const images = blocks.filter((b) => b.type === 'image');
+  assert.deepEqual(images.map((i) => i.src.replace(/^.*\/[0-9a-f]{8}-/, '')).sort(),
+    ['ebitda-flussdiagramm.svg', 'wasserfall-cashflow.svg', 'wasserfall-gewinnseite.svg', 'wohin-gehen-100-mio.svg']);
+  for (const img of images) assert.equal((await viewer(`/data/${img.src}`)).status, 200, img.src);
+  const terms = blocks.filter((b) => b.type === 'definition').map((d) => d.term);
+  for (const t of ['EBITDA', 'EBIT', 'EBT', 'Jahresüberschuss (EAT)', 'NOPAT', 'Brutto-Cashflow (BCF)', 'Working Capital (WC)', 'Free Cashflow (FCF)', 'Fremdkapital (FK)']) {
+    assert.ok(terms.includes(t), t);
+  }
+  assert.deepEqual(blocks.filter((b) => b.type === 'formula').map((f) => f.title),
+    ['EBIT', 'EBT', 'Steuern', 'Jahresüberschuss', 'NOPAT', 'Brutto-Cashflow', 'Free Cashflow']);
+  assert.ok(blocks.filter((b) => b.type === 'formula').every((f) => f.explanation && f.example));
+  assert.ok((await viewer('/api/search?q=Kennzahlen-Rechner')).data.results.some((r) => r.id === 'bwl-01-ebitda-cashflow'));
+});
+
+test('"heading" in a chapter.json: added once above the chapter — renamed, moved or deleted in the app, it stays so', async () => {
+  const dataDir = await tempDir();
+  const content = await tempDir();
+  const pack = async (dir, id, extra = {}) => {
+    await fsp.mkdir(path.join(content, 'kosten', dir), { recursive: true });
+    await fsp.writeFile(path.join(content, 'kosten', dir, 'chapter.json'), JSON.stringify({
+      id, version: 1, subjectId: 'kosten-leistungsrechnung', title: id, blocks: [{ type: 'text', text: 'x' }], ...extra,
+    }));
+  };
+  await pack('01-a', 'kosten-a');
+  await pack('02-b', 'kosten-b', { heading: { id: 'kosten-teil-2', title: 'Teil 2' } });
+  await pack('03-c', 'kosten-c', { heading: { id: 'x', title: 'zu kurze id' } });
+  let srv = await start({ dataDir, env: { CONTENT_DIR: content } });
+  let admin = await srv.login('admin');
+  let { data } = await admin('/api/subjects/kosten-leistungsrechnung');
+  assert.deepEqual(data.headings.map((h) => [h.id, h.title, h.order]), [['kosten-teil-2', 'Teil 2', 1]], 'right above kosten-b');
+  assert.deepEqual(data.chapters.map((c) => [c.id, c.order]), [['kosten-a', 0], ['kosten-b', 2], ['kosten-c', 3]]);
+  assert.match(srv.log(), /Überschrift nicht angelegt/);
+  assert.equal((await admin('/api/chapters/kosten-c')).data.number, '1.2', 'chapters above the first heading: plain numbers; below: 1.1, 1.2');
+
+  // Renamed and moved to the top in the app; a new chapter pack after it keeps its place.
+  await admin('/api/headings/kosten-teil-2', { method: 'PATCH', json: { title: 'Eigener Titel' } });
+  await admin('/api/subjects/kosten-leistungsrechnung/order', { method: 'POST', json: { ids: ['kosten-teil-2', 'kosten-a', 'kosten-b', 'kosten-c'] } });
+  await srv.stop();
+  await pack('04-d', 'kosten-d', { after: 'kosten-a' });
+  srv = await start({ dataDir, env: { CONTENT_DIR: content } });
+  admin = await srv.login('admin');
+  ({ data } = await admin('/api/subjects/kosten-leistungsrechnung'));
+  assert.deepEqual(data.headings.map((h) => [h.title, h.order]), [['Eigener Titel', 0]]);
+  assert.deepEqual(data.chapters.map((c) => c.id), ['kosten-a', 'kosten-d', 'kosten-b', 'kosten-c']);
+
+  // Deleted: not brought back.
+  await admin('/api/headings/kosten-teil-2', { method: 'DELETE' });
+  await srv.stop();
+  srv = await start({ dataDir, env: { CONTENT_DIR: content } });
+  admin = await srv.login('admin');
+  assert.deepEqual((await admin('/api/subjects/kosten-leistungsrechnung')).data.headings, []);
+});
+
+test('a new subject.json version updates the subject — unless it was edited in the app', async () => {
+  const dataDir = await tempDir();
+  const content = await tempDir();
+  const write = (version, description) => fsp.mkdir(path.join(content, 'extra'), { recursive: true }).then(() => fsp.writeFile(
+    path.join(content, 'extra', 'subject.json'),
+    JSON.stringify({ id: 'extra-fach', version, semesterId: 'semester-1', title: `Extra v${version}`, short: 'EX', icon: 'sigma', color: 'pink', description }),
+  ));
+  await write(1, 'erste Fassung');
+  let srv = await start({ dataDir, env: { CONTENT_DIR: content } });
+  await srv.stop();
+
+  await write(2, 'zweite Fassung');
+  srv = await start({ dataDir, env: { CONTENT_DIR: content } });
+  let admin = await srv.login('admin');
+  let s = (await admin('/api/subjects/extra-fach')).data.subject;
+  assert.deepEqual([s.title, s.description, s.semesterId], ['Extra v2', 'zweite Fassung', 'semester-1']);
+  assert.match(srv.log(), /Fach aus content\/ aktualisiert: extra-fach/);
+
+  // Edited in the app: a newer version leaves it alone.
+  await admin('/api/subjects/extra-fach', { method: 'PATCH', json: { description: 'eigener Text' } });
+  await srv.stop();
+  await write(3, 'dritte Fassung');
+  srv = await start({ dataDir, env: { CONTENT_DIR: content } });
+  admin = await srv.login('admin');
+  s = (await admin('/api/subjects/extra-fach')).data.subject;
+  assert.deepEqual([s.title, s.description], ['Extra v2', 'eigener Text']);
 });
 
 test('a pack is imported only once — also after the admin deleted the chapter', async () => {

@@ -16,7 +16,7 @@ export default defineConfig({
     strictPort: true,
     host: process.env.DEV_HOST || '127.0.0.1', // for the phone: your Tailscale IP
     allowedHosts: ['.ts.net'],
-    proxy: { '/api': API, '/data': API },
+    proxy: { '/api': API, '/data': API, '/folien': API },
   },
   preview: { port: 4200, strictPort: true },
   build: {

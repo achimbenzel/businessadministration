@@ -1,6 +1,6 @@
-// Datenschutzerklärung. Text as provided by the operator; the three sections
+// Datenschutzerklärung. Text as provided by the operator; the four sections
 // marked "Lernplattform" describe what this app itself stores (session cookie,
-// local storage, the cookie notice) — keep them in sync with the code.
+// local storage, the cookie notice, the live polls) — keep them in sync with the code.
 export const DATENSCHUTZ_TITLE = 'Datenschutzerklärung';
 
 const Ext = ({ href }) => <a href={href} target="_blank" rel="noopener noreferrer">{href}</a>;
@@ -261,7 +261,8 @@ export default function Datenschutz() {
       {/* Lernplattform: what this app stores itself. */}
       <h3>Anmeldung und Session-Cookie (Lernplattform)</h3>
       <p>
-        Die Lernplattform ist nur nach einer Anmeldung mit Benutzername und Passwort nutzbar. Nach der Anmeldung setzen wir ein
+        Die Lernplattform ist – bis auf die Abstimmungsseiten der Live-Umfragen (siehe unten) – nur nach einer Anmeldung mit
+        Benutzername und Passwort nutzbar. Nach der Anmeldung setzen wir ein
         technisch notwendiges First-Party-Cookie („ba_session“), das die Anmeldung speichert – standardmäßig für 30 Tage oder bis
         Sie sich abmelden. Es enthält den Benutzernamen des gemeinsam genutzten Zugangs („User“ oder „Admin“), die Rolle, den
         Zeitpunkt der Anmeldung, das Ablaufdatum und eine Signatur; es wird nicht an Dritte weitergegeben. Zum Schutz vor dem Ausprobieren von
@@ -281,6 +282,16 @@ export default function Datenschutz() {
       <p>
         Beim ersten Besuch weisen wir in einem Hinweisfenster auf die oben genannten, technisch notwendigen Speicherungen hin.
         Analyse-, Tracking- oder Werbe-Cookies setzt die Lernplattform nicht; eine Einwilligung ist daher nicht erforderlich.
+      </p>
+      <h3>Live-Umfragen bei Präsentationen (Lernplattform)</h3>
+      <p>
+        Bei Präsentationen kann das Publikum über einen QR-Code ohne Anmeldung an einer kurzen Umfrage teilnehmen (Seiten unter
+        „/vote/…“). Gespeichert werden nur die gewählte Antwort, der Zeitpunkt und eine zufällige Kennung – keine Namen und keine
+        IP-Adressen. Die zufällige Kennung legen wir in einem technisch notwendigen First-Party-Cookie („ba_vote“, 30 Tage) ab,
+        damit jede Person nur einmal abstimmt; eine erneute Abstimmung ändert die Antwort. Zum Schutz vor massenhaft abgegebenen
+        Stimmen wird die Zahl der Stimmen je IP-Adresse höchstens eine Minute lang im Arbeitsspeicher des Servers gezählt und nicht
+        gespeichert. Die Ergebnisse werden gelöscht, sobald sie nicht mehr benötigt werden. Rechtsgrundlage ist Art. 6 Abs. 1
+        lit. f DSGVO; das Cookie ist im Sinne von § 25 Abs. 2 Nr. 2 TDDDG unbedingt erforderlich.
       </p>
 
       <h3>Anfrage per E-Mail, Telefon oder Telefax</h3>

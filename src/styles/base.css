@@ -128,6 +128,8 @@ body.modal-open { overflow: hidden; }
 .side-link:hover, .side-group-head:hover { background: var(--surface-2); color: var(--text); }
 .side-link.active { background: var(--surface-3); color: var(--text); }
 .side-link .side-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Number of open tickets next to "Achim-Informatik-Ticket" (a dot on the icon rail). */
+.side-count { flex: none; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center; background: rgba(var(--accent-rgb), .18); color: var(--accent); font-size: 11px; font-weight: 700; font-family: var(--font-mono); }
 .side-group { margin-top: 14px; }
 .side-group-head { min-height: 32px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-faint); }
 .side-group-head.active { color: var(--accent); }
@@ -171,6 +173,8 @@ body.modal-open { overflow: hidden; }
   .app[data-sidebar=collapsed] .side-search,
   .app[data-sidebar=collapsed] .side-link,
   .app[data-sidebar=collapsed] .side-group-head { justify-content: center; padding: 6px 0; margin-left: 0; margin-right: 0; }
+  .app[data-sidebar=collapsed] .side-link { position: relative; }
+  .app[data-sidebar=collapsed] .side-count { position: absolute; top: 2px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; }
   .app[data-sidebar=collapsed] .side-foot { flex-direction: column; }
   .app[data-sidebar=collapsed] .side-user { flex: none; }
 }
@@ -433,7 +437,9 @@ a.row-item:hover { background: var(--surface-2); }
 .row-meta { display: none; align-items: center; gap: 5px; font-size: 12px; color: var(--text-faint); white-space: nowrap; }
 .row-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--surface-3); color: var(--text-muted); flex-shrink: 0; }
 .row-actions { display: flex; gap: 6px; align-items: center; }
-@media (min-width: 641px) { .row-meta { display: inline-flex; } }
+/* phone: the time as a third line under the subject; wider: on the right */
+.row-when { display: inline-flex; align-items: center; gap: 4px; margin-top: 1px; font-size: 12px; color: var(--text-faint); }
+@media (min-width: 641px) { .row-meta { display: inline-flex; } .row-when { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
@@ -484,6 +490,7 @@ a.row-item:hover { background: var(--surface-2); }
 .m-ss { display: inline-flex; flex-direction: column; vertical-align: .42em; margin-left: .04em; font-size: .72em; line-height: 1.05; }
 .m-op { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .14em; line-height: 1; }
 .m-sym { font-size: 1.6em; line-height: 1.02; }
+.m-sym.m-word { font-size: 1em; line-height: 1.25; }
 .m-lim { min-height: .3em; font-size: .64em; line-height: 1.15; white-space: nowrap; }
 .m-frac { display: inline-flex; flex-direction: column; align-items: stretch; vertical-align: middle; margin: 0 .12em; text-align: center; line-height: 1.25; }
 .m-num { padding: 0 .18em .06em; }

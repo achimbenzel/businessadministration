@@ -18,7 +18,11 @@ before(async () => {
   if (!fs.existsSync(path.join(ROOT, 'dist/index.html'))) throw new Error('No build found — run `npm run build` first.');
   srv = await startServer({ env: { NODE_ENV: 'production' } });
   admin = await srv.login('admin');
-  browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
+  // PW_CHANNEL=chrome: an installed Chrome; PW_EXECUTABLE_PATH: a browser build other than Playwright's own.
+  browser = await chromium.launch({
+    ...(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}),
+    ...(process.env.PW_EXECUTABLE_PATH ? { executablePath: process.env.PW_EXECUTABLE_PATH } : {}),
+  });
 });
 after(async () => {
   await browser?.close();
@@ -115,7 +119,7 @@ test('viewer on the phone: semester, subjects, no editing', async () => {
   const { ctx, page } = await open(PHONE);
   await login(page, 'User', PASSWORDS.user);
   await page.waitForSelector('.subj-card');
-  assert.equal(await page.locator('.subj-card').count(), 5);
+  assert.equal(await page.locator('.subj-card').count(), 6);
   assert.ok(await sideways(page) <= 1, 'start page scrolls sideways');
 
   // Drawer navigation.
@@ -180,8 +184,9 @@ test('admin on the desktop: create a chapter, add blocks, publish', async () => 
 
   // Read mode: split into sections, with the contents column next to the text.
   await page.click('button[role=tab]:has-text("Ansehen")');
-  await page.waitForSelector('.ch-ov-card');
-  assert.deepEqual(await page.locator('.ch-tab > span:first-of-type').allTextContents(), ['Übersicht', 'Begriffe', 'Theorie', 'Übungen']);
+  await page.waitForSelector('.ch-panel'); // the read view (the editor has a tab bar too)
+  assert.deepEqual(await page.locator('.ch-tab > span:first-of-type').allTextContents(), ['Begriffe', 'Theorie', 'Übungen'], 'no overview tab');
+  assert.equal(await page.locator('.ch-ov-card').count(), 0);
   await page.click('.ch-toc-head:has-text("Theorie")');
   await page.waitForSelector('.blocks strong:has-text("Deckungsbeitragsrechnung")');
   assert.match(page.url(), /tab=theory/);
@@ -211,9 +216,8 @@ test('viewer on the phone: read, quiz, flashcards, search', async () => {
   await page.goto(`${srv.base}/kapitel/${c.id}`);
   await page.waitForSelector('.ch-tabs');
   assert.equal(await page.locator('.admin-bar').count(), 0, 'no admin bar for viewers');
-  // Overview first: one card per section. The table lives in "Theorie".
-  assert.equal(await page.locator('.ch-ov-card').count(), 2);
-  await page.click('.ch-ov-card:has-text("Theorie")');
+  // No overview: the chapter opens on its first section, "Theorie", where the table lives.
+  assert.deepEqual(await page.locator('.ch-tab > span:first-of-type').allTextContents(), ['Theorie', 'Übungen']);
   await page.waitForSelector('.blk-table');
   assert.ok(await sideways(page) <= 1, 'chapter page scrolls sideways (table must scroll inside its box)');
   // The contents sheet jumps to the quiz in "Übungen".
@@ -295,6 +299,146 @@ test('interactive demos: scenarios and sliders move the curves, areas and number
   await ctx.close();
 });
 
+test('bookkeeping trainer: book a transaction, name the change, the balance sheet and T-accounts follow', async () => {
+  const c = (await admin('/api/chapters', { method: 'POST', json: { subjectId: 'accounting', title: 'Buchen üben' } })).data.chapter;
+  await admin(`/api/chapters/${c.id}`, {
+    method: 'PATCH',
+    json: { status: 'published', blocks: [
+      { type: 'definition', term: 'Soll', text: 'Die linke Seite eines Kontos.' },
+      { type: 'ledger', title: 'Trainer', focus: 'konten' }, { type: 'ledger', focus: 'bilanz' },
+    ] },
+  });
+  const { ctx, page } = await open(PHONE);
+  await login(page, 'User', PASSWORDS.user);
+  await page.goto(`${srv.base}/kapitel/${c.id}`);
+  // Something interactive: "Interaktiv" is the first tab, and the chapter opens there.
+  await page.waitForSelector('.ch-tabs');
+  assert.deepEqual(await page.locator('.ch-tab > span:first-of-type').allTextContents(), ['Interaktiv', 'Begriffe']);
+  const [trainer, balance] = [page.locator('.lg').nth(0), page.locator('.lg').nth(1)];
+  await trainer.waitFor();
+  // Amounts come with a no-break space before the € sign.
+  const plainText = async (loc) => (await loc.textContent()).replace(/\s/g, ' ');
+  const value = (lg, id) => lg.locator(`.lg-row[data-account="${id}"] .lg-val`).evaluate((el) => el.firstChild.textContent.replace(/\s/g, ' '));
+  // Task 1: Waren auf Ziel. Swapped first → hint, then right.
+  await trainer.locator('select[name=soll]').selectOption('verb');
+  await trainer.locator('select[name=haben]').selectOption('waren');
+  await trainer.getByRole('button', { name: 'Buchen', exact: true }).click();
+  await trainer.locator('.lg-msg.bad:has-text("vertauscht")').waitFor();
+  await trainer.locator('select[name=soll]').selectOption('waren');
+  await trainer.locator('select[name=haben]').selectOption('verb');
+  await trainer.getByRole('button', { name: 'Buchen', exact: true }).click();
+  await trainer.locator('.lg-msg.ok:has-text("Waren 2.000 € an Kurzfristige Verbindlichkeiten 2.000 €")').waitFor();
+  assert.equal(await value(trainer, 'waren'), '17.000 €');
+  assert.equal(await trainer.locator('.lg-row.up').count(), 2);
+  await trainer.locator('.lg-type:has-text("Bilanzverlängerung")').click();
+  await trainer.locator('.lg-msg.ok:has-text("Richtig –")').waitFor();
+  assert.match(await plainText(trainer.locator('.lg-total')), /56\.000 € → 58\.000 €/);
+  assert.equal(await trainer.locator('.lg-t').count(), 2, 'T-accounts of the booked accounts');
+  assert.match(await plainText(trainer.locator('.lg-t[data-account="waren"]')), /AB15\.000 €.*SB17\.000 €/);
+  assert.match(await trainer.locator('.lg-score').textContent(), /1 von 2/, 'the booking needed two tries');
+  // Free booking: too much cash out is refused; a valid one is booked and named.
+  await trainer.locator('button[role=tab]:has-text("Frei buchen")').click();
+  await trainer.locator('select[name=soll]').selectOption('verb');
+  await trainer.locator('select[name=haben]').selectOption('kasse');
+  await trainer.locator('input[name=betrag]').fill('5000');
+  await trainer.getByRole('button', { name: 'Buchen', exact: true }).click();
+  await trainer.locator('.lg-msg.bad:has-text("negativen Bestand")').waitFor();
+  await trainer.locator('input[name=betrag]').fill('500');
+  await trainer.getByRole('button', { name: 'Buchen', exact: true }).click();
+  await trainer.locator('.lg-msg.ok:has-text("Bilanzverkürzung")').waitFor();
+  assert.equal(await trainer.locator('.lg-journal li').count(), 2);
+  await trainer.locator('button:has-text("Rückgängig")').click();
+  assert.equal(await trainer.locator('.lg-journal li').count(), 1);
+  // Balance-sheet focus: no Soll/Haben, the change shows after naming it.
+  assert.equal(await balance.locator('select').count(), 0);
+  await balance.locator('.lg-type:has-text("Aktivtausch")').click();
+  await balance.locator('.lg-msg.bad:has-text("Bilanzverlängerung")').waitFor();
+  assert.equal(await balance.locator('.lg-type.right').textContent(), 'Bilanzverlängerung (Aktiv-Passiv-Mehrung)');
+  assert.equal(await value(balance, 'verb'), '10.000 €');
+  assert.ok(await sideways(page) <= 1);
+  await ctx.close();
+});
+
+test('Kennzahlen-Rechner: 100 Mio € EBITDA, the sliders move the profit and the free cash flow', async () => {
+  const c = (await admin('/api/chapters', { method: 'POST', json: { subjectId: 'grundlagen-bwl', title: 'EBITDA' } })).data.chapter;
+  await admin(`/api/chapters/${c.id}`, {
+    method: 'PATCH',
+    json: { status: 'published', blocks: [{ type: 'kpiFlow', title: 'Rechner', ebitda: 100, abschreibungen: 20, zinsen: 10, steuersatz: 30, ncAufwand: 20, ncErtrag: 0, investitionen: 30, desinvestitionen: 0, wc: 5 }] },
+  });
+  for (const viewport of [PHONE, { viewport: { width: 1280, height: 900 } }]) {
+    const { ctx, page } = await open(viewport);
+    await login(page, 'User', PASSWORDS.user);
+    await page.goto(`${srv.base}/kapitel/${c.id}`);
+    const kf = page.locator('.kf');
+    await kf.waitFor();
+    const node = async (name) => (await kf.locator('.kf-node').filter({ hasText: name }).locator('.kf-node-value').textContent()).replace(/\s/g, ' ');
+    assert.equal(await node('Jahresüberschuss (EAT)'), '49 Mio €');
+    assert.equal(await node('NOPAT'), '59 Mio €');
+    assert.equal(await node('Free Cashflow (FCF)'), '44 Mio €');
+    assert.match((await kf.locator('.kf-tax').textContent()).replace(/\s/g, ' '), /70 × 30 % = 21 Mio €/);
+    // Where the 100 Mio go: the cash flow bar ends with the free cash flow.
+    assert.match((await kf.locator('.kf-bar-block').nth(1).locator('li.rest').textContent()).replace(/\s/g, ' '), /Free Cashflow \(FCF\)44 Mio €44 %/);
+    assert.ok(await sideways(page) <= 1, 'calculator scrolls sideways');
+    // No investments: the free cash flow rises, the annual result stays.
+    await kf.locator('.demo-slider:has-text("Investitionen") input[type=range]').first().fill('0');
+    assert.equal(await node('Free Cashflow (FCF)'), '74 Mio €');
+    assert.equal(await node('Jahresüberschuss (EAT)'), '49 Mio €');
+    // More depreciation (still the non-cash expense): less profit, more cash.
+    await kf.locator('.demo-slider:has-text("Abschreibungen") input[type=range]').fill('40');
+    assert.equal(await node('Jahresüberschuss (EAT)'), '35 Mio €');
+    assert.equal(await node('Free Cashflow (FCF)'), '80 Mio €');
+    await kf.locator('button:has-text("Beispiel zurücksetzen")').click();
+    assert.equal(await node('Free Cashflow (FCF)'), '44 Mio €');
+    await ctx.close();
+  }
+});
+
+test('Achim-Informatik-Ticket: the viewer writes a ticket on the phone, the admin ticks it off', async () => {
+  const viewer = await open(PHONE);
+  await login(viewer.page, 'User', PASSWORDS.user);
+  const p = viewer.page;
+  // Through the menu to the board.
+  await p.click('button[aria-label="Menü öffnen"]');
+  await p.click('.sidebar a:has-text("Achim-Informatik-Ticket")');
+  await p.waitForURL(/\/tickets$/);
+  await p.click('button:has-text("Ticket schreiben")');
+  await p.click('.ticket-cat-pick:has-text("Wunsch")');
+  await p.fill('input[name=title]', 'Karteikarten für Accounting');
+  await p.fill('textarea[name=text]', 'Bitte mehr Karten\nzum Thema Bilanz.');
+  await p.fill('input[name=author]', 'Lena');
+  await p.click('button:has-text("Ticket aufhängen")');
+  const card = p.locator('.ticket', { hasText: 'Karteikarten für Accounting' });
+  await card.waitFor();
+  assert.match(await card.textContent(), /Wunsch.*Bitte mehr Karten.*Lena/s);
+  assert.equal(await card.locator('button:has-text("Abhaken")').count(), 0, 'viewers cannot tick off');
+  assert.ok(await sideways(p) <= 1);
+  // It hangs on the start page too.
+  await p.goto(`${srv.base}/`);
+  await p.locator('.tickets-strip .ticket', { hasText: 'Karteikarten für Accounting' }).waitFor();
+  await viewer.ctx.close();
+
+  const adm = await open(DESKTOP);
+  await login(adm.page, 'Admin', PASSWORDS.admin);
+  const a = adm.page;
+  await a.goto(`${srv.base}/tickets`);
+  const open1 = Number(await a.locator('.sidebar a:has-text("Achim-Informatik-Ticket") .side-count').textContent());
+  assert.ok(open1 >= 1, 'the sidebar counts the open tickets');
+  const mine = a.locator('.ticket', { hasText: 'Karteikarten für Accounting' });
+  await mine.locator('button:has-text("Abhaken")').click();
+  await mine.waitFor({ state: 'detached' });
+  await a.click('button[role=tab]:has-text("Erledigt")');
+  const doneCard = a.locator('.ticket.done', { hasText: 'Karteikarten für Accounting' });
+  await doneCard.waitFor();
+  assert.match(await doneCard.textContent(), /erledigt/);
+  const left = await a.locator('.sidebar .side-count').count() ? Number(await a.locator('.sidebar .side-count').textContent()) : 0;
+  assert.equal(left, open1 - 1);
+  // Delete it for good.
+  await doneCard.locator('button[aria-label="Ticket löschen"]').click();
+  await a.click('.modal button:has-text("Löschen")');
+  await doneCard.waitFor({ state: 'detached' });
+  await adm.ctx.close();
+});
+
 test('slides: page through, keys, present; formulas are typeset', async () => {
   const c = (await admin('/api/chapters', { method: 'POST', json: { subjectId: 'grundlagen-bwl', title: 'Potenzen' } })).data.chapter;
   await admin(`/api/chapters/${c.id}`, {
@@ -334,6 +478,93 @@ test('slides: page through, keys, present; formulas are typeset', async () => {
   await page.click('.ch-tab:has-text("Formeln")');
   await page.waitForSelector('.blk-formula .m-op');
   await ctx.close();
+});
+
+test('presentation: presenter and audience window in step, voting on the phone without login, live pie chart, reset', async () => {
+  const pres = '/praesentationen/mitarbeiterbindung';
+  // Admin on the laptop: through the menu to the presentation, then present from slide 3.
+  const { ctx, page } = await open(DESKTOP);
+  await login(page, 'Admin', PASSWORDS.admin);
+  await page.click('.sidebar >> text=Präsentationen');
+  await page.click('.pr-card');
+  await page.waitForSelector('.pr-poll');
+  assert.equal(await page.locator('.pr-thumb').count(), 32, 'slides 12–14 and 33 are hidden');
+  assert.match(await page.locator('.pr-head p').textContent(), /32 Folien · 4 ausgeblendet/);
+  assert.deepEqual(await page.locator('.pr-thumb-n').evaluateAll((els) => els.slice(10, 12).map((e) => e.textContent)), ['11', '15']);
+  await page.locator('.pr-thumb').nth(2).click();
+  await page.waitForURL(/referent\?folie=3$/);
+  const votes = () => page.locator('.pr-votes').getAttribute('data-total');
+  await page.locator('.pr-current .pr-qr-tile img').waitFor();
+  assert.ok(await page.locator('.pr-current .pr-qr-tile img').evaluate((img) => img.complete && img.naturalWidth > 0), 'the QR code is shown');
+  assert.equal(await votes(), '0');
+  assert.match(await page.locator('.pr-notes-text').textContent(), /QR-Code/);
+
+  // The audience window (same browser) follows.
+  const audience = await ctx.newPage();
+  await audience.goto(`${srv.base}${pres}/publikum`);
+  await audience.locator('.pr-audience .pr-slide[data-slide="3"] .pr-qr').waitFor();
+
+  // Phone without login: scan → vote.
+  const phone = await open(PHONE, { allow401: true });
+  const qrUrl = new URL(await page.locator('.pr-qr-url').first().textContent(), 'http://x').pathname;
+  assert.equal(qrUrl.replace(/^.*\/vote\//, '/vote/'), '/vote/arbeitgeber');
+  await phone.page.goto(`${srv.base}/vote/arbeitgeber`);
+  await phone.page.locator('.vote-option:has-text("Team und Arbeitsklima")').click();
+  await phone.page.click('.vote-send');
+  await phone.page.locator('.vote-done:has-text("B – Team und Arbeitsklima")').waitFor();
+  assert.equal(await phone.page.locator('.cookie').count(), 0, 'no cookie banner over the answers');
+  assert.ok(await sideways(phone.page) <= 1, 'voting page scrolls sideways');
+  await phone.page.reload();
+  await phone.page.locator('.vote-done').waitFor(); // one vote per browser: remembered
+  await page.locator('.pr-votes[data-total="1"]').waitFor();
+  await audience.locator('.pr-qr-count[data-total="1"]').waitFor();
+
+  // Next slide: the results, live on both screens.
+  await page.keyboard.press('ArrowRight');
+  await audience.locator('.pr-audience .pr-slide[data-slide="4"] .pr-results').waitFor();
+  const legend = (p, letter) => p.locator(`.pr-legend li:has(.pr-legend-letter:text-is("${letter}")) .pr-legend-count`);
+  assert.equal(await legend(audience, 'B').textContent(), '1');
+  const other = await open(PHONE, { allow401: true });
+  await other.page.goto(`${srv.base}/vote/arbeitgeber`);
+  await other.page.locator('.vote-option:has-text("Flexibilität")').click();
+  await other.page.click('.vote-send');
+  await other.page.locator('.vote-done').waitFor();
+  await audience.locator('.pr-results-total:has-text("2 Stimmen")').waitFor();
+  assert.equal(await legend(audience, 'D').textContent(), '1');
+  assert.equal(await legend(page, 'D').textContent(), '1');
+  assert.match(await audience.locator('.pr-pie').getAttribute('aria-label'), /B: 1, C: 0, D: 1/);
+
+  // Keys in the audience window (the clicker often talks to it), black screen.
+  await audience.keyboard.press('ArrowLeft');
+  await page.locator('.pr-bar-pos b[data-index="2"]').waitFor();
+  assert.match(await page.locator('.pr-bar-pos').textContent(), /Folie 3 von 36/);
+  await page.keyboard.press('b');
+  await audience.locator('.pr-black').waitFor();
+  await page.keyboard.press('b');
+  await audience.locator('.pr-black').waitFor({ state: 'detached' });
+
+  // Reset after the test run: everything back to 0, the phone may vote again.
+  await page.locator('.pr-side-poll button:has-text("Löschen")').click();
+  await page.locator('.modal button:has-text("Löschen")').click();
+  await page.locator('.pr-votes[data-total="0"]').waitFor();
+  await audience.locator('.pr-qr-count[data-total="0"]').waitFor();
+  await phone.page.reload();
+  await phone.page.locator('.vote-send').waitFor();
+  assert.ok(await sideways(page) <= 1 && await sideways(audience) <= 1);
+  await phone.ctx.close();
+  await other.ctx.close();
+  await ctx.close();
+
+  // The viewer: no menu entry, no presenter view – the audience view on another computer is allowed.
+  const viewer = await open(PHONE);
+  await login(viewer.page, 'User', PASSWORDS.user);
+  await viewer.page.click('button[aria-label="Menü öffnen"]');
+  assert.equal(await viewer.page.locator('.sidebar >> text=Präsentationen').count(), 0);
+  await viewer.page.goto(`${srv.base}${pres}/referent`);
+  await viewer.page.locator('text=Nur für Admins').waitFor();
+  await viewer.page.goto(`${srv.base}${pres}/publikum`);
+  await viewer.page.locator('.pr-audience .pr-slide').waitFor();
+  await viewer.ctx.close();
 });
 
 test('no script errors, console errors or CSP violations on any page', () => {

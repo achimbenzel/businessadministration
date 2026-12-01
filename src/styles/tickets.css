@@ -1,0 +1,56 @@
+/* Achim-Informatik-Ticket: tickets as notes on a board (prefix ticket-). */
+.tickets-head { display: flex; flex-direction: column; gap: 14px; }
+.tickets-tabs { margin-bottom: 16px; }
+.tickets-tabs .count { margin-left: 6px; font-family: var(--font-mono); font-size: 12px; color: var(--text-faint); }
+
+.ticket-board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+
+.ticket {
+  position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  padding: 14px 14px 12px; border-radius: var(--radius); background: var(--surface);
+  border: 1px solid var(--border); border-top: 3px solid var(--tc);
+}
+/* The pin at the top of the note. */
+.ticket::before {
+  content: ''; position: absolute; top: -7px; left: 50%; width: 12px; height: 12px; margin-left: -6px;
+  border-radius: 999px; background: var(--tc); box-shadow: 0 1px 3px rgba(0, 0, 0, .5);
+}
+.ticket.done { opacity: .72; border-top-color: var(--border-strong); }
+.ticket.done::before { background: var(--text-faint); }
+.ticket-top { display: flex; align-items: center; gap: 8px; }
+.ticket-cat {
+  padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  background: rgba(var(--tc-rgb), .14); color: var(--tc);
+}
+.ticket-done-tag { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-size: 12px; color: var(--ok); }
+.ticket-title { margin: 0; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+.ticket.done .ticket-title { text-decoration: line-through; text-decoration-color: var(--text-faint); }
+.ticket-text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ticket.compact .ticket-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ticket-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text-faint); }
+.ticket-meta > span { display: inline-flex; align-items: center; gap: 4px; }
+.ticket-actions { display: flex; align-items: center; gap: 6px; padding-top: 4px; margin-top: auto; }
+.ticket-check { border-color: rgba(var(--ok-rgb), .5); color: var(--ok); }
+.ticket-delete { margin-left: auto; }
+
+/* Category choice in the dialog. */
+.ticket-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+.ticket-cat-pick {
+  min-height: 34px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border);
+}
+.ticket-cat-pick.on { background: rgba(var(--tc-rgb), .16); color: var(--tc); border-color: rgba(var(--tc-rgb), .6); }
+
+/* The strip on the start page. */
+.tickets-strip .ticket-board { margin-bottom: 4px; }
+.tickets-empty { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--radius); border: 1px dashed var(--border-strong); font-size: 14px; color: var(--text-muted); }
+
+@media (min-width: 641px) {
+  .tickets-head { flex-direction: row; align-items: flex-start; justify-content: space-between; }
+  .tickets-head .btn { flex: none; }
+  .ticket-board { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+}
+
+@media (hover: hover) {
+  .ticket-cat-pick:hover { color: var(--text); }
+}

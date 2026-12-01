@@ -21,7 +21,8 @@ Playwright).
 - **Semester & Fächer** – angelegt ist das 1. Semester mit:
   - Personalmanagement & Organisation
   - Economical Framework for Entrepreneurial Decisions
-  - Grundlagen der BWL (mit Accounting und Planspiel)
+  - Grundlagen der BWL (Kennzahlen vom EBITDA zum Free Cashflow, mit Rechner)
+  - Accounting (Buchführung nach HGB, mit Buchungs-Trainer)
   - Rechtliche Rahmenbedingungen unternehmerischer Entscheidungen
   - Kosten- & Leistungsrechnung
 - **Kapitel-Editor (Admin)** – Bausteine hinzufügen (Menü oder „/“ in einem leeren
@@ -33,6 +34,10 @@ Playwright).
   Fach, „Weiterlernen“ auf der Startseite. Der Fortschritt wird pro Gerät gespeichert.
 - **Suche** (Strg/⌘ + K) über Fächer, Kapitel und den Text aller Bausteine.
 - **Papierkorb** – gelöschte Kapitel bleiben 30 Tage wiederherstellbar.
+- **Achim-Informatik-Ticket** – eigener Punkt in der Navigation (mit Zahl der offenen Tickets):
+  Alle Angemeldeten schreiben Tickets (Fehler, Wunsch, Frage, Sonstiges; Name optional). Sie hängen
+  als Notizen an einer Pinnwand und auf der Übersicht, bis der Admin sie abhakt; Erledigtes lässt
+  sich wieder öffnen oder löschen.
 - **Impressum & Datenschutz** – ohne Anmeldung erreichbar (Links unter dem Login) und in
   der App (unten in der Seitenleiste); Texte in `src/legal/`. Ein **Cookie-Hinweis** erklärt
   beim ersten Besuch, dass nur das Login-Cookie und der lokale Lernfortschritt gespeichert werden.
@@ -42,8 +47,27 @@ Playwright).
   Im Fach Economical Framework: *Angebot & Nachfrage (Supply & Demand)* und *Budgetgerade &
   Indifferenzkurven (Consumer Choice)* – auf Deutsch mit englischen Fachbegriffen und Definitionen
   (die Klausur ist englisch).
-- **Mathe-Tutorium** (1. Semester): Summen- und Produktzeichen, Potenzgesetze 1–6 und binomische
-  Formeln – jeweils als Foliensatz mit Begriffen, erklärten Formeln und Übungen.
+- **Mathe-Tutorium** (1. Semester), gegliedert in **1 Mathematische Grundlagen** (Summen- und
+  Produktzeichen, Potenzgesetze, binomische Formeln, Logarithmen, Wurzeln, Gleichungen und
+  Ungleichungen) und **2 Funktionen** (Grundlagen, mehrere Variablen, Produktions- und
+  Kostenfunktionen) – kurze Formelkarten, jede Regel mit Bild oder Graph, Übungen, Karteikarten, Quiz.
+- **Accounting** (1. Semester): Grundlagen der Buchführung in Deutschland (HGB, AO, GoB, Belege,
+  Aufbewahrungsfristen, Inventur/Inventar/Bilanz, Kontenrahmen) mit allen wichtigen Begriffen,
+  Bilanz und Bilanzveränderungen, Konten mit Soll und Haben – und ein **Buchungs-Trainer**:
+  Geschäftsfälle buchen, Aktivtausch/Passivtausch/Bilanzverlängerung/-verkürzung erkennen,
+  Bilanz und T-Konten rechnen mit.
+- **Grundlagen der BWL** (1. Semester): **Vom EBITDA zum Free Cashflow** – Flussdiagramm mit
+  Gewinnseite (EBIT → EBT → Jahresüberschuss) und Cashflow-Seite (NOPAT → Brutto-Cashflow → Free
+  Cashflow), Wasserfälle und ein **Kennzahlen-Rechner**: an 100 Mio € EBITDA sehen, wo wie viel
+  Geld abgeht und was am Ende übrig bleibt.
+- **Präsentationen mit Live-Umfrage** (Admin, Menü „Präsentationen“) – PowerPoint als Folien im
+  Browser, Referentenansicht (aktuelle/nächste Folie, Notizen, Timer, Uhrzeit, Stimmen),
+  Publikumsansicht im Vollbild auf dem Beamer (zweiter Bildschirm oder zweites Gerät). Auf einer
+  Folie ein QR-Code: Das Publikum stimmt ohne Anmeldung am Handy ab, die nächste Folie zeigt das
+  Ergebnis live als Kuchendiagramm; „Ergebnisse löschen“ für Testläufe. Siehe
+  [praesentationen/README.md](praesentationen/README.md).
+- **Überschriften im Fach** – gliedern die Kapitelliste (1 Grundlagen → 1.1, 1.2 …); anlegen,
+  umbenennen und zusammen mit den Kapiteln per Ziehen sortieren.
 - **Folien** als Baustein – blättern, wischen, Pfeiltasten oder im Vollbild präsentieren.
 - **Formeln** in einer kleinen LaTeX-Schreibweise (`a^{x+y}`, `\sum_{i=1}^{n}`, `\frac{a}{b}` …),
   auch mitten im Text zwischen `$…$` – ohne Mathe-Bibliothek, offline.
@@ -52,7 +76,7 @@ Playwright).
   Budgetgerade, Indifferenzkurven und GRS-vs.-GRT-Vergleich in einem eigenen Bündel.
 - **Inhaltssprache pro Kapitel** (Deutsch/Englisch) – die Beschriftungen in den Bausteinen folgen ihr.
 - **Abschnitte** – Kapitel mit Inhalt in mehreren Bereichen werden in Reitern gelesen:
-  Übersicht · Folien · Begriffe · Formeln · Theorie · Interaktiv · Übungen, mit Übersichtskarten,
+  Interaktiv (zuerst, wenn es eine Demo gibt) · Folien · Begriffe · Formeln · Theorie · Übungen, mit
   Inhaltsverzeichnis (Spalte am Desktop, Blatt am Handy) und „Weiter“ am Ende jedes Reiters.
 - **Formeln zum Verstehen** – Formel-Bausteine mit Symbol-Legende, Erklärung in einfachen
   Worten, Rechenbeispiel und Alltagsvergleich; Definitionen optional mit englischem Begriff.
@@ -117,7 +141,7 @@ eine fertige `docker-compose.yml` bei (`docker compose up -d`, Details ebenfalls
 
 ```
 ├── index.html              Einstieg (viewport-fit=cover, Manifest, Apple-Meta-Tags)
-├── vite.config.js          Dev-Server 4200, Proxy /api + /data → 4300
+├── vite.config.js          Dev-Server 4200, Proxy /api + /data + /folien → 4300
 ├── .env.example            Vorlage für die .env (Passwörter)
 ├── public/                 manifest.webmanifest, icons/
 ├── data/                   ⚠️ gitignored – Datenbank und hochgeladene Dateien
@@ -133,7 +157,9 @@ eine fertige `docker-compose.yml` bei (`docker compose up -d`, Details ebenfalls
 │   ├── http.js             Fehler-Handler, Host-/CSRF-/Security-Header-Guards
 │   ├── content.js          Inhaltspakete aus content/ beim Start importieren
 │   ├── files.js, upload.js Dateinamen, Pfadprüfung, Uploads
-│   └── routes/             catalog (Semester/Fächer), chapters, trash, search
+│   ├── presentations.js    Präsentationen aus praesentationen/ (Folien, Notizen, Umfragen)
+│   ├── polls.js, live.js   Stimmen (data/polls.json), Live-Ereignisse (Server-Sent Events)
+│   └── routes/             catalog (Semester/Fächer), chapters, trash, search, tickets, presentations
 ├── src/
 │   ├── main.jsx, App.jsx   React-Root, Login-Schranke, Shell, Routen (lazy)
 │   ├── pages/              eine Datei pro Seite
@@ -141,6 +167,7 @@ eine fertige `docker-compose.yml` bei (`docker compose up -d`, Details ebenfalls
 │   ├── lib/                Logik ohne UI (api, auth, autosave, blocks, inline …)
 │   └── styles/             base.css + eine Datei pro Bereich (siehe README dort)
 ├── content/                Inhaltspakete (Kapitel + Abbildungen), einmal importiert
+├── praesentationen/        PowerPoints als Folienbilder + Notizen, Umfragen (build.py)
 ├── tests/                  API-/Unit-Tests (node:test)
 ├── e2e/                    Browser-Tests (Playwright, Handy + Desktop)
 ├── scripts/                Lizenz-Check, Icon-Generator

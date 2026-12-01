@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" width="680" height="410" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Bilanzverkürzung (Aktiv-Passiv-Minderung): Buchung: Kurzfr. Verbindlichk. 1.500 € an Bank 1.500 €">
+<title>Bilanzverkürzung (Aktiv-Passiv-Minderung): Buchung: Kurzfr. Verbindlichk. 1.500 € an Bank 1.500 €</title>
+<defs><marker id="arr-bg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#131316"/></marker><marker id="arr-text" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ececef"/></marker><marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a8a8b0"/></marker><marker id="arr-faint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6b75"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2ec5d3"/></marker><marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker><marker id="arr-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f472b6"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#a8a8b0" stroke-opacity="0.5" stroke-width="2"/></pattern></defs>
+<rect width="680" height="410" fill="#131316"/>
+<text x="24" y="36" font-size="22" fill="#f472b6" text-anchor="start" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Bilanzverkürzung (Aktiv-Passiv-Minderung)</tspan></text>
+<text x="24" y="64" font-size="16" fill="#a8a8b0" text-anchor="start" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Wir bezahlen eine Lieferantenrechnung über 1.500 € per Bank.</tspan></text>
+<line x1="20" y1="92" x2="660" y2="92" stroke="#ececef" stroke-width="2"/>
+<line x1="340" y1="78" x2="340" y2="300" stroke="#ececef" stroke-width="2"/>
+<text x="30" y="86" font-size="15" fill="#2ec5d3" text-anchor="start" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Aktiva</tspan></text>
+<text x="650" y="86" font-size="15" fill="#a78bfa" text-anchor="end" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Passiva</tspan></text>
+
+<text x="34" y="128" font-size="16" fill="#a8a8b0" text-anchor="start" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Anlagevermögen</tspan></text>
+<text x="314" y="128" font-size="16" fill="#a8a8b0" text-anchor="end" font-weight="500" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>20.000 €</tspan></text>
+
+
+<text x="34" y="174" font-size="16" fill="#a8a8b0" text-anchor="start" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Waren</tspan></text>
+<text x="314" y="174" font-size="16" fill="#a8a8b0" text-anchor="end" font-weight="500" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>15.000 €</tspan></text>
+
+
+<text x="34" y="220" font-size="16" fill="#a8a8b0" text-anchor="start" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Forderungen</tspan></text>
+<text x="314" y="220" font-size="16" fill="#a8a8b0" text-anchor="end" font-weight="500" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>8.000 €</tspan></text>
+
+<rect x="24" y="242" width="300" height="46" rx="6" fill="#f472b6" fill-opacity="0.16"/>
+<text x="34" y="266" font-size="16" fill="#ececef" text-anchor="start" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Bank</tspan></text>
+<text x="314" y="266" font-size="16" fill="#ececef" text-anchor="end" font-weight="500" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>11.500 €</tspan></text>
+<text x="314" y="284" font-size="15" fill="#f472b6" text-anchor="end" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>−1.500 €</tspan></text>
+
+<text x="360" y="128" font-size="16" fill="#a8a8b0" text-anchor="start" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Eigenkapital</tspan></text>
+<text x="640" y="128" font-size="16" fill="#a8a8b0" text-anchor="end" font-weight="500" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>30.000 €</tspan></text>
+
+
+<text x="360" y="174" font-size="16" fill="#a8a8b0" text-anchor="start" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Langfr. Verbindlichk.</tspan></text>
+<text x="640" y="174" font-size="16" fill="#a8a8b0" text-anchor="end" font-weight="500" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>18.000 €</tspan></text>
+
+<rect x="350" y="196" width="300" height="46" rx="6" fill="#f472b6" fill-opacity="0.16"/>
+<text x="360" y="220" font-size="16" fill="#ececef" text-anchor="start" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Kurzfr. Verbindlichk.</tspan></text>
+<text x="640" y="220" font-size="16" fill="#ececef" text-anchor="end" font-weight="500" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>6.500 €</tspan></text>
+<text x="640" y="238" font-size="15" fill="#f472b6" text-anchor="end" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>−1.500 €</tspan></text>
+<line x1="20" y1="300" x2="660" y2="300" stroke="#ececef" stroke-width="1.5"/>
+<text x="34" y="326" font-size="16" fill="#ececef" text-anchor="start" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Summe</tspan></text>
+<text x="314" y="326" font-size="16" fill="#ececef" text-anchor="end" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>54.500 €</tspan></text>
+<text x="360" y="326" font-size="16" fill="#ececef" text-anchor="start" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Summe</tspan></text>
+<text x="640" y="326" font-size="16" fill="#ececef" text-anchor="end" font-weight="700" font-family="'JetBrains Mono', Menlo, Consolas, monospace"><tspan>54.500 €</tspan></text>
+<text x="340" y="368" font-size="18" fill="#f472b6" text-anchor="middle" font-weight="700" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Bilanzsumme 56.000 € → 54.500 €: sinkt</tspan></text>
+<text x="340" y="396" font-size="15" fill="#a8a8b0" text-anchor="middle" font-weight="500" font-family="'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"><tspan>Buchung: Kurzfr. Verbindlichk. 1.500 € an Bank 1.500 €</tspan></text>
+</svg>

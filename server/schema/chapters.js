@@ -100,6 +100,28 @@ const BLOCKS = {
     worldPrice: num(b.worldPrice, 0, 1e6, 0),
     tariff: num(b.tariff, 0, 1e6, 0),
   }),
+  // Bookkeeping trainer (lib/ledger.js): practise bookings on a fixed set of
+  // balance-sheet accounts; 'bilanz' asks only for the kind of change.
+  ledger: (b) => ({
+    title: line(b.title, 200),
+    caption: line(b.caption, 500),
+    focus: oneOf(b.focus, ['konten', 'bilanz']),
+  }),
+  // Kennzahlen-Rechner (lib/kpi.js): EBITDA → EBIT → Jahresüberschuss / Free Cashflow.
+  // The amounts (Mio €) are the starting example; viewers change them with sliders.
+  kpiFlow: (b) => ({
+    title: line(b.title, 200),
+    caption: line(b.caption, 500),
+    ebitda: num(b.ebitda, 0, 1e6, 100),
+    abschreibungen: num(b.abschreibungen, 0, 1e6, 20),
+    zinsen: num(b.zinsen, 0, 1e6, 10),
+    steuersatz: num(b.steuersatz, 0, 100, 30),
+    ncAufwand: num(b.ncAufwand, 0, 1e6, 20),
+    ncErtrag: num(b.ncErtrag, 0, 1e6, 0),
+    investitionen: num(b.investitionen, 0, 1e6, 30),
+    desinvestitionen: num(b.desinvestitionen, 0, 1e6, 0),
+    wc: num(b.wc, -1e6, 1e6, 5),
+  }),
   // Consumer choice: U = x₁^α · x₂^(1−α), budget p₁·x₁ + p₂·x₂ = m.
   consumerChoice: (b) => ({
     title: line(b.title, 200),
@@ -170,6 +192,8 @@ export function blockText(b) {
     case 'files': return b.items.map((f) => f.name).join(' ');
     case 'links': return b.items.map((l) => `${l.title} ${l.url}`).join(' ');
     case 'supplyDemand': case 'consumerChoice': return `${b.title} ${b.caption}`;
+    case 'ledger': return `${b.title} ${b.caption} Buchungs-Trainer Bilanz Soll Haben T-Konten`;
+    case 'kpiFlow': return `${b.title} ${b.caption} Kennzahlen-Rechner EBITDA EBIT EBT NOPAT Cashflow`;
     default: return '';
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "efed-02-indifference-curves",
-  "version": 2,
+  "version": 3,
   "subjectId": "economical-framework",
   "lang": "de",
   "after": "efed-01-supply-demand-indifferenz",
@@ -10,33 +10,33 @@
   "blocks": [
     {
       "type": "text",
-      "tab": "overview",
+      "tab": "theory",
       "text": "Hinter jeder Nachfragekurve stehen Menschen, die entscheiden, wofür sie ihr Geld ausgeben. Die **Theorie der Konsumentscheidung** (*theory of consumer choice*) erklärt diese Entscheidung mit zwei Bausteinen:\n1. **Was kann ich mir leisten?** – die **Budgetgerade** (*budget constraint*). Ihre Steigung ist die **GRT** (Grenzrate der Transformation, *marginal rate of transformation, MRT*) = Preisverhältnis p₁/p₂.\n2. **Was mag ich?** – die **Indifferenzkurven** (*indifference curves*). Ihre Steigung ist die **GRS** (Grenzrate der Substitution, *marginal rate of substitution, MRS*).\n\nDas beste erreichbare Bündel – das **Haushaltsoptimum** – liegt dort, wo beide Steigungen gleich sind: **GRS = GRT**. Deshalb beginnt das Kapitel mit der Budgetgeraden."
     },
     {
       "type": "callout",
-      "tab": "overview",
+      "tab": "theory",
       "variant": "important",
       "title": "Lernziele (learning objectives)",
       "text": "- die Budgetgerade aufstellen, zeichnen und bei Einkommens- und Preisänderungen verschieben (*budget line*)\n- Präferenzen mit Indifferenzkurven beschreiben und ihre Eigenschaften begründen (*indifference curves*)\n- GRS (MRS) und GRT (MRT) erklären, berechnen und vergleichen\n- das Haushaltsoptimum grafisch und rechnerisch bestimmen (*consumer optimum*)\n- Einkommens- und Substitutionseffekt unterscheiden und daraus die Nachfragekurve ableiten"
     },
     {
       "type": "image",
-      "tab": "overview",
+      "tab": "theory",
       "file": "img/consumer-optimum.svg",
       "caption": "Das Grundbild: Die Budgetgerade (türkis) berührt die höchste erreichbare Indifferenzkurve im Optimum O. Dort ist GRS = GRT.",
       "alt": "Diagramm mit drei Indifferenzkurven und einer fallenden Budgetgeraden, die die mittlere Kurve im Punkt O berührt."
     },
     {
       "type": "callout",
-      "tab": "overview",
+      "tab": "theory",
       "variant": "tip",
       "title": "Die Kernidee in drei Sätzen",
       "text": "1. Die **Budgetgerade** zeigt, was ich mir leisten kann – ihre Steigung p₁/p₂ ist der „Marktkurs“, zu dem ich Gut 2 gegen Gut 1 tauschen **kann** (**GRT / MRT**).\n2. Die **Indifferenzkurve** zeigt, was mir gleich lieb ist – ihre Steigung ist der Kurs, zu dem ich tauschen **würde** (**GRS / MRS**).\n3. Solange GRS ≠ GRT, lohnt sich Umschichten. Im Optimum gilt **GRS = GRT**."
     },
     {
       "type": "callout",
-      "tab": "overview",
+      "tab": "theory",
       "variant": "info",
       "title": "Ein Beispielhaushalt für alles",
       "text": "Formeln, Rechenbeispiele und die Demo nutzen denselben Haushalt: **Einkommen m = 100 €**, Gut 1 (z. B. Kaffee) kostet **p₁ = 2 €**, Gut 2 (z. B. Kinotickets) kostet **p₂ = 5 €**, Nutzen **U = x₁^0,5 · x₂^0,5**. Optimum: **25 Kaffee und 10 Kinotickets**."

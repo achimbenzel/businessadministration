@@ -35,6 +35,15 @@ export const TRUST_PROXY = process.env.TRUST_PROXY || 'loopback';
 export const MAX_UPLOAD_MB = Math.max(1, Number(process.env.MAX_UPLOAD_MB) || 50);
 export const MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024;
 
+// Presentations with live polls (praesentationen/<id>/presentation.json + folien.json + folien/…),
+// read at start. PRESENTATIONS_DIR=off switches them off. Votes go to data/polls.json.
+export const PRESENTATIONS_DIR = process.env.PRESENTATIONS_DIR === 'off' ? null
+  : process.env.PRESENTATIONS_DIR ? path.resolve(process.env.PRESENTATIONS_DIR) : path.join(ROOT, 'praesentationen');
+export const POLLS_PATH = path.join(DATA_DIR, 'polls.json');
+// The address on the QR codes of the polls (e.g. https://mba.confinium.io). Empty: the first
+// domain in ALLOWED_HOSTS (https), else the address the presenter's browser uses.
+export const PUBLIC_URL = String(process.env.PUBLIC_URL || '').trim().replace(/\/+$/, '');
+
 // Content packs that ship with the code (content/<subject>/<chapter>/chapter.json),
 // imported once at start. CONTENT_DIR=off switches the import off.
 export const CONTENT_DIR = process.env.CONTENT_DIR === 'off' ? null

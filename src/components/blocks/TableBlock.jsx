@@ -6,9 +6,11 @@ export function TableView({ block }) {
   const rows = block.rows.filter((r) => r.some((c) => c.trim()));
   if (!rows.length) return null;
   const [head, ...body] = block.header ? rows : [null, ...rows];
+  // Many columns (e.g. a table of values): narrower cells, so it fits on the phone.
+  const compact = Math.max(...rows.map((r) => r.length)) >= 5;
   return (
     <div className="blk-table-wrap">
-      <table className="blk-table">
+      <table className={`blk-table${compact ? ' compact' : ''}`}>
         {head && <thead><tr>{head.map((c, i) => <th key={i}><Inline text={c} /></th>)}</tr></thead>}
         <tbody>{body.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}><Inline text={c} /></td>)}</tr>)}</tbody>
       </table>

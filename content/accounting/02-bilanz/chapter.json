@@ -1,0 +1,400 @@
+{
+  "id": "accounting-02-bilanz",
+  "version": 2,
+  "subjectId": "accounting",
+  "lang": "de",
+  "after": "accounting-01-grundlagen",
+  "status": "published",
+  "title": "Bilanz und Bilanzveränderungen",
+  "summary": "Aufbau der Bilanz mit Aktiva und Passiva – und die vier Arten, wie Geschäftsfälle sie verändern. Mit Bilanz-Trainer.",
+  "blocks": [
+    {
+      "type": "text",
+      "tab": "interactive",
+      "text": "Die **Bilanz** stellt zu einem Stichtag gegenüber, **wofür** das Kapital eingesetzt ist (Aktiva, Vermögen) und **woher** es kommt (Passiva, Kapital). Beide Seiten sind immer gleich groß. Jeder Geschäftsfall verändert mindestens zwei Posten – und zwar auf eine von **vier Arten**."
+    },
+    {
+      "type": "table",
+      "tab": "interactive",
+      "header": true,
+      "rows": [
+        [
+          "Art",
+          "Was ändert sich?",
+          "Bilanzsumme"
+        ],
+        [
+          "Aktivtausch",
+          "ein Aktivposten +, ein Aktivposten −",
+          "gleich"
+        ],
+        [
+          "Passivtausch",
+          "ein Passivposten +, ein Passivposten −",
+          "gleich"
+        ],
+        [
+          "Bilanzverlängerung (Aktiv-Passiv-Mehrung)",
+          "Aktivposten + und Passivposten +",
+          "steigt"
+        ],
+        [
+          "Bilanzverkürzung (Aktiv-Passiv-Minderung)",
+          "Aktivposten − und Passivposten −",
+          "sinkt"
+        ]
+      ]
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Aktiva",
+      "text": "Die linke Seite der Bilanz: das **Vermögen** – wofür das Kapital verwendet wird (Mittelverwendung)."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Passiva",
+      "text": "Die rechte Seite der Bilanz: das **Kapital** – woher die Mittel kommen (Mittelherkunft)."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Anlagevermögen",
+      "text": "Vermögen, das dem Unternehmen **dauerhaft** dient: Grundstücke, Gebäude, Maschinen, Fahrzeuge, Betriebs- und Geschäftsausstattung (BGA)."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Umlaufvermögen",
+      "text": "Vermögen, das sich **kurzfristig** verändert: Waren und Vorräte, Forderungen, Bank, Kasse."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Forderungen",
+      "text": "Geld, das Kunden uns noch schulden – meist aus Lieferungen auf Ziel (Forderungen aus Lieferungen und Leistungen)."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Eigenkapital",
+      "text": "Das Kapital der Eigentümer, die nicht zurückgezahlt werden müssen; rechnerisch Vermögen minus Schulden."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Fremdkapital",
+      "text": "Kapital von Dritten, das zurückgezahlt werden muss: Verbindlichkeiten und Rückstellungen."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Langfristige Verbindlichkeiten",
+      "text": "Schulden mit langer Laufzeit, z. B. ein Bankdarlehen über mehrere Jahre."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Kurzfristige Verbindlichkeiten",
+      "text": "Schulden, die bald fällig sind, z. B. offene Rechnungen von Lieferanten (Verbindlichkeiten aus Lieferungen und Leistungen)."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Liquidität",
+      "text": "Wie schnell ein Vermögensposten zu Geld wird. Die Aktiva sind danach geordnet: oben langfristig gebunden, unten Bank und Kasse."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Fristigkeit",
+      "text": "Wie lange Kapital zur Verfügung steht. Die Passiva sind danach geordnet: oben das Eigenkapital, unten die kurzfristigen Schulden."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Bilanzsumme",
+      "text": "Die Summe einer Bilanzseite – links und rechts immer gleich."
+    },
+    {
+      "type": "heading",
+      "tab": "theory",
+      "text": "Aufbau der Bilanz",
+      "level": 2
+    },
+    {
+      "type": "text",
+      "tab": "theory",
+      "text": "Die Bilanz hat die Form eines **T** (Kontoform). Das HGB gibt die Gliederung vor (§ 266 HGB); vereinfacht sieht sie so aus:"
+    },
+    {
+      "type": "image",
+      "tab": "theory",
+      "file": "img/bilanz-aufbau.svg",
+      "caption": "Aktiva nach Liquidität (Anlagevermögen oben, Bank und Kasse unten), Passiva nach Fristigkeit (Eigenkapital oben, kurzfristige Schulden unten).",
+      "alt": "T-förmige Bilanz: links Aktiva mit A. Anlagevermögen und B. Umlaufvermögen, rechts Passiva mit A. Eigenkapital und B. Fremdkapital; unten auf beiden Seiten die gleiche Bilanzsumme."
+    },
+    {
+      "type": "callout",
+      "tab": "theory",
+      "variant": "important",
+      "title": "Merke",
+      "text": "Ein Geschäftsfall ändert **immer mindestens zwei** Bilanzposten – und die Bilanz bleibt dabei im Gleichgewicht: Aktiva = Passiva."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Aktivtausch",
+      "text": "Aktivposten ↑  +  Aktivposten ↓\nBilanzsumme bleibt gleich",
+      "variables": [],
+      "explanation": "Nur die **linke** Seite ändert sich: Ein Vermögensposten wird gegen einen anderen getauscht.",
+      "example": "Ein Kunde überweist 3.000 €: Bank +3.000 €, Forderungen −3.000 €"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/aktivtausch.svg",
+      "caption": "Aktivtausch: Forderungen werden zu Bankguthaben – die Bilanzsumme bleibt bei 56.000 €.",
+      "alt": "Kleine Bilanz: Forderungen sinken von 8.000 auf 5.000 Euro (rot markiert), Bank steigt von 13.000 auf 16.000 Euro (grün markiert). Summe beider Seiten 56.000 Euro."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Passivtausch",
+      "text": "Passivposten ↑  +  Passivposten ↓\nBilanzsumme bleibt gleich",
+      "variables": [],
+      "explanation": "Nur die **rechte** Seite ändert sich: Eine Finanzierung wird gegen eine andere getauscht.",
+      "example": "Eine Lieferantenschuld von 4.000 € wird in ein Darlehen umgewandelt: kurzfristige Verbindlichkeiten −4.000 €, langfristige +4.000 €"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/passivtausch.svg",
+      "caption": "Passivtausch: Aus einer kurzfristigen wird eine langfristige Schuld – die Bilanzsumme bleibt gleich.",
+      "alt": "Kleine Bilanz: Langfristige Verbindlichkeiten steigen auf 22.000 Euro, kurzfristige sinken auf 4.000 Euro. Summe beider Seiten 56.000 Euro."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Bilanzverlängerung (Aktiv-Passiv-Mehrung)",
+      "text": "Aktivposten ↑  +  Passivposten ↑\nBilanzsumme steigt",
+      "variables": [],
+      "explanation": "Beide Seiten werden um **denselben** Betrag länger: mehr Vermögen, finanziert mit mehr Kapital.",
+      "example": "Kauf von Waren auf Ziel für 2.000 €: Waren +2.000 €, Verbindlichkeiten +2.000 €"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/bilanzverlaengerung.svg",
+      "caption": "Bilanzverlängerung: Waren und Verbindlichkeiten steigen gleich stark – die Bilanzsumme wächst auf 58.000 €.",
+      "alt": "Kleine Bilanz: Waren steigen auf 17.000 Euro, kurzfristige Verbindlichkeiten auf 10.000 Euro, beide grün markiert. Summe beider Seiten 58.000 Euro."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Bilanzverkürzung (Aktiv-Passiv-Minderung)",
+      "text": "Aktivposten ↓  +  Passivposten ↓\nBilanzsumme sinkt",
+      "variables": [],
+      "explanation": "Beide Seiten werden um **denselben** Betrag kürzer: Vermögen wird eingesetzt, um Schulden zu tilgen.",
+      "example": "Wir bezahlen eine Lieferantenrechnung über 1.500 € per Bank: Bank −1.500 €, Verbindlichkeiten −1.500 €"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/bilanzverkuerzung.svg",
+      "caption": "Bilanzverkürzung: Bank und Verbindlichkeiten sinken gleich stark – die Bilanzsumme sinkt auf 54.500 €.",
+      "alt": "Kleine Bilanz: Bank sinkt auf 11.500 Euro, kurzfristige Verbindlichkeiten auf 6.500 Euro, beide rot markiert. Summe beider Seiten 54.500 Euro."
+    },
+    {
+      "type": "ledger",
+      "tab": "interactive",
+      "title": "Bilanz-Trainer: Welche Bilanzveränderung?",
+      "focus": "bilanz",
+      "caption": "Lies den Geschäftsfall und wähle die Art der Bilanzveränderung – danach zeigt die Bilanz, welche Posten sich wie ändern."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Aufgaben",
+      "level": 2
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 1.** Welche Bilanzveränderung ist das?\na) Kauf eines Firmenwagens gegen Banküberweisung\nb) Aufnahme eines Darlehens, Gutschrift auf dem Bankkonto\nc) Tilgung eines Darlehens per Bank\nd) Umwandlung einer Lieferantenschuld in ein Darlehen"
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "a) Aktivtausch (Fahrzeuge +, Bank −)\nb) Bilanzverlängerung (Bank +, Darlehen +)\nc) Bilanzverkürzung (Darlehen −, Bank −)\nd) Passivtausch (kurzfristige Verbindlichkeiten −, langfristige +)"
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 2.** Die Bilanzsumme beträgt 120.000 €. Wir kaufen Waren für 5.000 € auf Ziel und bezahlen danach eine Lieferantenrechnung über 3.000 € per Bank. Wie hoch ist die Bilanzsumme jetzt?"
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "Wareneinkauf auf Ziel: Bilanzverlängerung, +5.000 € → 125.000 €\nZahlung an den Lieferanten: Bilanzverkürzung, −3.000 € → **122.000 €**"
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 3.** Ordne zu – Aktiva oder Passiva? Bank, Darlehen, Waren, Eigenkapital, Forderungen, Verbindlichkeiten aus Lieferungen und Leistungen"
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "Aktiva: Bank, Waren, Forderungen\nPassiva: Darlehen, Eigenkapital, Verbindlichkeiten aus Lieferungen und Leistungen"
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Karteikarten",
+      "level": 2
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Was steht auf der Aktivseite, was auf der Passivseite?",
+      "back": "Aktiva: Vermögen (Mittelverwendung). Passiva: Kapital (Mittelherkunft)."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Wonach sind Aktiva und Passiva geordnet?",
+      "back": "Aktiva nach Liquidität, Passiva nach Fristigkeit."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Aktivtausch?",
+      "back": "Ein Aktivposten steigt, ein anderer sinkt – die Bilanzsumme bleibt gleich."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Passivtausch?",
+      "back": "Ein Passivposten steigt, ein anderer sinkt – die Bilanzsumme bleibt gleich."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Bilanzverlängerung?",
+      "back": "Aktiv-Passiv-Mehrung: Aktiv- und Passivposten steigen um denselben Betrag – die Bilanzsumme steigt."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Bilanzverkürzung?",
+      "back": "Aktiv-Passiv-Minderung: Aktiv- und Passivposten sinken um denselben Betrag – die Bilanzsumme sinkt."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Quiz",
+      "level": 2
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Ein Kunde bezahlt eine Rechnung bar. Welche Bilanzveränderung?",
+      "options": [
+        {
+          "text": "Bilanzverkürzung",
+          "correct": false
+        },
+        {
+          "text": "Bilanzverlängerung",
+          "correct": false
+        },
+        {
+          "text": "Passivtausch",
+          "correct": false
+        },
+        {
+          "text": "Aktivtausch",
+          "correct": true
+        }
+      ],
+      "explanation": "Kasse steigt, Forderungen sinken – beides Aktivposten."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Wir nehmen ein Darlehen auf, das Geld kommt aufs Bankkonto. Was passiert mit der Bilanzsumme?",
+      "options": [
+        {
+          "text": "Sie bleibt gleich.",
+          "correct": false
+        },
+        {
+          "text": "Sie steigt.",
+          "correct": true
+        },
+        {
+          "text": "Sie sinkt.",
+          "correct": false
+        },
+        {
+          "text": "Das hängt vom Zinssatz ab.",
+          "correct": false
+        }
+      ],
+      "explanation": "Bank (Aktiva) und Darlehen (Passiva) steigen – eine Bilanzverlängerung."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Welcher Posten gehört zum Anlagevermögen?",
+      "options": [
+        {
+          "text": "Bank",
+          "correct": false
+        },
+        {
+          "text": "Forderungen",
+          "correct": false
+        },
+        {
+          "text": "Betriebs- und Geschäftsausstattung",
+          "correct": true
+        },
+        {
+          "text": "Waren",
+          "correct": false
+        }
+      ],
+      "explanation": "Büromöbel, Computer und Ähnliches dienen dem Betrieb dauerhaft – Anlagevermögen. Die anderen sind Umlaufvermögen."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Wir bezahlen eine Lieferantenrechnung per Bank. Welche Bilanzveränderung?",
+      "options": [
+        {
+          "text": "Bilanzverlängerung (Aktiv-Passiv-Mehrung)",
+          "correct": false
+        },
+        {
+          "text": "Bilanzverkürzung (Aktiv-Passiv-Minderung)",
+          "correct": true
+        },
+        {
+          "text": "Passivtausch",
+          "correct": false
+        },
+        {
+          "text": "Aktivtausch",
+          "correct": false
+        }
+      ],
+      "explanation": "Bank (Aktiva) und Verbindlichkeiten (Passiva) sinken um denselben Betrag."
+    }
+  ]
+}

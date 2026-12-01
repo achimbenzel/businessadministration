@@ -1,56 +1,11 @@
 // Draws the figures of the Mathe-Tutorium chapters as SVG in the app's dark look.
 //   node content/mathe-tutorium/figures.mjs
 // Same colours as everywhere in the app: teal, violet, amber, pink on #131316.
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { C, MONO, svg, text, arrow, rect, pieces, fmt, writeAll } from './svg.mjs';
 
 const OUT = path.dirname(fileURLToPath(import.meta.url));
-const C = {
-  bg: '#131316', text: '#ececef', muted: '#a8a8b0', faint: '#6b6b75',
-  teal: '#2ec5d3', violet: '#a78bfa', amber: '#fbbf24', pink: '#f472b6', green: '#34d399',
-};
-const FONT = "'DM Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-const MONO = "'JetBrains Mono', Menlo, Consolas, monospace";
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-
-function svg(w, h, title, body) {
-  const markers = Object.entries(C).map(([k, v]) => (
-    `<marker id="arr-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${v}"/></marker>`
-  )).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="${FONT}" role="img" aria-label="${esc(title)}">
-<title>${esc(title)}</title>
-<defs>${markers}<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="${C.muted}" stroke-opacity="0.5" stroke-width="2"/></pattern></defs>
-<rect width="${w}" height="${h}" fill="${C.bg}"/>
-${body.join('\n')}
-</svg>
-`;
-}
-// "a^2" / "a_i" / "a^{x+y}" → raised / lowered parts. Offsets in px so the
-// baseline comes back exactly (em would be relative to the smaller script size).
-function rich(s, size) {
-  const parts = [];
-  const re = /([\^_])(\{[^}]*\}|.)/g;
-  let last = 0; let m;
-  while ((m = re.exec(s))) {
-    if (m.index > last) parts.push({ v: s.slice(last, m.index), level: 0 });
-    parts.push({ v: m[2].startsWith('{') ? m[2].slice(1, -1) : m[2], level: m[1] === '^' ? 1 : -1 });
-    last = m.index + m[0].length;
-  }
-  if (last < s.length) parts.push({ v: s.slice(last), level: 0 });
-  let cur = 0;
-  return parts.map((p) => {
-    const target = p.level === 1 ? -0.4 * size : p.level === -1 ? 0.22 * size : 0;
-    const dy = target - cur;
-    cur = target;
-    return `<tspan${dy ? ` dy="${dy.toFixed(1)}"` : ''}${p.level ? ' font-size="68%"' : ''}>${esc(p.v)}</tspan>`;
-  }).join('');
-}
-const text = (x, y, s, { size = 18, color = C.text, anchor = 'start', weight = 500, font = FONT, italic = false } = {}) => (
-  `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" font-family="${font}"${italic ? ' font-style="italic"' : ''}>${rich(s, size)}</text>`
-);
-const arrow = (x1, y1, x2, y2, color) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="2.2" marker-end="url(#arr-${Object.keys(C).find((k) => C[k] === color)})"/>`;
-const rect = (x, y, w, h, color, opacity = 0.22, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}" fill-opacity="${opacity}" stroke="${color}" stroke-width="2"${extra}/>`;
 
 // ---- Σ and Π: what each part means ---------------------------------------------------------
 function anatomy(sym, { title, name, part, expand }) {
@@ -61,24 +16,24 @@ function anatomy(sym, { title, name, part, expand }) {
     text(160, 306, 'i=1', { size: 36, color: C.teal, anchor: 'middle', weight: 700, font: MONO }),
     text(238, 216, 'a_i', { size: 62, color: C.pink, weight: 700, font: MONO }),
     text(370, 66, 'obere Grenze: bis wohin?', { size: 17, color: C.amber, weight: 700 }),
-    text(370, 88, '(upper limit)', { size: 15, color: C.muted }),
+    text(370, 88, '(Endwert)', { size: 15, color: C.muted }),
     arrow(362, 72, 190, 74, C.amber),
     text(370, 178, part, { size: 17, color: C.pink, weight: 700 }),
     text(370, 200, '(hängt meist von i ab)', { size: 15, color: C.muted }),
     arrow(362, 186, 322, 194, C.pink),
     text(370, 290, 'Laufindex i und Startwert:', { size: 17, color: C.teal, weight: 700 }),
-    text(370, 312, 'ab wo? (index, lower limit)', { size: 15, color: C.muted }),
+    text(370, 312, 'ab wo? (untere Grenze)', { size: 15, color: C.muted }),
     arrow(362, 296, 214, 296, C.teal),
     text(24, 354, expand, { size: 18, color: C.muted, font: MONO }),
   ]);
 }
 const sumAnatomy = anatomy('Σ', {
   title: 'Aufbau des Summenzeichens: obere Grenze n, Laufindex i mit Startwert 1, Summand a_i',
-  name: 'Summenzeichen (Sigma, summation sign)', part: 'Summand: was addiert wird', expand: 'Σ a_i = a_1 + a_2 + … + a_n',
+  name: 'Summenzeichen (Sigma)', part: 'Summand: was addiert wird', expand: 'Σ a_i = a_1 + a_2 + … + a_n',
 });
 const prodAnatomy = anatomy('Π', {
   title: 'Aufbau des Produktzeichens: obere Grenze n, Laufindex i mit Startwert 1, Faktor a_i',
-  name: 'Produktzeichen (Pi, product notation)', part: 'Faktor: was multipliziert wird', expand: 'Π a_i = a_1 · a_2 · … · a_n',
+  name: 'Produktzeichen (Pi)', part: 'Faktor: was multipliziert wird', expand: 'Π a_i = a_1 · a_2 · … · a_n',
 });
 
 // ---- (a + b)² as a square --------------------------------------------------------------------
@@ -148,14 +103,133 @@ const powerTiles = svg(680, 330, 'Potenzgesetze als Kacheln: a³ · a² = a⁵ u
   text(24, 300, '(a^2)^3 = a^2 · a^2 · a^2 = a^{2·3} = a^6', { size: 22, weight: 700, font: MONO }),
 ]);
 
-for (const [name, content] of Object.entries({
+// ---- Logarithm = the exponent you are looking for --------------------------------------------
+const logInverse = svg(640, 330, 'Potenz und Logarithmus: 2 hoch 3 gleich 8, also Logarithmus zur Basis 2 von 8 gleich 3', [
+  text(24, 38, 'Der Logarithmus sucht die Hochzahl', { size: 20, weight: 700 }),
+  text(24, 104, 'Potenz', { size: 19, color: C.muted, weight: 700 }),
+  pieces(200, 110, [['2', C.teal], ['^3', C.amber], [' = ', C.text], ['8', C.pink]]),
+  text(200, 146, 'Hochzahl bekannt → Ergebnis gesucht', { size: 18, color: C.muted }),
+  text(24, 214, 'Logarithmus', { size: 19, color: C.muted, weight: 700 }),
+  pieces(200, 220, [['log', C.text], ['_2', C.teal], ['(', C.text], ['8', C.pink], [') = ', C.text], ['3', C.amber]]),
+  text(200, 256, 'Ergebnis bekannt → Hochzahl gesucht', { size: 18, color: C.muted }),
+  text(24, 310, 'Basis', { size: 18, color: C.teal, weight: 700 }),
+  text(94, 310, 'Hochzahl', { size: 18, color: C.amber, weight: 700 }),
+  text(194, 310, 'Ergebnis', { size: 18, color: C.pink, weight: 700 }),
+  text(290, 310, '– gleiche Farbe, gleiche Zahl', { size: 18, color: C.muted }),
+]);
+
+// ---- Square root = side of a square ----------------------------------------------------------
+const cell = 56; const sx = 60; const sy = 70;
+const rootSquare = svg(640, 330, 'Quadratwurzel als Seitenlänge: Ein Quadrat aus 3 mal 3 Kästchen hat die Fläche 9 und die Seite 3', [
+  ...Array.from({ length: 9 }, (_, k) => `<rect x="${sx + (k % 3) * cell}" y="${sy + Math.floor(k / 3) * cell}" width="${cell}" height="${cell}" fill="${C.teal}" fill-opacity="0.22" stroke="${C.teal}" stroke-width="2"/>`),
+  text(sx + 1.5 * cell, sy + 3 * cell + 36, 'Fläche 9 (9 Kästchen)', { size: 18, anchor: 'middle', weight: 700, color: C.teal }),
+  text(sx + 1.5 * cell, sy - 16, 'Seite 3', { size: 18, anchor: 'middle', color: C.amber, weight: 700 }),
+  text(sx - 14, sy + 1.5 * cell + 7, '3', { size: 20, anchor: 'end', color: C.amber, weight: 700 }),
+  text(330, 130, '3^2 = 9', { size: 34, weight: 700, font: MONO }),
+  text(330, 186, '√9 = 3', { size: 34, weight: 700, font: MONO }),
+  text(330, 240, 'Die Wurzel aus der Fläche', { size: 19, color: C.muted }),
+  text(330, 266, 'ist die Seitenlänge.', { size: 19, color: C.muted }),
+]);
+
+// ---- An equation as a balance: the same step on both sides ----------------------------------
+const pan = (cx, label, color) => [
+  `<line x1="${cx}" y1="96" x2="${cx - 70}" y2="200" stroke="${C.faint}" stroke-width="2"/>`,
+  `<line x1="${cx}" y1="96" x2="${cx + 70}" y2="200" stroke="${C.faint}" stroke-width="2"/>`,
+  `<path d="M${cx - 84} 200 H${cx + 84} Q${cx} 236 ${cx - 84} 200 Z" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="2"/>`,
+  `<rect x="${cx - 66}" y="152" width="132" height="46" rx="10" fill="${C.bg}" stroke="${color}" stroke-width="2"/>`,
+  `<rect x="${cx - 66}" y="152" width="132" height="46" rx="10" fill="${color}" fill-opacity="0.22"/>`,
+  text(cx, 184, label, { size: 28, anchor: 'middle', weight: 700, font: MONO, color }),
+  text(cx, 268, '− 3', { size: 26, anchor: 'middle', weight: 700, font: MONO, color: C.amber }),
+];
+const balance = svg(540, 350, 'Gleichung als Waage: links 2x + 3, rechts 11; auf beiden Seiten minus 3 ergibt 2x = 8', [
+  `<path d="M245 300 L270 252 L295 300 Z" fill="${C.faint}" fill-opacity="0.4" stroke="${C.faint}" stroke-width="2"/>`,
+  `<line x1="270" y1="252" x2="270" y2="88" stroke="${C.muted}" stroke-width="4"/>`,
+  `<line x1="110" y1="96" x2="430" y2="96" stroke="${C.muted}" stroke-width="5" stroke-linecap="round"/>`,
+  `<circle cx="270" cy="92" r="7" fill="${C.text}"/>`,
+  ...pan(110, '2x + 3', C.teal), ...pan(430, '11', C.violet),
+  text(270, 42, 'Gleichgewicht: links = rechts', { size: 21, color: C.muted, anchor: 'middle' }),
+  text(270, 336, 'auf beiden Seiten − 3  →  2x = 8', { size: 22, anchor: 'middle', weight: 700, color: C.text }),
+]);
+
+// ---- An inequality as a balance out of level: the lighter side stays up ----------------------
+const tiltPan = (cx, cy, label, color) => [
+  `<line x1="${cx}" y1="${cy}" x2="${cx - 70}" y2="${cy + 104}" stroke="${C.faint}" stroke-width="2"/>`,
+  `<line x1="${cx}" y1="${cy}" x2="${cx + 70}" y2="${cy + 104}" stroke="${C.faint}" stroke-width="2"/>`,
+  `<path d="M${cx - 84} ${cy + 104} H${cx + 84} Q${cx} ${cy + 140} ${cx - 84} ${cy + 104} Z" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="2"/>`,
+  `<rect x="${cx - 66}" y="${cy + 56}" width="132" height="46" rx="10" fill="${C.bg}" stroke="${color}" stroke-width="2"/>`,
+  `<rect x="${cx - 66}" y="${cy + 56}" width="132" height="46" rx="10" fill="${color}" fill-opacity="0.22"/>`,
+  text(cx, cy + 88, label, { size: 28, anchor: 'middle', weight: 700, font: MONO, color }),
+  text(cx, cy + 172, '− 3', { size: 26, anchor: 'middle', weight: 700, font: MONO, color: C.amber }),
+];
+const tilted = svg(540, 390, 'Ungleichung als Waage in Schieflage: links 2x + 3 ist leichter als rechts 11; auf beiden Seiten minus 3 ergibt 2x < 8, die Schieflage bleibt', [
+  `<path d="M245 318 L270 270 L295 318 Z" fill="${C.faint}" fill-opacity="0.4" stroke="${C.faint}" stroke-width="2"/>`,
+  `<line x1="270" y1="270" x2="270" y2="92" stroke="${C.muted}" stroke-width="4"/>`,
+  `<line x1="110" y1="72" x2="430" y2="120" stroke="${C.muted}" stroke-width="5" stroke-linecap="round"/>`,
+  `<circle cx="270" cy="96" r="7" fill="${C.text}"/>`,
+  ...tiltPan(110, 72, '2x + 3', C.teal), ...tiltPan(430, 120, '11', C.violet),
+  text(270, 38, 'Schieflage: links < rechts', { size: 21, color: C.muted, anchor: 'middle' }),
+  text(270, 374, 'auf beiden Seiten − 3  →  2x < 8', { size: 22, anchor: 'middle', weight: 700, color: C.text }),
+]);
+
+// ---- Times a negative number: the number line is mirrored at 0 ---------------------------------
+function numberLine(y, from, to, x0, x1, ticks, label = (v) => fmt(v)) {
+  const sx = (v) => x0 + ((v - from) / (to - from)) * (x1 - x0);
+  return {
+    sx,
+    parts: [
+      `<line x1="${x0 - 16}" y1="${y}" x2="${x1 + 22}" y2="${y}" stroke="${C.muted}" stroke-width="2" marker-end="url(#arr-muted)"/>`,
+      ...ticks.flatMap((v) => [
+        `<line x1="${sx(v)}" y1="${y - 7}" x2="${sx(v)}" y2="${y + 7}" stroke="${C.muted}" stroke-width="2"/>`,
+        text(sx(v), y + 30, label(v), { size: 16, color: C.muted, anchor: 'middle' }),
+      ]),
+    ],
+  };
+}
+const dot = (x, y, color) => `<circle cx="${x}" cy="${y}" r="9" fill="${color}" stroke="${C.bg}" stroke-width="2"/>`;
+const link = (x1, y1, x2, y2, color) => `<line x1="${x1}" y1="${y1 + 12}" x2="${x2}" y2="${y2 - 46}" stroke="${color}" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#arr-${Object.keys(C).find((k) => C[k] === color)})"/>`;
+const negTop = numberLine(110, -4, 4, 60, 540, [-4, -3, -2, -1, 0, 1, 2, 3, 4]);
+const negBottom = numberLine(270, -4, 4, 60, 540, [-4, -3, -2, -1, 0, 1, 2, 3, 4]);
+const negative = svg(620, 380, 'Mal minus eins: Der Zahlenstrahl wird an der 0 gespiegelt. 2 ist kleiner als 3, aber minus 2 ist größer als minus 3', [
+  text(24, 40, '2 < 3', { size: 26, weight: 700, font: MONO }),
+  ...negTop.parts, dot(negTop.sx(2), 110, C.teal), dot(negTop.sx(3), 110, C.violet),
+  text(negTop.sx(2), 86, '2', { size: 20, weight: 700, anchor: 'middle', color: C.teal }),
+  text(negTop.sx(3), 86, '3', { size: 20, weight: 700, anchor: 'middle', color: C.violet }),
+  link(negTop.sx(2), 110, negBottom.sx(-2), 270, C.teal), link(negTop.sx(3), 110, negBottom.sx(-3), 270, C.violet),
+  text(596, 196, '· (−1): an der 0 gespiegelt', { size: 19, weight: 700, anchor: 'end', color: C.amber }),
+  ...negBottom.parts, dot(negBottom.sx(-2), 270, C.teal), dot(negBottom.sx(-3), 270, C.violet),
+  text(negBottom.sx(-2), 246, '−2', { size: 20, weight: 700, anchor: 'middle', color: C.teal }),
+  text(negBottom.sx(-3), 246, '−3', { size: 20, weight: 700, anchor: 'middle', color: C.violet }),
+  text(24, 350, '−2 > −3', { size: 26, weight: 700, font: MONO }),
+  text(596, 350, 'Reihenfolge dreht sich → Zeichen umdrehen', { size: 17, color: C.muted, anchor: 'end' }),
+]);
+
+// ---- The reciprocal: bigger numbers get smaller reciprocals ------------------------------------
+const recTop = numberLine(110, 0, 5, 60, 540, [0, 1, 2, 3, 4, 5]);
+const recBottom = numberLine(270, 0, 1, 60, 540, [0, 0.25, 0.5, 0.75, 1], (v) => ({ 0: '0', 0.25: '1/4', 0.5: '1/2', 0.75: '3/4', 1: '1' })[v]);
+const reciprocal = svg(620, 380, 'Kehrwert: 2 ist kleiner als 4, aber ein Halb ist größer als ein Viertel', [
+  text(24, 40, '2 < 4', { size: 26, weight: 700, font: MONO }),
+  ...recTop.parts, dot(recTop.sx(2), 110, C.teal), dot(recTop.sx(4), 110, C.violet),
+  text(recTop.sx(2), 86, '2', { size: 20, weight: 700, anchor: 'middle', color: C.teal }),
+  text(recTop.sx(4), 86, '4', { size: 20, weight: 700, anchor: 'middle', color: C.violet }),
+  link(recTop.sx(2), 110, recBottom.sx(0.5), 270, C.teal), link(recTop.sx(4), 110, recBottom.sx(0.25), 270, C.violet),
+  text(372, 196, 'Kehrwert: 1 durch …', { size: 19, weight: 700, anchor: 'start', color: C.amber }),
+  ...recBottom.parts, dot(recBottom.sx(0.5), 270, C.teal), dot(recBottom.sx(0.25), 270, C.violet),
+  text(recBottom.sx(0.5), 246, '1/2', { size: 20, weight: 700, anchor: 'middle', color: C.teal }),
+  text(recBottom.sx(0.25), 246, '1/4', { size: 20, weight: 700, anchor: 'middle', color: C.violet }),
+  text(24, 350, '1/2 > 1/4', { size: 26, weight: 700, font: MONO }),
+  text(596, 350, 'Reihenfolge dreht sich → Zeichen umdrehen', { size: 17, color: C.muted, anchor: 'end' }),
+]);
+
+writeAll(OUT, {
   '01-summen-produktzeichen/img/summenzeichen-aufbau.svg': sumAnatomy,
   '01-summen-produktzeichen/img/produktzeichen-aufbau.svg': prodAnatomy,
   '02-potenzgesetze/img/potenzgesetze-kacheln.svg': powerTiles,
   '03-binomische-formeln/img/binom-quadrat.svg': binom1,
   '03-binomische-formeln/img/binom-dritte.svg': binom3,
-})) {
-  fs.mkdirSync(path.dirname(path.join(OUT, name)), { recursive: true });
-  fs.writeFileSync(path.join(OUT, name), content);
-  console.log('  wrote ' + name);
-}
+  '04-logarithmen/img/logarithmus-umkehrung.svg': logInverse,
+  '05-wurzeln/img/wurzel-quadrat.svg': rootSquare,
+  '06-gleichungen-ungleichungen/img/gleichung-waage.svg': balance,
+  '06-gleichungen-ungleichungen/img/ungleichung-waage.svg': tilted,
+  '06-gleichungen-ungleichungen/img/ungleichung-negativ.svg': negative,
+  '06-gleichungen-ungleichungen/img/ungleichung-kehrwert.svg': reciprocal,
+});

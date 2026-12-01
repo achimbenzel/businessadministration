@@ -11,14 +11,13 @@ Jeder Baustein kann zusätzlich `tab` tragen – den Abschnitt, in dem er ersche
 
 ## Abschnitte (Reiter)
 
-Jeder Baustein gehört zu einem **Abschnitt** (`tab`): Übersicht (`overview`), Folien
-(`slides`), Begriffe (`terms`), Formeln (`formulas`), Theorie (`theory`), Interaktiv
-(`interactive`) oder Übungen (`practice`). Hat ein Kapitel Inhalt in mindestens **zwei** Abschnitten, lesen
-Betrachter es Reiter für Reiter:
+Jeder Baustein gehört zu einem **Abschnitt** (`tab`): Interaktiv (`interactive`), Folien
+(`slides`), Begriffe (`terms`), Formeln (`formulas`), Theorie (`theory`) oder Übungen
+(`practice`) – in dieser Reihenfolge, **Interaktiv zuerst**, wenn es eine Demo gibt. Hat ein
+Kapitel Inhalt in mindestens **zwei** Abschnitten, lesen Betrachter es Reiter für Reiter und
+landen direkt im ersten:
 
 - oben eine **Reiterleiste** mit Anzahl (bleibt beim Scrollen sichtbar, scrollt auf dem Handy seitwärts),
-- als erster Reiter die **Übersicht**: Einleitung, danach eine Karte pro Abschnitt mit
-  Vorschau (Begriffe, Formelnamen, Überschriften) und „Los geht’s“, dann die übrigen Übersichts-Bausteine,
 - ein **Inhaltsverzeichnis** – ab 1320 px Breite als Spalte rechts, darunter hinter dem
   Knopf „Inhalt“ als Blatt. Es listet pro Abschnitt Überschriften, Begriffe, Formeln, Demos und
   Quiz-/Kartenblöcke; ein Klick springt hin,
@@ -29,7 +28,8 @@ Der Reiter steht in der Adresse (`?tab=formulas`); Suchtreffer öffnen den passe
 Ohne eigenen Abschnitt gilt ein Standard nach Typ: `slides` → Folien, `definition` → Begriffe, `formula` →
 Formeln, Demos → Interaktiv, `quiz`/`flashcard` → Übungen, alles andere → Theorie.
 Überschriften und Trennlinien gehören zum Abschnitt des **nächsten** Bausteins
-(`src/lib/chapterTabs.js`, mit Unit-Tests).
+(`src/lib/chapterTabs.js`, mit Unit-Tests). Einen eigenen Übersichts-Reiter gibt es nicht mehr:
+Bausteine, die noch `overview` tragen, stehen oben im ersten Abschnitt des Kapitels.
 
 Im **Editor** zeigt jeder Baustein seinen Abschnitt in der Leiste (Auswahlfeld; „Auto ·
 Theorie“ = Standard). Die Reiterleiste filtert dort: „Alle“ oder ein Abschnitt – neue
@@ -61,6 +61,8 @@ Editor bleiben deutsch.
 | `files` | Medien & Daten | `items[{ src, name, size, type }]` | Dateiliste (Folien, Skripte) zum Öffnen/Herunterladen |
 | `links` | Medien & Daten | `items[{ url, title }]` | Linkliste (nur http/https/mailto) |
 | `supplyDemand` | Interaktiv | `title`, `caption`, `a`, `b`, `c`, `d`, `control` (none/world/ceiling/floor), `controlPrice`, `worldPrice`, `tariff` | Markt-Demo: Q_D = a − b·P, Q_S = c + d·P. Szenarien (Verschiebungen, Marktöffnung mit Importen/Exporten, Importzoll, Höchst-/Mindestpreis), Flächen mit Buchstaben **A, B, C …** (Konsumentenrente, Produzentenrente, Zolleinnahmen, Wohlfahrtsverlust schraffiert), Ergebnistabelle „jetzt vs. Start“, Bedeutung der Flächen mit Gewinnern und Verlierern |
+| `kpiFlow` | Interaktiv | `title`, `caption`, `ebitda`, `abschreibungen`, `zinsen`, `steuersatz` (%), `ncAufwand`, `ncErtrag`, `investitionen`, `desinvestitionen`, `wc` (Mio €) | **Kennzahlen-Rechner**: vom EBITDA über das EBIT zur Gewinnseite (EBT, Steuern = EBT × Steuersatz, Jahresüberschuss) und zur Cashflow-Seite (NOPAT, Brutto-Cashflow, Free Cashflow) – an jedem Pfeil der Betrag, dazu zwei Balken „Wohin gehen die 100 Mio €?“. Regler für alle Werte; „nicht zahlungswirksamer Aufwand = die Abschreibungen“ ist voreingestellt |
+| `ledger` | Interaktiv | `title`, `caption`, `focus` (konten/bilanz) | **Buchungs-Trainer**: Geschäftsfälle buchen („Soll an Haben“, mit Tipps bei Fehlern), die Art der Bilanzveränderung bestimmen (Aktivtausch, Passivtausch, Bilanzverlängerung, Bilanzverkürzung) und „Frei buchen“. Bilanz mit Aktiva/Passiva und markierten Änderungen, T-Konten mit AB und SB, Grundbuch, Punktestand. `bilanz`: nur die Art der Veränderung, ohne Soll und Haben. Konten: BGA, Waren, Forderungen, Bank, Kasse, Eigenkapital, lang- und kurzfristige Verbindlichkeiten |
 | `consumerChoice` | Interaktiv | `title`, `caption`, `m`, `p1`, `p2`, `alpha` | Demo Haushaltsoptimum: U = x₁^α · x₂^(1−α) und Budgetgerade mit Reglern; zeigt Optimum, Indifferenzkurven, GRT (MRT) = p₁/p₂ und GRS (MRS); „Eigenes Bündel A“ vergleicht GRS und GRT in einem frei gewählten Punkt |
 
 **Interaktive Demos:** Die gespeicherten Zahlen sind der Startzustand – im Editor per
@@ -69,7 +71,9 @@ Zahlenfeld gesetzt. Lernende verändern sie mit Reglern; gespeichert wird dabei 
 damit Verschiebungen erkennbar sind; die Achsen richten sich nach dem Startzustand und
 skalieren beim Verschieben nicht mit. Die Rechnungen stecken in `src/lib/demos.js` und
 `src/lib/market.js` (Flächen A, B, C … wie in den Lehrbuch-Diagrammen; mit Unit-Tests),
-die Texte der Markt-Demo in `src/lib/marketText.js`.
+die Texte der Markt-Demo in `src/lib/marketText.js`. Der Buchungs-Trainer rechnet in
+`src/lib/ledger.js` (Konten, Eröffnungsbilanz, Geschäftsfälle, Regeln für Soll und Haben), der
+Kennzahlen-Rechner in `src/lib/kpi.js` (dieselben Zahlen wie die Grafiken des BWL-Kapitels).
 
 ## Formeln schreiben
 

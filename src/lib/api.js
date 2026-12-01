@@ -64,6 +64,9 @@ export const api = {
   updateSubject: (id, patch) => request(`/api/subjects/${enc(id)}`, { method: 'PATCH', json: patch }).then((d) => d.subject),
   deleteSubject: (id) => request(`/api/subjects/${enc(id)}`, { method: 'DELETE' }),
   orderChapters: (subjectId, ids) => request(`/api/subjects/${enc(subjectId)}/order`, { method: 'POST', json: { ids } }),
+  createHeading: (subjectId, title) => request(`/api/subjects/${enc(subjectId)}/headings`, { method: 'POST', json: { title } }).then((d) => d.heading),
+  updateHeading: (id, title) => request(`/api/headings/${enc(id)}`, { method: 'PATCH', json: { title } }).then((d) => d.heading),
+  deleteHeading: (id) => request(`/api/headings/${enc(id)}`, { method: 'DELETE' }),
 
   // Chapters
   recentChapters: (n = 6) => request(`/api/chapters?recent=${n}`).then((d) => d.chapters),
@@ -78,12 +81,27 @@ export const api = {
   },
 
   // Trash
+  // Achim-Informatik-Ticket
+  tickets: () => request('/api/tickets').then((d) => d.tickets),
+  createTicket: (data) => request('/api/tickets', { method: 'POST', json: data }).then((d) => d.ticket),
+  updateTicket: (id, patch) => request(`/api/tickets/${enc(id)}`, { method: 'PATCH', json: patch }).then((d) => d.ticket),
+  deleteTicket: (id) => request(`/api/tickets/${enc(id)}`, { method: 'DELETE' }),
+
   trash: () => request('/api/trash').then((d) => d.items),
   restoreTrash: (id) => request(`/api/trash/${enc(id)}/restore`, { method: 'POST' }).then((d) => d.chapter),
   purgeTrash: (id) => request(`/api/trash/${enc(id)}`, { method: 'DELETE' }),
 
   // Search
   search: (q, signal) => request(`/api/search?q=${enc(q)}`, { signal }).then((d) => d.results),
+
+  // Presentations with live polls
+  presentations: () => request('/api/presentations').then((d) => d.presentations),
+  presentation: (id) => request(`/api/presentations/${enc(id)}`),
+  showSlide: (id, state) => request(`/api/presentations/${enc(id)}/state`, { method: 'POST', json: state }).then((d) => d.state),
+  resetPoll: (pollId) => request(`/api/polls/${enc(pollId)}/votes`, { method: 'DELETE' }),
+  // The voting page (no login).
+  publicPoll: (pollId) => request(`/api/public/polls/${enc(pollId)}`),
+  vote: (pollId, option) => request(`/api/public/polls/${enc(pollId)}/vote`, { method: 'POST', json: { option } }).then((d) => d.voted),
 };
 
 /** URL of an uploaded file (blocks store paths like "chapters/<id>/<name>"). */

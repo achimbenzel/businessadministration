@@ -1,16 +1,18 @@
 // Navigation: docked on desktop (264 px, or a 64 px icon rail when collapsed),
-// a drawer below 900 px. Semesters with their subjects, search, trash (admin),
-// and who is signed in.
+// a drawer below 900 px. Semesters with their subjects, the ticket board (with
+// the number of open tickets), search, trash (admin), and who is signed in.
 import { NavLink } from 'react-router-dom';
-import { House, Search, Trash2, LogOut, PanelLeftClose, PanelLeftOpen, ShieldCheck, Eye, GraduationCap } from 'lucide-react';
+import { House, Search, Trash2, LogOut, PanelLeftClose, PanelLeftOpen, ShieldCheck, Eye, GraduationCap, Ticket, Presentation } from 'lucide-react';
 import Logo from './Logo.jsx';
 import SubjectIcon from './SubjectIcon.jsx';
 import { useAuth } from '../lib/auth.jsx';
 import { useCatalog } from '../lib/catalog.jsx';
+import { useTickets } from '../lib/tickets.jsx';
 
 export default function Sidebar({ collapsed, onToggleCollapsed, onSearch, onNavigate, desktop }) {
   const { user, isAdmin, logout } = useAuth();
   const { semesters } = useCatalog();
+  const { open } = useTickets();
   const rail = desktop && collapsed;
   const link = ({ isActive }) => `side-link ${isActive ? 'active' : ''}`;
 
@@ -40,6 +42,10 @@ export default function Sidebar({ collapsed, onToggleCollapsed, onSearch, onNavi
         <NavLink to="/" end className={link} onClick={onNavigate} title="Übersicht">
           <House size={18} /><span className="side-label">Übersicht</span>
         </NavLink>
+        <NavLink to="/tickets" className={link} onClick={onNavigate} title="Achim-Informatik-Ticket">
+          <Ticket size={18} /><span className="side-label">Achim-Informatik-Ticket</span>
+          {open.length > 0 && <span className="side-count" aria-label={`${open.length} offen`}>{open.length}</span>}
+        </NavLink>
 
         {(semesters || []).map((sem) => (
           <div className="side-group" key={sem.id}>
@@ -58,6 +64,9 @@ export default function Sidebar({ collapsed, onToggleCollapsed, onSearch, onNavi
         {isAdmin && (
           <div className="side-group">
             {!rail && <div className="side-group-head side-group-static"><span className="side-label">Verwaltung</span></div>}
+            <NavLink to="/praesentationen" className={link} onClick={onNavigate} title="Präsentationen">
+              <Presentation size={18} /><span className="side-label">Präsentationen</span>
+            </NavLink>
             <NavLink to="/papierkorb" className={link} onClick={onNavigate} title="Papierkorb">
               <Trash2 size={18} /><span className="side-label">Papierkorb</span>
             </NavLink>

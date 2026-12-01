@@ -1,0 +1,346 @@
+{
+  "id": "accounting-03-konten",
+  "version": 2,
+  "subjectId": "accounting",
+  "lang": "de",
+  "after": "accounting-02-bilanz",
+  "status": "published",
+  "title": "Konten, Soll und Haben",
+  "summary": "Bestandskonten in T-Form, die Regeln für Soll und Haben, der Buchungssatz und der Weg von der Eröffnungs- zur Schlussbilanz. Mit Buchungs-Trainer.",
+  "blocks": [
+    {
+      "type": "text",
+      "tab": "interactive",
+      "text": "Gebucht wird nicht direkt in der Bilanz, sondern auf **Konten**. Jeder Bilanzposten bekommt ein **Bestandskonto** in T-Form: links **Soll**, rechts **Haben**. Jeder Geschäftsfall wird **doppelt** gebucht – im Soll eines Kontos und im Haben eines anderen, mit demselben Betrag. Das schreibt man als **Buchungssatz**: „Soll an Haben“."
+    },
+    {
+      "type": "callout",
+      "tab": "interactive",
+      "variant": "important",
+      "title": "Die Regeln",
+      "text": "- **Aktivkonto:** Anfangsbestand und Zugänge im **Soll**, Abgänge im **Haben**\n- **Passivkonto:** Anfangsbestand und Zugänge im **Haben**, Abgänge im **Soll**\n- **Buchungssatz:** erst das Konto im Soll, dann „an“, dann das Konto im Haben – Soll und Haben sind immer gleich hoch"
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Konto",
+      "text": "Eine zweiseitige Rechnung in T-Form für einen Bilanzposten (oder eine Erfolgsart): links Soll, rechts Haben."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Soll",
+      "text": "Die **linke** Seite eines Kontos. Hat nichts mit „sollen“ zu tun – nur ein Name für links."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Haben",
+      "text": "Die **rechte** Seite eines Kontos."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Bestandskonto",
+      "text": "Ein Konto für einen Bilanzposten; es übernimmt den Anfangsbestand aus der Bilanz und gibt den Schlussbestand an sie zurück."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Aktivkonto",
+      "text": "Bestandskonto für einen Vermögensposten (z. B. Bank, Waren, Forderungen): Anfangsbestand und Zugänge im Soll."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Passivkonto",
+      "text": "Bestandskonto für einen Kapitalposten (z. B. Eigenkapital, Darlehen, Verbindlichkeiten): Anfangsbestand und Zugänge im Haben."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Anfangsbestand (AB)",
+      "text": "Der Bestand zu Beginn des Jahres, übernommen aus der Eröffnungsbilanz."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Schlussbestand (SB, Saldo)",
+      "text": "Der Unterschied zwischen beiden Kontoseiten am Ende. Er steht auf der kleineren Seite, damit beide Seiten gleich hoch sind, und geht in die Schlussbilanz."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Buchungssatz",
+      "text": "Die Kurzform einer Buchung: Konto im Soll **an** Konto im Haben, jeweils mit Betrag – z. B. „Waren 2.000 € an Verbindlichkeiten 2.000 €“."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Gegenkonto",
+      "text": "Das jeweils andere Konto einer Buchung; im T-Konto steht es als Text neben dem Betrag."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Eröffnungsbilanzkonto (EBK) und Schlussbilanzkonto (SBK)",
+      "text": "Hilfskonten, über die die Konten zu Jahresbeginn eröffnet und zum Jahresende abgeschlossen werden – so bleibt auch das doppelt gebucht."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Erfolgskonten",
+      "text": "Konten für Aufwendungen und Erträge (z. B. Mieten, Umsatzerlöse). Sie verändern das Eigenkapital und werden über die GuV abgeschlossen – das nächste Thema nach den Bestandskonten."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Aktivkonto",
+      "text": "Soll:  Anfangsbestand + Zugänge\nHaben: Abgänge + Schlussbestand",
+      "variables": [],
+      "explanation": "Vermögen steht in der Bilanz **links** – deshalb steht auch sein Anfangsbestand links im Soll, und alles, was dazukommt, ebenso.",
+      "example": "Bank: AB 12.000 € im Soll, Kunde zahlt 3.000 € (Soll), wir zahlen 1.500 € (Haben)"
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Passivkonto",
+      "text": "Soll:  Abgänge + Schlussbestand\nHaben: Anfangsbestand + Zugänge",
+      "variables": [],
+      "explanation": "Kapital steht in der Bilanz **rechts** – deshalb stehen Anfangsbestand und Zugänge im Haben, Abgänge im Soll.",
+      "example": "Verbindlichkeiten: AB 8.000 € im Haben, Wareneinkauf auf Ziel 2.000 € (Haben), Zahlung 1.500 € (Soll)"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/t-konto-regeln.svg",
+      "caption": "Aktiv- und Passivkonto sind spiegelbildlich: Der Anfangsbestand steht auf der Seite, auf der der Posten in der Bilanz steht.",
+      "alt": "Zwei T-Konten nebeneinander. Aktivkonto: im Soll Anfangsbestand und Zugänge, im Haben Abgänge und Schlussbestand. Passivkonto: genau umgekehrt."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Buchungssatz",
+      "text": "Konto im Soll  an  Konto im Haben",
+      "variables": [],
+      "explanation": "So findet man ihn: 1. Welche Konten ändern sich? 2. Aktiv oder passiv? 3. Zu- oder Abgang? Daraus folgt die Seite – und Soll muss gleich Haben sein.",
+      "example": "Kauf von Waren auf Ziel, 2.000 €: Waren (aktiv, Zugang → Soll) an Verbindlichkeiten (passiv, Zugang → Haben)\n„Waren 2.000 € an Verbindlichkeiten 2.000 €“"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/buchungssatz.svg",
+      "caption": "Der Buchungssatz verteilt den Betrag: Waren bekommen ihn im Soll, Verbindlichkeiten im Haben.",
+      "alt": "Oben der Buchungssatz Waren 2.000 Euro an Verbindlichkeiten 2.000 Euro, darunter zwei T-Konten: Waren mit 2.000 im Soll, Verbindlichkeiten mit 2.000 im Haben."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Schlussbestand (Saldo)",
+      "text": "SB = größere Seite − kleinere Seite",
+      "variables": [],
+      "explanation": "Der Saldo wird auf der **kleineren** Seite eingetragen, damit beide Seiten gleich hoch sind. Er ist der Bestand, der in die Schlussbilanz geht.",
+      "example": "Bank: Soll 12.000 + 3.000 = 15.000 €, Haben 1.500 € → SB 13.500 € im Haben"
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Vom Konto zur Bilanz",
+      "text": "Eröffnungsbilanz → Konten (AB) → Buchungen → Schlussbilanz",
+      "variables": [],
+      "explanation": "Die Konten übernehmen die Anfangsbestände aus der Eröffnungsbilanz, nehmen das Jahr über alle Buchungen auf und liefern am Ende ihre Schlussbestände an die Schlussbilanz.",
+      "example": "Schlussbestand Bank 13.500 € → steht in der Schlussbilanz unter Aktiva und ist der Anfangsbestand im nächsten Jahr."
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/eroeffnung-abschluss.svg",
+      "caption": "Ein Geschäftsjahr: eröffnen, buchen, abschließen.",
+      "alt": "Vier Kästen mit Pfeilen: Eröffnungsbilanz am 1.1., Konten eröffnen mit Anfangsbeständen, Geschäftsfälle buchen (Soll an Haben), Schlussbilanz am 31.12."
+    },
+    {
+      "type": "ledger",
+      "tab": "interactive",
+      "title": "Buchungs-Trainer: Soll an Haben",
+      "focus": "konten",
+      "caption": "Buche die Geschäftsfälle, bestimme die Bilanzveränderung – oder buche unter „Frei buchen“ selbst. Bilanz, T-Konten und Grundbuch rechnen mit."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Aufgaben",
+      "level": 2
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 1.** Bilde die Buchungssätze:\na) Wir kaufen Waren für 4.000 € gegen Banküberweisung.\nb) Ein Kunde überweist 2.500 € auf unser Bankkonto.\nc) Wir nehmen ein Darlehen über 20.000 € auf; das Geld kommt aufs Bankkonto.\nd) Wir bezahlen eine Lieferantenrechnung über 1.200 € bar."
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "a) Waren 4.000 € an Bank 4.000 €\nb) Bank 2.500 € an Forderungen 2.500 €\nc) Bank 20.000 € an Darlehen (langfristige Verbindlichkeiten) 20.000 €\nd) Verbindlichkeiten 1.200 € an Kasse 1.200 €"
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 2.** Welcher Geschäftsfall steckt hinter dem Buchungssatz „Verbindlichkeiten 3.000 € an Darlehen 3.000 €“?"
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "Eine kurzfristige Lieferantenschuld wird in ein langfristiges Darlehen umgewandelt – ein Passivtausch."
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 3.** Das Konto Kasse hat einen Anfangsbestand von 800 €, Zugänge von 1.200 € und Abgänge von 600 €. Wie hoch ist der Schlussbestand, und auf welcher Seite steht er?"
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "Soll: 800 + 1.200 = 2.000 €, Haben: 600 €\nSB = 2.000 − 600 = **1.400 €**, eingetragen im **Haben** (der kleineren Seite)."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Karteikarten",
+      "level": 2
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Wo stehen beim Aktivkonto Anfangsbestand und Zugänge?",
+      "back": "Im Soll (links). Abgänge und Schlussbestand im Haben."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Wo stehen beim Passivkonto Anfangsbestand und Zugänge?",
+      "back": "Im Haben (rechts). Abgänge und Schlussbestand im Soll."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Wie ist ein Buchungssatz aufgebaut?",
+      "back": "Konto im Soll „an“ Konto im Haben, mit gleichem Betrag – z. B. Bank 3.000 € an Forderungen 3.000 €."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Wo steht der Schlussbestand eines Kontos?",
+      "back": "Auf der kleineren Seite – damit beide Seiten gleich hoch sind."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Was heißt doppelte Buchführung?",
+      "back": "Jeder Geschäftsfall wird zweimal gebucht: im Soll eines Kontos und im Haben eines anderen."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Quiz",
+      "level": 2
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Wir kaufen Waren auf Ziel. Wie lautet der Buchungssatz?",
+      "options": [
+        {
+          "text": "Waren an Verbindlichkeiten",
+          "correct": true
+        },
+        {
+          "text": "Forderungen an Waren",
+          "correct": false
+        },
+        {
+          "text": "Verbindlichkeiten an Waren",
+          "correct": false
+        },
+        {
+          "text": "Waren an Bank",
+          "correct": false
+        }
+      ],
+      "explanation": "Waren (aktiv) nehmen zu → Soll. Verbindlichkeiten (passiv) nehmen zu → Haben."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Auf welcher Seite bucht man einen Abgang auf dem Konto Bank?",
+      "options": [
+        {
+          "text": "im Soll",
+          "correct": false
+        },
+        {
+          "text": "auf beiden Seiten",
+          "correct": false
+        },
+        {
+          "text": "gar nicht – nur in der Bilanz",
+          "correct": false
+        },
+        {
+          "text": "im Haben",
+          "correct": true
+        }
+      ],
+      "explanation": "Bank ist ein Aktivkonto: Zugänge im Soll, Abgänge im Haben."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "„Darlehen an Bank“ – was ist passiert?",
+      "options": [
+        {
+          "text": "Wir haben einen Teil des Darlehens per Bank zurückgezahlt.",
+          "correct": true
+        },
+        {
+          "text": "Ein Kunde hat per Bank bezahlt.",
+          "correct": false
+        },
+        {
+          "text": "Wir haben ein Darlehen aufgenommen.",
+          "correct": false
+        },
+        {
+          "text": "Wir haben Waren per Bank gekauft.",
+          "correct": false
+        }
+      ],
+      "explanation": "Darlehen (passiv) im Soll = Abgang, Bank (aktiv) im Haben = Abgang: eine Tilgung, also Bilanzverkürzung."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Was bedeutet „Soll“?",
+      "options": [
+        {
+          "text": "die rechte Seite eines Kontos",
+          "correct": false
+        },
+        {
+          "text": "was man noch bezahlen soll",
+          "correct": false
+        },
+        {
+          "text": "die linke Seite eines Kontos",
+          "correct": true
+        },
+        {
+          "text": "der Schlussbestand",
+          "correct": false
+        }
+      ],
+      "explanation": "„Soll“ und „Haben“ sind nur die Namen der beiden Kontoseiten: links und rechts."
+    }
+  ]
+}

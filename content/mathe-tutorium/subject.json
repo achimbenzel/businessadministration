@@ -1,9 +1,10 @@
 {
   "id": "mathe-tutorium",
+  "version": 4,
   "semesterId": "semester-1",
   "title": "Mathe-Tutorium",
   "short": "MATHE",
   "icon": "sigma",
   "color": "orange",
-  "description": "Mathematische Grundlagen zum Auffrischen: Summen- und Produktzeichen, Potenzgesetze und binomische Formeln – als Folien mit Beispielen, Formeln und Übungen."
+  "description": "Mathematische Grundlagen zum Auffrischen – Summen- und Produktzeichen, Potenzen, binomische Formeln, Logarithmen, Wurzeln, Gleichungen und Ungleichungen – und Funktionen: Grundlagen, mehrere Variablen, Produktions- und Kostenfunktionen. Kurz erklärt, mit Bildern, Beispielen und Übungen."
 }

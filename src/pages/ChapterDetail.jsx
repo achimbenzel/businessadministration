@@ -1,7 +1,7 @@
 // A chapter: read it (everyone) or edit it in place (admin, ?bearbeiten=1).
 // Edits save themselves while typing — there's no save button.
 // Chapters with content in several sections (Begriffe, Formeln, …) are read
-// tab by tab (?tab=formulas) with an overview first and a contents list.
+// tab by tab (?tab=formulas) – Interaktiv first, when there is a demo – with a contents list.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
@@ -15,7 +15,7 @@ import PageLoader from '../components/PageLoader.jsx';
 import AutoTextarea from '../components/AutoTextarea.jsx';
 import BlockList from '../components/blocks/BlockList.jsx';
 import BlockEditor from '../components/blocks/BlockEditor.jsx';
-import { SectionTabs, SectionToc, SectionCards, SectionNav, SECTION_TEXT, useScrollSpy } from '../components/chapter/ChapterSections.jsx';
+import { SectionTabs, SectionToc, SectionNav, SECTION_TEXT, useScrollSpy } from '../components/chapter/ChapterSections.jsx';
 import { useToast } from '../components/Toast.jsx';
 import { api } from '../lib/api.js';
 import { useAuth } from '../lib/auth.jsx';
@@ -25,7 +25,7 @@ import { useSaver } from '../lib/autosave.js';
 import { useLearned, rememberChapter } from '../lib/progress.js';
 import { usePageTitle } from '../lib/pageTitle.js';
 import { subjectStyle } from '../lib/subjects.js';
-import { fmtRelative } from '../lib/format.js';
+import { fmtUpdated } from '../lib/format.js';
 import { buildSections, resolveSections, SECTIONS, SECTION_KEYS } from '../lib/chapterTabs.js';
 import { DESKTOP, useMediaQuery } from '../lib/useMedia.js';
 import '../styles/chapter.css';
@@ -167,7 +167,7 @@ export default function ChapterDetail() {
     </Empty>;
   }
   if (!data) return <PageLoader />;
-  const { chapter, subject, semester, prev, next, position, total } = data;
+  const { chapter, subject, semester, prev, next, position, total, number, heading } = data;
   const learned = isLearned(chapter.id);
   const T = SECTION_TEXT[lang] || SECTION_TEXT.de;
   const last = sections.list[sections.list.length - 1];
@@ -204,7 +204,8 @@ export default function ChapterDetail() {
           {semester && <Link to={`/semester/${semester.id}`}>{semester.title}</Link>}
           {semester && subject && <ChevronRight size={14} />}
           {subject && <Link to={`/fach/${subject.id}`}>{subject.short || subject.title}</Link>}
-          {total > 0 && <span className="crumbs-pos">Kapitel {position} von {total}</span>}
+          {heading && <><ChevronRight size={14} className="crumbs-heading" /><span className="crumbs-heading">{heading.title}</span></>}
+          {total > 0 && <span className="crumbs-pos">{heading ? `Kapitel ${number}` : `Kapitel ${position} von ${total}`}</span>}
         </nav>
 
         {isAdmin && (
@@ -260,15 +261,8 @@ export default function ChapterDetail() {
           <BlockEditor blocks={chapter.blocks} chapterId={chapter.id} lang={chapter.lang} filter={filter} onChange={(blocks) => edit({ blocks })} />
         ) : tabbed ? (
           <div className="ch-panel" role="tabpanel" aria-label={section.label} key={current}>
-            {current === 'overview' ? (
-              // The map of the chapter comes right after the introduction (the first overview block).
-              <>
-                {section.blocks.length > 0 && <BlockList blocks={section.blocks.slice(0, 1)} chapterId={chapter.id} lang={chapter.lang} />}
-                <SectionCards sections={sections.list} onSelect={selectTab} lang={lang} />
-                {section.blocks.length > 1 && <BlockList blocks={section.blocks.slice(1)} chapterId={chapter.id} lang={chapter.lang} />}
-              </>
-            ) : <BlockList blocks={section.blocks} chapterId={chapter.id} lang={chapter.lang} />}
-            {current !== 'overview' && <SectionNav sections={sections.list} current={current} onSelect={selectTab} lang={lang} />}
+            <BlockList blocks={section.blocks} chapterId={chapter.id} lang={chapter.lang} />
+            <SectionNav sections={sections.list} current={current} onSelect={selectTab} lang={lang} />
           </div>
         ) : (
           <BlockList blocks={chapter.blocks} chapterId={chapter.id} lang={chapter.lang} emptyHint={isAdmin ? <button className="btn" onClick={() => setEditing(true)}><Pencil size={15} /> Inhalte hinzufügen</button> : null} />
@@ -326,7 +320,7 @@ function SaveIndicator({ state, updatedAt }) {
   if (state === 'saving' || state === 'dirty') return <span className="save-state"><LoaderCircle size={14} className="spin" /> Speichert …</span>;
   if (state === 'error') return <span className="save-state bad"><CloudOff size={14} /> Nicht gespeichert</span>;
   if (state === 'conflict') return <span className="save-state bad"><TriangleAlert size={14} /> Konflikt</span>;
-  return <span className="save-state ok" title={`Zuletzt geändert ${fmtRelative(updatedAt)}`}><Check size={14} /> Gespeichert</span>;
+  return <span className="save-state ok" title={`Zuletzt geändert: ${fmtUpdated(updatedAt)}`}><Check size={14} /> Gespeichert</span>;
 }
 
 function MoveDialog({ chapter, semesters, onClose, onMove }) {

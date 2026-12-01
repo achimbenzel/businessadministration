@@ -1,9 +1,10 @@
-// A subject: description, progress and its chapters. Admins create, reorder
-// and open chapters for editing here, and edit the subject itself.
+// A subject: description, progress and its chapters, grouped under headings
+// (1 Grundlagen → 1.1, 1.2 …). Admins create, reorder and open chapters and
+// headings here, and edit the subject itself.
 import { useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
-  ChevronLeft, Plus, Layers, Pencil, Trash2, CircleCheck, Circle, GripVertical, FileText, CircleHelp, BookOpen,
+  ChevronLeft, Plus, Layers, Pencil, Trash2, CircleCheck, Circle, GripVertical, FileText, CircleHelp, BookOpen, Heading,
 } from 'lucide-react';
 import SubjectIcon from '../components/SubjectIcon.jsx';
 import SubjectDialog from '../components/SubjectDialog.jsx';
@@ -23,6 +24,7 @@ import { usePageTitle } from '../lib/pageTitle.js';
 import { subjectStyle } from '../lib/subjects.js';
 import { useSortable, moveItem } from '../lib/useSortable.js';
 import { plural } from '../lib/format.js';
+import { mergeByOrder, numberItems } from '../lib/numbering.js';
 import '../styles/catalog.css';
 
 export default function SubjectDetail() {
@@ -31,7 +33,7 @@ export default function SubjectDetail() {
   const catalog = useCatalog();
   const { data, error, setData, reload } = useLoad(() => api.subject(id), [id]);
   const { isLearned, toggle, countIn } = useLearned();
-  const [dialog, setDialog] = useState(null); // 'edit' | 'chapter'
+  const [dialog, setDialog] = useState(null); // 'edit' | 'chapter' | 'heading' | { heading } (rename)
   const toast = useToast();
   const navigate = useNavigate();
   const { confirm, dialog: confirmDialog } = useConfirm();
@@ -40,13 +42,19 @@ export default function SubjectDetail() {
 
   const chapters = data?.chapters || [];
   const ids = chapters.map((c) => c.id);
+  // Chapters and headings in one list; they are sorted together.
+  const items = numberItems(mergeByOrder(chapters, data?.headings || []));
   const { grab, itemState } = useSortable({
-    ids,
+    ids: items.map((x) => x.id),
     container: listRef,
     onMove: async (from, to) => {
-      const next = moveItem(chapters, from, to);
-      setData((d) => ({ ...d, chapters: next }));
-      try { await api.orderChapters(id, next.map((c) => c.id)); } catch (err) { toast(err.message, { kind: 'error' }); reload(); }
+      const next = moveItem(items, from, to).map((x, i) => ({ ...x, order: i }));
+      setData((d) => ({
+        ...d,
+        chapters: next.filter((x) => x.kind !== 'heading'),
+        headings: next.filter((x) => x.kind === 'heading').map(({ kind: _k, number: _n, ...h }) => h),
+      }));
+      try { await api.orderChapters(id, next.map((x) => x.id)); } catch (err) { toast(err.message, { kind: 'error' }); reload(); }
     },
   });
 
@@ -68,6 +76,27 @@ export default function SubjectDetail() {
       await catalog.reload();
       navigate(semester ? `/semester/${semester.id}` : '/');
       toast('Fach gelöscht', { kind: 'ok' });
+    } catch (err) { toast(err.message, { kind: 'error' }); }
+  };
+
+  const saveHeading = async (title) => {
+    try {
+      if (dialog?.heading) {
+        const h = await api.updateHeading(dialog.heading.id, title);
+        setData((d) => ({ ...d, headings: d.headings.map((x) => (x.id === h.id ? h : x)) }));
+      } else {
+        const h = await api.createHeading(subject.id, title);
+        setData((d) => ({ ...d, headings: [...(d.headings || []), h] }));
+        toast('Überschrift am Ende angelegt – zum Einsortieren ziehen', { kind: 'ok' });
+      }
+      setDialog(null);
+    } catch (err) { toast(err.message, { kind: 'error' }); }
+  };
+  const deleteHeading = async (h) => {
+    if (!(await confirm({ title: `Überschrift „${h.title}“ löschen?`, message: 'Nur die Überschrift wird entfernt – die Kapitel darunter bleiben.', confirmLabel: 'Löschen', danger: true }))) return;
+    try {
+      await api.deleteHeading(h.id);
+      setData((d) => ({ ...d, headings: d.headings.filter((x) => x.id !== h.id) }));
     } catch (err) { toast(err.message, { kind: 'error' }); }
   };
 
@@ -105,22 +134,39 @@ export default function SubjectDetail() {
           {cardCount > 0 && (
             <Link to={`/fach/${subject.id}/karteikarten`} className="btn"><Layers size={16} /> Karteikarten <span className="count">{cardCount}</span></Link>
           )}
+          {isAdmin && <button className="btn" onClick={() => setDialog('heading')}><Heading size={16} /> Überschrift</button>}
           {isAdmin && <button className="btn btn-primary" onClick={() => setDialog('chapter')}><Plus size={16} /> Kapitel</button>}
         </div>
       </div>
 
-      {chapters.length ? (
+      {items.length ? (
         <ol className="chapter-list" ref={listRef}>
-          {chapters.map((c, i) => {
+          {items.map((c) => {
             const st = itemState(c.id);
+            if (c.kind === 'heading') {
+              return (
+                <li key={c.id} data-sort-id={c.id} className={`chapter-heading ${st.className}`} style={st.style}>
+                  {isAdmin && items.length > 1 && (
+                    <button className="chapter-grip" aria-label="Verschieben" title="Ziehen zum Sortieren" {...grab(c.id)}><GripVertical size={16} /></button>
+                  )}
+                  <h2><span className="chapter-heading-num">{c.number}</span> {c.title}</h2>
+                  {isAdmin && (
+                    <Menu label="Überschrift-Aktionen" items={[
+                      { label: 'Umbenennen', icon: Pencil, onClick: () => setDialog({ heading: c }) },
+                      { label: 'Löschen', icon: Trash2, danger: true, onClick: () => deleteHeading(c) },
+                    ]} />
+                  )}
+                </li>
+              );
+            }
             const done = isLearned(c.id);
             return (
               <li key={c.id} data-sort-id={c.id} className={`chapter-row ${done ? 'done' : ''} ${st.className}`} style={st.style}>
-                {isAdmin && chapters.length > 1 && (
+                {isAdmin && items.length > 1 && (
                   <button className="chapter-grip" aria-label="Verschieben" title="Ziehen zum Sortieren" {...grab(c.id)}><GripVertical size={16} /></button>
                 )}
                 <Link to={`/kapitel/${c.id}`} className="chapter-link">
-                  <span className="chapter-num">{i + 1}</span>
+                  <span className="chapter-num">{c.number}</span>
                   <span className="chapter-text">
                     <strong>{c.title}</strong>
                     {c.summary && <small>{c.summary}</small>}
@@ -160,6 +206,9 @@ export default function SubjectDetail() {
             } catch (err) { toast(err.message, { kind: 'error' }); }
           }} />
       )}
+      {(dialog === 'heading' || dialog?.heading) && (
+        <HeadingDialog heading={dialog.heading} onClose={() => setDialog(null)} onSave={saveHeading} />
+      )}
       {dialog === 'chapter' && (
         <NewChapterDialog onClose={() => setDialog(null)} onCreate={async (title) => {
           try {
@@ -171,6 +220,35 @@ export default function SubjectDetail() {
       )}
       {confirmDialog}
     </div>
+  );
+}
+
+function HeadingDialog({ heading, onClose, onSave }) {
+  const [title, setTitle] = useState(heading?.title || '');
+  const [busy, setBusy] = useState(false);
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!title.trim() || busy) return;
+    setBusy(true);
+    await onSave(title.trim());
+    setBusy(false);
+  };
+  return (
+    <Modal title={heading ? 'Überschrift umbenennen' : 'Neue Überschrift'} onClose={onClose} size="sm"
+      footer={(
+        <>
+          <button type="button" className="btn btn-ghost" onClick={onClose}>Abbrechen</button>
+          <button type="submit" form="heading-form" className="btn btn-primary" disabled={!title.trim() || busy}>{heading ? 'Speichern' : 'Anlegen'}</button>
+        </>
+      )}>
+      <form id="heading-form" className="form" onSubmit={submit}>
+        <label className="field">
+          <span>Titel</span>
+          <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="z. B. Mathematische Grundlagen" maxLength={160} />
+        </label>
+        {!heading && <p className="form-note">Die Kapitel unter einer Überschrift werden mitnummeriert: 1.1, 1.2 … Neue Überschriften kommen ans Ende – zum Einsortieren ziehen.</p>}
+      </form>
+    </Modal>
   );
 }
 

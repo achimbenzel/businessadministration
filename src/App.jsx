@@ -1,11 +1,14 @@
 // The shell: login gate, sidebar / drawer, the phone's top bar, the routes
 // (lazy-loaded pages), the search dialog and the cookie notice.
-// Impressum and Datenschutz are reachable with and without a session.
+// Impressum and Datenschutz are reachable with and without a session, the
+// voting page of the live polls (/vote/…) only without the app around it.
+// Presenter and audience view of a presentation fill the whole window.
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { LoaderCircle } from 'lucide-react';
 import { AuthProvider, useAuth } from './lib/auth.jsx';
 import { CatalogProvider } from './lib/catalog.jsx';
+import { TicketsProvider } from './lib/tickets.jsx';
 import { usePref } from './lib/prefs.js';
 import { DESKTOP, useMediaQuery } from './lib/useMedia.js';
 import { ToastProvider } from './components/Toast.jsx';
@@ -22,9 +25,19 @@ const SubjectDetail = lazy(() => import('./pages/SubjectDetail.jsx'));
 const ChapterDetail = lazy(() => import('./pages/ChapterDetail.jsx'));
 const FlashcardsPage = lazy(() => import('./pages/FlashcardsPage.jsx'));
 const TrashPage = lazy(() => import('./pages/TrashPage.jsx'));
+const TicketsPage = lazy(() => import('./pages/TicketsPage.jsx'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'));
 const LegalPage = lazy(() => import('./pages/LegalPage.jsx'));
 const SearchDialog = lazy(() => import('./components/SearchDialog.jsx'));
+const PresentationsPage = lazy(() => import('./pages/PresentationsPage.jsx'));
+const PresentationDetail = lazy(() => import('./pages/PresentationDetail.jsx'));
+const PresenterPage = lazy(() => import('./pages/PresenterPage.jsx'));
+const AudiencePage = lazy(() => import('./pages/AudiencePage.jsx'));
+const VotePage = lazy(() => import('./pages/VotePage.jsx'));
+
+/** Pages without the sidebar: the voting page (public) and the presentation views. */
+const isVotePage = (path) => path.startsWith('/vote/');
+const isShowPage = (path) => /^\/praesentationen\/[^/]+\/(referent|publikum)\/?$/.test(path);
 
 export default function App() {
   return (
@@ -40,6 +53,14 @@ export default function App() {
 // Nobody gets past the login without a password — the API checks that too.
 function Gate() {
   const { loading, user } = useAuth();
+  const { pathname } = useLocation();
+  if (isVotePage(pathname)) {
+    return (
+      <Suspense fallback={<Splash />}>
+        <Routes><Route path="/vote/:id" element={<VotePage />} /></Routes>
+      </Suspense>
+    );
+  }
   if (loading) return <Splash />;
   if (!user) {
     return (
@@ -52,9 +73,23 @@ function Gate() {
       </Suspense>
     );
   }
+  if (isShowPage(pathname)) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<Splash />}>
+          <Routes>
+            <Route path="/praesentationen/:id/referent" element={<PresenterPage />} />
+            <Route path="/praesentationen/:id/publikum" element={<AudiencePage />} />
+          </Routes>
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
   return (
     <CatalogProvider>
-      <Shell />
+      <TicketsProvider>
+        <Shell />
+      </TicketsProvider>
     </CatalogProvider>
   );
 }
@@ -100,6 +135,9 @@ function Shell() {
                 <Route path="/fach/:id/karteikarten" element={<FlashcardsPage />} />
                 <Route path="/kapitel/:id" element={<ChapterDetail />} />
                 <Route path="/papierkorb" element={<TrashPage />} />
+                <Route path="/tickets" element={<TicketsPage />} />
+                <Route path="/praesentationen" element={<PresentationsPage />} />
+                <Route path="/praesentationen/:id" element={<PresentationDetail />} />
                 <Route path="/impressum" element={<LegalPage kind="impressum" />} />
                 <Route path="/datenschutz" element={<LegalPage kind="datenschutz" />} />
                 <Route path="*" element={<NotFoundPage />} />

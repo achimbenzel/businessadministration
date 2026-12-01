@@ -1,0 +1,348 @@
+{
+  "id": "mathe-mehrere-variablen",
+  "version": 2,
+  "subjectId": "mathe-tutorium",
+  "lang": "de",
+  "after": "mathe-funktionen-grundlagen",
+  "status": "published",
+  "title": "Funktionen mit mehreren unabhängigen Variablen",
+  "summary": "y = f(x₁, x₂, …, xₙ): Wertetabelle, 3D-Darstellung am Beispiel z = −5x + y² und Reduktion der Dimensionen.",
+  "blocks": [
+    {
+      "type": "text",
+      "tab": "terms",
+      "text": "Oft hängt eine Größe von **mehreren** Einflussgrößen ab: $y = f(x_1, x_2, \\dots, x_n)$. In der BWL z. B. die Produktionsmenge von Arbeit **und** Material. Mit zwei Variablen lässt sich die Funktion noch zeichnen – als **Fläche im Raum**."
+    },
+    {
+      "type": "callout",
+      "tab": "terms",
+      "variant": "tip",
+      "title": "Der Weg in diesem Kapitel",
+      "text": "1. Wertetabelle ausrechnen\n2. als 3D-Fläche zeichnen – von mehreren Seiten\n3. Dimensionen reduzieren: eine Variable festhalten oder z festhalten"
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Unabhängige Variablen",
+      "text": "Die Einflussgrößen $x_1, x_2, \\dots, x_n$, die man frei wählt."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Abhängige Variable",
+      "text": "Das Ergebnis y (oder z), das sich aus den unabhängigen Variablen ergibt."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Wertetabelle",
+      "text": "Eine Tabelle mit dem Funktionswert für jede Kombination der Variablen – bei zwei Variablen: Zeilen und Spalten."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Fläche (3D-Graph)",
+      "text": "Bei zwei Variablen wird jeder Wert zu einem Punkt (x | y | z) über der x-y-Ebene; zusammen bilden sie eine Fläche."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Schnitt (ceteris paribus)",
+      "text": "Eine Variable wird festgehalten, nur die andere ändert sich – übrig bleibt eine Funktion mit einer Variablen."
+    },
+    {
+      "type": "definition",
+      "tab": "terms",
+      "term": "Höhenlinie",
+      "text": "Alle Kombinationen mit demselben Funktionswert, z = konstant – wie Höhenlinien auf einer Landkarte."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Funktion mehrerer Variablen",
+      "text": "y = f(x_1, x_2, \\dots, x_n)",
+      "variables": [
+        {
+          "symbol": "x_1 … x_n",
+          "meaning": "unabhängige Variablen (Einflussgrößen)"
+        },
+        {
+          "symbol": "y",
+          "meaning": "abhängige Variable"
+        }
+      ],
+      "explanation": "Jede Kombination der x-Werte liefert **genau ein** y.",
+      "example": "$z(x, y) = −5x + y^2$\n$z(1, 3) = −5 \\cdot 1 + 3^2 = 4$"
+    },
+    {
+      "type": "heading",
+      "tab": "formulas",
+      "text": "Wertetabelle",
+      "level": 2
+    },
+    {
+      "type": "text",
+      "tab": "formulas",
+      "text": "Für $z(x, y) = −5x + y^2$: x steht links (Zeilen), y oben (Spalten). In jeder Zeile ist die Tabelle symmetrisch (wegen $y^2$), nach unten werden die Werte kleiner (wegen $−5x$)."
+    },
+    {
+      "type": "table",
+      "tab": "formulas",
+      "header": true,
+      "rows": [
+        [
+          "x \\ y",
+          "−2",
+          "−1",
+          "0",
+          "1",
+          "2"
+        ],
+        [
+          "−2",
+          "14",
+          "11",
+          "10",
+          "11",
+          "14"
+        ],
+        [
+          "−1",
+          "9",
+          "6",
+          "5",
+          "6",
+          "9"
+        ],
+        [
+          "0",
+          "4",
+          "1",
+          "0",
+          "1",
+          "4"
+        ],
+        [
+          "1",
+          "−1",
+          "−4",
+          "−5",
+          "−4",
+          "−1"
+        ],
+        [
+          "2",
+          "−6",
+          "−9",
+          "−10",
+          "−9",
+          "−6"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "tab": "formulas",
+      "text": "Grafische Darstellung",
+      "level": 2
+    },
+    {
+      "type": "text",
+      "tab": "formulas",
+      "text": "Jeder Tabellenwert wird zu einem Punkt in der Höhe z über der Stelle (x | y). Zusammen ergeben sie eine Fläche – hier eine Rinne, die in x-Richtung abfällt."
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/flaeche-vorne.svg",
+      "caption": "z = −5x + y² schräg von vorne: in y-Richtung eine Parabel (Rinne), in x-Richtung fällt die Fläche gleichmäßig ab.",
+      "alt": "3D-Fläche über einem quadratischen Boden von −2 bis 2: eine Rinne, die nach hinten links ansteigt und nach vorne rechts abfällt. Eine pinke Linie zeigt den Schnitt bei y = 0, eine orange den Schnitt bei x = 0."
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/flaeche-seite.svg",
+      "caption": "Dieselbe Fläche von der Seite: Man blickt entlang der x-Achse und sieht die Parabel in y-Richtung.",
+      "alt": "Dieselbe 3D-Fläche, entlang der x-Achse gesehen: eine nach oben offene Rinne über dem Boden."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Reduktion der Dimensionen: eine Variable festhalten",
+      "text": "z(x, 0) = −5x\nz(0, y) = y^2",
+      "variables": [],
+      "explanation": "Hält man eine Variable fest (**ceteris paribus**), bleibt eine Funktion mit nur einer Variablen – ein Schnitt durch die Fläche.",
+      "example": "$y = 0$ festhalten: Gerade $z = −5x$\n$x = 0$ festhalten: Parabel $z = y^2$"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/schnitte.svg",
+      "caption": "Die beiden Schnitte aus der 3D-Fläche als normale Graphen: die pinke Gerade und die orange Parabel.",
+      "alt": "Oben die fallende Gerade z = −5x (y = 0 festgehalten), unten die Parabel z = y² (x = 0 festgehalten)."
+    },
+    {
+      "type": "formula",
+      "tab": "formulas",
+      "title": "Reduktion der Dimensionen: Höhenlinien",
+      "text": "z(x, y) = c",
+      "variables": [],
+      "explanation": "Alle Punkte mit **gleichem** z: die Fläche von oben gesehen. In der Produktion heißen diese Linien Isoquanten (gleiche Menge).",
+      "example": "$−5x + y^2 = 0$ nach x auflösen: $x = \\frac{y^2}{5}$"
+    },
+    {
+      "type": "image",
+      "tab": "formulas",
+      "file": "img/hoehenlinien.svg",
+      "caption": "Von oben: Jede Linie verbindet die Punkte mit gleichem z – hier lauter Parabeln.",
+      "alt": "x-y-Ebene mit fünf nach rechts geöffneten Parabeln für z = 9, 6, 3, 0 und −3; je weiter links, desto höher."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Aufgaben",
+      "level": 2
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 1.** Berechne für $z(x, y) = −5x + y^2$: a) $z(2, −1)$  b) $z(−1, 2)$"
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "a) $−5 \\cdot 2 + (−1)^2 = −10 + 1 = −9$\nb) $−5 \\cdot (−1) + 2^2 = 5 + 4 = 9$"
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 2.** Ergänze die Wertetabelle von $f(x_1, x_2) = 3x_1 + 2x_2$ für $x_1, x_2 \\in \\{0, 1, 2\\}$."
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "Zeile $x_1 = 0$: 0, 2, 4\nZeile $x_1 = 1$: 3, 5, 7\nZeile $x_1 = 2$: 6, 8, 10\n(Spalten: $x_2$ = 0, 1, 2)"
+    },
+    {
+      "type": "text",
+      "tab": "practice",
+      "text": "**Aufgabe 3.** Halte bei $z = −5x + y^2$ den Wert x = 1 fest. Welche Funktion bleibt übrig?"
+    },
+    {
+      "type": "toggle",
+      "tab": "practice",
+      "title": "Lösung anzeigen",
+      "text": "$z(1, y) = −5 + y^2$ – eine Parabel in y, um 5 nach unten verschoben."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Karteikarten",
+      "level": 2
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Was bedeutet $y = f(x_1, \\dots, x_n)$?",
+      "back": "y hängt von n unabhängigen Variablen ab; jede Kombination liefert genau ein y."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Wie stellt man eine Funktion mit zwei Variablen dar?",
+      "back": "Als Wertetabelle (Zeilen × Spalten) oder als Fläche im Raum (3D)."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Was heißt „ceteris paribus“?",
+      "back": "Alle anderen Variablen festhalten, nur eine ändert sich – ein Schnitt durch die Fläche."
+    },
+    {
+      "type": "flashcard",
+      "tab": "practice",
+      "front": "Was ist eine Höhenlinie?",
+      "back": "Alle Punkte mit gleichem Funktionswert, z = konstant – die Fläche von oben gesehen."
+    },
+    {
+      "type": "heading",
+      "tab": "practice",
+      "text": "Quiz",
+      "level": 2
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Was ist $z(0, 3)$ für $z(x, y) = −5x + y^2$?",
+      "options": [
+        {
+          "text": "3",
+          "correct": false
+        },
+        {
+          "text": "9",
+          "correct": true
+        },
+        {
+          "text": "6",
+          "correct": false
+        },
+        {
+          "text": "−15",
+          "correct": false
+        }
+      ],
+      "explanation": "$−5 \\cdot 0 + 3^2 = 9$"
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Was bleibt von $z = −5x + y^2$, wenn man y = 0 festhält?",
+      "options": [
+        {
+          "text": "nichts – z ist dann 0",
+          "correct": false
+        },
+        {
+          "text": "eine Konstante",
+          "correct": false
+        },
+        {
+          "text": "die Parabel $z = y^2$",
+          "correct": false
+        },
+        {
+          "text": "die Gerade $z = −5x$",
+          "correct": true
+        }
+      ],
+      "explanation": "Mit y = 0 fällt $y^2$ weg: $z = −5x$."
+    },
+    {
+      "type": "quiz",
+      "tab": "practice",
+      "question": "Wie heißen Linien mit gleichem Funktionswert?",
+      "options": [
+        {
+          "text": "Wertetabellen",
+          "correct": false
+        },
+        {
+          "text": "Höhenlinien",
+          "correct": true
+        },
+        {
+          "text": "Schnitte",
+          "correct": false
+        },
+        {
+          "text": "Asymptoten",
+          "correct": false
+        }
+      ],
+      "explanation": "Höhenlinien verbinden Punkte gleicher Höhe – in der Produktion: Isoquanten."
+    }
+  ]
+}

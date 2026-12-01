@@ -6,6 +6,8 @@ import { ImageView, ImageEdit, FilesView, FilesEdit, LinksView, LinksEdit } from
 import { TableView, TableEdit } from './TableBlock.jsx';
 import { SupplyDemandView, SupplyDemandEdit, ConsumerChoiceView, ConsumerChoiceEdit } from './DemoBlocks.jsx';
 import { SlidesView, SlidesEdit } from './SlidesBlock.jsx';
+import { LedgerView, LedgerEdit } from './LedgerBlock.jsx';
+import { KpiFlowView, KpiFlowEdit } from './KpiFlowBlock.jsx';
 
 export const BLOCKS = {
   text: { View: TextView, Edit: TextEdit },
@@ -26,4 +28,6 @@ export const BLOCKS = {
   links: { View: LinksView, Edit: LinksEdit },
   supplyDemand: { View: SupplyDemandView, Edit: SupplyDemandEdit },
   consumerChoice: { View: ConsumerChoiceView, Edit: ConsumerChoiceEdit },
+  ledger: { View: LedgerView, Edit: LedgerEdit },
+  kpiFlow: { View: KpiFlowView, Edit: KpiFlowEdit },
 };

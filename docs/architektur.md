@@ -13,22 +13,35 @@ Browser (React SPA)  ──fetch, Cookie + X-Requested-With──▶  Express (s
 - **Entwicklung:** Vite (4200) liefert das Frontend und leitet `/api` und `/data`
   an Express (4300) weiter – eine Origin, Cookies funktionieren wie in Produktion.
 - **Produktion:** ein Prozess auf 4300 liefert API, `/data` und `dist/` aus.
+- **Präsentationen** (`server/presentations.js`, `polls.js`, `live.js`): Folienbilder und Notizen
+  kommen fertig aus `praesentationen/` (mit `build.py` aus der PowerPoint erzeugt), `/folien/…`
+  nur angemeldet. Stimmen der öffentlichen Abstimmungsseite `/vote/…` liegen getrennt in
+  `data/polls.json` – öffentliche Schreibzugriffe berühren `db.json` nie. Referenten- und
+  Publikumsansicht halten sich auf einem Rechner per BroadcastChannel, über Geräte hinweg per
+  Server-Sent Events (`/api/presentations/<id>/events`) im Gleichschritt.
 
 ## Datenmodell (`data/db.json`)
 
 ```js
 {
-  schemaVersion: 1,
+  schemaVersion: 2,
   semesters: [{ id, number, title, description, createdAt, updatedAt }],
   subjects:  [{ id, semesterId, title, short, description, icon, color, ects, order, … }],
+  headings:  [{ id, subjectId, title, order, … }],   // Überschriften – teilen sich order mit den Kapiteln des Fachs
   chapters:  [{ id, subjectId, title, summary, status: 'draft'|'published', lang: 'de'|'en', blocks: [...], order, rev, … }],
   trash:     [{ id, kind: 'chapter', item: <Kapitel>, subjectTitle, deletedAt }],
+  tickets:   [{ id, title, text, category: 'fehler'|'wunsch'|'frage'|'sonstiges', author, role, status: 'open'|'done', createdAt, doneAt }],
   contentImported: [{ id, version, rev, at }],   // übernommene Inhaltspakete (Version, Revision danach)
+  subjectsImported: [{ id, version, at }],       // Fächer aus subject.json
+  headingsImported: [{ id, at }],                // Überschriften aus "heading" in chapter.json
 }
 ```
 
 - **Semester → Fach → Kapitel → Bausteine.** Ein Baustein ist `{ id, type, …felder }`
   (alle Typen: [bausteine.md](bausteine.md)).
+- **Überschriften** gliedern die Kapitel eines Fachs. Sie stehen in derselben Reihenfolge
+  (`order`) wie die Kapitel: Alle Kapitel unter einer Überschrift bis zur nächsten gehören dazu
+  und werden 1.1, 1.2 … nummeriert (`src/lib/numbering.js`, auch vom Server für „Kapitel 1.4“ genutzt).
 - **Normalizer pro Sammlung** (`server/schema/*.js`): Jede Eingabe – aus einer
   Anfrage oder aus der Datei – wird auf Typ, Länge und erlaubte Werte gebracht.
   Unbekannte Baustein-Typen, `javascript:`-Links und Dateiverweise außerhalb des
@@ -36,7 +49,10 @@ Browser (React SPA)  ──fetch, Cookie + X-Requested-With──▶  Express (s
 - **Schema-Änderungen nur additiv:** Ein neues Feld bekommt im Normalizer einen
   Default; alte Datensätze bleiben ohne Migration gültig.
 - **Erststart:** Gibt es noch keine Datenbank, legt `seedDB()` das 1. Semester mit
-  seinen fünf Fächern an. Über eine bestehende Datenbank läuft das nie.
+  seinen sechs Fächern an. Über eine bestehende Datenbank läuft das nie.
+- **Migrationen:** Datenänderungen, die sich nicht über Defaults ausdrücken lassen, laufen einmal
+  pro Datenbank (`migrateDB` in `server/schema.js`, nach `schemaVersion`). Version 2 teilt
+  „Grundlagen der BWL (mit Accounting und Planspiel)“ in *Grundlagen der BWL* und *Accounting*.
 - **Dateien** eines Kapitels liegen in `data/chapters/<kapitelId>/<zufall>-<name>`.
 - **Inhaltspakete** (`server/content.js`): Kapitel aus `content/<fach>/<kapitel>/chapter.json`
   werden beim Start einmal übernommen, ihre Abbildungen nach `data/chapters/<id>/` kopiert.
@@ -99,8 +115,8 @@ die Seite bietet „Neu laden“ an – nichts wird still überschrieben.
   `/impressum`, `/datenschutz`. Ohne Session kennt die Login-Schranke nur die beiden
   Rechtstexte – jede andere Adresse zeigt den Login (und bleibt danach erhalten).
 - **`lib/chapterTabs.js`:** teilt die Bausteine eines Kapitels in Abschnitte
-  (Übersicht, Begriffe, Formeln, Theorie, Interaktiv, Übungen) und liefert die
-  Einträge für Inhaltsverzeichnis und Übersichtskarten; die Oberfläche dazu steckt in
+  (Interaktiv, Folien, Begriffe, Formeln, Theorie, Übungen) und liefert die
+  Einträge für das Inhaltsverzeichnis; die Oberfläche dazu steckt in
   `components/chapter/ChapterSections.jsx`. Die Top-Bar setzt `data-mbar="hidden"`
   am `<html>`, solange sie weggescrollt ist – die klebende Reiterleiste rückt dann nach oben.
 - **`lib/autosave.js`:** entprellt speichern, aber nie verlieren – ausstehende
