@@ -54,12 +54,17 @@ test('the bundled presentation: slides with notes and the poll on slides 3 (QR) 
   const admin = await srv.login('admin');
   const viewer = await srv.login('user');
   const list = (await admin('/api/presentations')).data.presentations;
-  assert.deepEqual(list.map((p) => [p.id, p.slideCount, p.polls.map((x) => x.id)]), [[PRES, 36, [POLL]]]);
+  assert.deepEqual(list.map((p) => [p.id, p.slideCount, p.hidden, p.polls.map((x) => x.id)]), [[PRES, 33, 3, [POLL]]]);
   assert.equal((await viewer('/api/presentations')).status, 403, 'the list is for the admin');
 
   const { presentation: p, state } = (await admin(`/api/presentations/${PRES}`)).data;
   assert.equal(state, null);
   assert.equal(p.title, 'Mitarbeiterbindung in KMU');
+  // Slides 12–14 are hidden in the PowerPoint: left out, the others keep their number.
+  assert.equal(p.total, 36);
+  assert.deepEqual(p.slides.slice(9, 13).map((s) => s.n), [10, 11, 15, 16]);
+  assert.match(p.slides[11].src, /\/folie-15\.png\?v=2$/);
+  assert.match(p.slides[11].notes, /SPRECHTEXT/);
   assert.deepEqual([p.slides[2].poll, p.slides[3].poll?.show], [{ id: POLL, show: 'qr', box: [7.1, 36, 28.4, 48] }, 'results']);
   assert.match(p.slides[2].notes, /QR-Code/);
   assert.match(p.slides[3].notes, /^ERGEBNIS/);
@@ -81,7 +86,7 @@ test('the bundled presentation: slides with notes and the poll on slides 3 (QR) 
   assert.match(img.headers.get('cache-control'), /immutable/);
   assert.equal((await viewer(p.slides[0].thumb)).headers.get('content-type'), 'image/jpeg');
   assert.equal((await srv.api(p.slides[0].src)).status, 401);
-  for (const bad of [`/folien/${PRES}/folie-99.png`, `/folien/${PRES}/presentation.json`, `/folien/${PRES}/../package.json`, '/folien/gibt-es-nicht/folie-01.png']) {
+  for (const bad of [`/folien/${PRES}/folie-99.png`, `/folien/${PRES}/folie-12.png`, `/folien/${PRES}/presentation.json`, `/folien/${PRES}/../package.json`, '/folien/gibt-es-nicht/folie-01.png']) {
     assert.notEqual((await viewer(bad)).status, 200, bad);
   }
   assert.equal((await admin('/api/presentations/gibt-es-nicht')).status, 404);
@@ -138,7 +143,7 @@ test('voting without login: one vote per browser, a new vote replaces it; live r
 
   // The slide on show: the admin moves it, everyone hears it; an older change from the same window doesn't count.
   assert.equal((await viewer(`/api/presentations/${PRES}/state`, { method: 'POST', json: { index: 3, by: 'win-a', v: 5 } })).status, 403);
-  assert.equal((await admin(`/api/presentations/${PRES}/state`, { method: 'POST', json: { index: 36, by: 'win-a', v: 5 } })).status, 400);
+  assert.equal((await admin(`/api/presentations/${PRES}/state`, { method: 'POST', json: { index: 33, by: 'win-a', v: 5 } })).status, 400);
   await admin(`/api/presentations/${PRES}/state`, { method: 'POST', json: { index: 3, by: 'win-a', v: 5 } });
   assert.deepEqual(await live.next('state'), { index: 3, black: false, by: 'win-a', v: 5 });
   const stale = await admin(`/api/presentations/${PRES}/state`, { method: 'POST', json: { index: 2, by: 'win-a', v: 4 } });

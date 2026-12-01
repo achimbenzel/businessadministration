@@ -8,7 +8,10 @@ LibreOffice in ein PDF und mit pdftoppm in Bilder um und schreibt:
 
     folien/folie-01.png …   1920 × 1080 für Referenten- und Publikumsansicht
     folien/klein/folie-01.jpg …   480 × 270 für die Übersicht
-    folien.json             Dateien und Sprechernotizen je Folie (in Präsentationsreihenfolge)
+    folien.json             Nummer, Dateien und Sprechernotizen je Folie (in Präsentationsreihenfolge)
+
+Ausgeblendete Folien (PowerPoint: "Folie ausblenden") fehlen, die übrigen behalten ihre Nummer
+wie in PowerPoint – Dateinamen und Nummern in der App passen also zu den Nummern auf den Folien.
 
 Danach "version" in presentation.json hochzählen, damit Browser die neuen Bilder laden.
 Braucht: LibreOffice (soffice), poppler-utils (pdftoppm), Python 3 – nur hier zum Bauen,
@@ -69,12 +72,15 @@ def notes_of(z, notes_part):
 
 
 def slides_with_notes(pptx):
-    """[(slide part, notes)] in the order of the presentation, hidden slides left out."""
+    """([(number, notes)] of the visible slides in the order of the presentation, number of all slides).
+
+    Hidden slides are left out; the others keep their number, as in PowerPoint."""
     with zipfile.ZipFile(pptx) as z:
         pres = ET.fromstring(z.read('ppt/presentation.xml'))
         pr = rels(z, 'ppt/presentation.xml')
         out = []
-        for sld in pres.find('p:sldIdLst', NS):
+        ids = list(pres.find('p:sldIdLst', NS))
+        for number, sld in enumerate(ids, 1):
             part = pr[sld.get(f"{{{NS['r']}}}id")][0]
             root = ET.fromstring(z.read(part))
             if root.get('show') == '0':
@@ -83,8 +89,8 @@ def slides_with_notes(pptx):
             for target, kind in rels(z, part).values():
                 if kind == 'notesSlide':
                     notes = notes_of(z, target)
-            out.append((part, notes))
-        return out
+            out.append((number, notes))
+        return out, len(ids)
 
 
 def main():
@@ -93,7 +99,7 @@ def main():
     folder = pathlib.Path(sys.argv[1]).resolve()
     config = json.loads((folder / 'presentation.json').read_text('utf-8'))
     pptx = folder / config['source'] if config.get('source') else next(folder.glob('*.pptx'))
-    slides = slides_with_notes(pptx)
+    slides, total = slides_with_notes(pptx)
 
     out = folder / 'folien'
     small = out / 'klein'
@@ -110,18 +116,20 @@ def main():
         subprocess.run(['pdftoppm', '-png', '-scale-to-x', '1920', '-scale-to-y', '1080', str(pdf), str(tmp / 'g')], check=True)
         subprocess.run(['pdftoppm', '-jpeg', '-jpegopt', 'quality=82', '-scale-to-x', '480', '-scale-to-y', '270', str(pdf), str(tmp / 'k')], check=True)
         width = len(str(pages))
-        for i in range(1, pages + 1):
-            shutil.move(tmp / f'g-{i:0{width}d}.png', out / f'folie-{i:02d}.png')
-            shutil.move(tmp / f'k-{i:0{width}d}.jpg', small / f'folie-{i:02d}.jpg')
+        for page, (number, _) in enumerate(slides, 1):
+            shutil.move(tmp / f'g-{page:0{width}d}.png', out / f'folie-{number:02d}.png')
+            shutil.move(tmp / f'k-{page:0{width}d}.jpg', small / f'folie-{number:02d}.jpg')
 
     data = {
         'source': pptx.name,
-        'slides': [{'file': f'folie-{i:02d}.png', 'thumb': f'klein/folie-{i:02d}.jpg', 'notes': notes}
-                   for i, (_, notes) in enumerate(slides, 1)],
+        'total': total,
+        'slides': [{'n': number, 'file': f'folie-{number:02d}.png', 'thumb': f'klein/folie-{number:02d}.jpg', 'notes': notes}
+                   for number, notes in slides],
     }
     (folder / 'folien.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', 'utf-8')
     size = sum(f.stat().st_size for f in out.rglob('*') if f.is_file())
-    print(f'{len(slides)} Folien → {out.relative_to(folder.parent)} ({size / 1e6:.1f} MB), Notizen in folien.json')
+    hidden = f', {total - len(slides)} ausgeblendet' if total > len(slides) else ''
+    print(f'{len(slides)} Folien{hidden} → {out.relative_to(folder.parent)} ({size / 1e6:.1f} MB), Notizen in folien.json')
 
 
 if __name__ == '__main__':

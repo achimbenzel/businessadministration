@@ -26,6 +26,11 @@ praesentationen/
 
 3. In `presentation.json` die `version` hochzählen (neue Bildadressen, kein alter Browser-Cache).
    Haben sich Folien verschoben, `qr.slide` und `results.slide` der Umfrage anpassen.
+
+**Folien ausblenden:** in PowerPoint „Folie ausblenden“ (oder Claude sagen, welche). `build.py`
+lässt sie weg, die übrigen behalten ihre Nummer wie in PowerPoint (auf der Folie, in den Notizen und
+in der Referentenansicht: „Folie 15 von 36“). Zurückholen: wieder einblenden und neu bauen.
+Aktuell ausgeblendet: Folie 12–14 (Studienlage: Fachkräfte, Bindung lohnt sich, klassische Instrumente).
 4. Committen, Server-Update wie immer. Die Stimmen bleiben erhalten.
 
 ## Umfragen (`presentation.json`)

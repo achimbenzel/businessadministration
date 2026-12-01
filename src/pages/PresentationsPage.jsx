@@ -32,7 +32,7 @@ export default function PresentationsPage() {
               <span className="pr-card-kicker">{p.subtitle}</span>
               <strong>{p.title}</strong>
               <span className="pr-card-meta">
-                {p.slideCount} Folien
+                {p.slideCount} Folien{p.hidden ? ` (${p.hidden} ausgeblendet)` : ''}
                 {p.polls.map((poll) => <span key={poll.id}><Vote size={14} /> Umfrage · {poll.total} {poll.total === 1 ? 'Stimme' : 'Stimmen'}</span>)}
               </span>
             </span>

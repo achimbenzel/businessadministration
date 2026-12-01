@@ -29,10 +29,14 @@ export default function PresentationDetail() {
         <div>
           <span className="pr-card-kicker">{deck.subtitle}</span>
           <h1>{deck.title}</h1>
-          <p>{deck.slides.length} Folien{deck.polls.length ? ` · ${deck.polls.length === 1 ? 'eine Live-Umfrage' : `${deck.polls.length} Live-Umfragen`}` : ''}</p>
+          <p>
+            {deck.slides.length} Folien
+            {deck.total > deck.slides.length && ` · ${deck.total - deck.slides.length} ausgeblendet`}
+            {deck.polls.length ? ` · ${deck.polls.length === 1 ? 'eine Live-Umfrage' : `${deck.polls.length} Live-Umfragen`}` : ''}
+          </p>
         </div>
         <div className="pr-head-actions">
-          <Link to={`/praesentationen/${id}/referent?folie=${index + 1}`} className="btn btn-primary"><Play size={16} /> Präsentieren</Link>
+          <Link to={`/praesentationen/${id}/referent?folie=${deck.slides[index]?.n || 1}`} className="btn btn-primary"><Play size={16} /> Präsentieren</Link>
           <a href={`/praesentationen/${id}/publikum`} target="_blank" rel="noreferrer" className="btn"><MonitorPlay size={16} /> Publikumsansicht</a>
           {deck.hasSource && <a href={`/api/presentations/${id}/pptx`} className="btn btn-ghost" download><Download size={16} /> PowerPoint</a>}
         </div>

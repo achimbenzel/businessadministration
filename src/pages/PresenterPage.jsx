@@ -64,7 +64,7 @@ export default function PresenterPage() {
   const [params] = useSearchParams();
   const { isAdmin } = useAuth();
   const start = Number(params.get('folie'));
-  const d = useDeck(id, { control: isAdmin, start: Number.isInteger(start) && start >= 1 ? start - 1 : null });
+  const d = useDeck(id, { control: isAdmin, startSlide: Number.isInteger(start) && start >= 1 ? start : null });
   const { deck, error, results, slide, next, index, count, black, online } = d;
   usePageTitle(deck ? `Referentenansicht · ${deck.title}` : 'Referentenansicht');
   useDeckKeys(d, isAdmin);
@@ -102,7 +102,7 @@ export default function PresenterPage() {
         <div className="pr-bar-title">
           <strong>{deck.title}</strong>
           <button type="button" className="pr-bar-pos" onClick={() => setOverview(true)} title="Alle Folien">
-            <LayoutGrid size={14} /> Folie <b data-index={index}>{index + 1}</b> von {count}
+            <LayoutGrid size={14} /> Folie <b data-index={index}>{slide.n}</b> von {deck.total}
           </button>
         </div>
         <div className="pr-bar-time">
@@ -166,9 +166,9 @@ export default function PresenterPage() {
       {overview && (
         <Modal title="Alle Folien" size="lg" onClose={() => setOverview(false)} focusInput={false}>
           <ol className="pr-grid pr-grid-modal">
-            {deck.slides.map((s) => (
+            {deck.slides.map((s, i) => (
               <li key={s.n}>
-                <button type="button" className={`pr-thumb ${s.n === index + 1 ? 'on' : ''}`} onClick={() => { d.go(s.n - 1); setOverview(false); }}>
+                <button type="button" className={`pr-thumb ${i === index ? 'on' : ''}`} onClick={() => { d.go(i); setOverview(false); }}>
                   <img src={s.thumb} alt={`Folie ${s.n}`} loading="lazy" />
                   <span className="pr-thumb-n">{s.n}</span>
                 </button>

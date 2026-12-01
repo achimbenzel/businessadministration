@@ -488,7 +488,9 @@ test('presentation: presenter and audience window in step, voting on the phone w
   await page.click('.sidebar >> text=Präsentationen');
   await page.click('.pr-card');
   await page.waitForSelector('.pr-poll');
-  assert.equal(await page.locator('.pr-thumb').count(), 36);
+  assert.equal(await page.locator('.pr-thumb').count(), 33, 'slides 12–14 are hidden');
+  assert.match(await page.locator('.pr-head p').textContent(), /33 Folien · 3 ausgeblendet/);
+  assert.deepEqual(await page.locator('.pr-thumb-n').evaluateAll((els) => els.slice(10, 12).map((e) => e.textContent)), ['11', '15']);
   await page.locator('.pr-thumb').nth(2).click();
   await page.waitForURL(/referent\?folie=3$/);
   const votes = () => page.locator('.pr-votes').getAttribute('data-total');
@@ -535,6 +537,7 @@ test('presentation: presenter and audience window in step, voting on the phone w
   // Keys in the audience window (the clicker often talks to it), black screen.
   await audience.keyboard.press('ArrowLeft');
   await page.locator('.pr-bar-pos b[data-index="2"]').waitFor();
+  assert.match(await page.locator('.pr-bar-pos').textContent(), /Folie 3 von 36/);
   await page.keyboard.press('b');
   await audience.locator('.pr-black').waitFor();
   await page.keyboard.press('b');

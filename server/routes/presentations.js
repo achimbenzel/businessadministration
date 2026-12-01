@@ -54,6 +54,7 @@ function forClient(req, p) {
   }
   return {
     id: p.id, version: p.version, title: p.title, subtitle: p.subtitle, hasSource: admin && Boolean(p.source),
+    total: p.total, // with the hidden slides, as PowerPoint counts
     slides: p.slides.map((s) => ({
       n: s.n,
       src: `/folien/${p.id}/${s.file}?v=${p.version}`,
@@ -123,7 +124,7 @@ export default function presentationsRouter() {
   r.get('/api/presentations', requireAdmin, (req, res) => {
     res.json({
       presentations: listPresentations().map((p) => ({
-        id: p.id, title: p.title, subtitle: p.subtitle, slideCount: p.slides.length,
+        id: p.id, title: p.title, subtitle: p.subtitle, slideCount: p.slides.length, hidden: p.total - p.slides.length,
         thumb: `/folien/${p.id}/${p.slides[0].thumb}?v=${p.version}`,
         polls: p.polls.map((poll) => ({ id: poll.id, question: poll.question, total: pollResults(poll).total })),
       })),

@@ -4,11 +4,13 @@
  *
  *   praesentationen/<id>/presentation.json   { id, version, title, subtitle, source, polls: [{ id, question,
  *                                               hint, options, qr: { slide, box }, results: { slide, box } }] }
- *   praesentationen/<id>/folien.json         { source, slides: [{ file, thumb, notes }] }   (generated)
+ *   praesentationen/<id>/folien.json         { source, total, slides: [{ n, file, thumb, notes }] }   (generated)
  *   praesentationen/<id>/folien/…            folie-01.png …, klein/folie-01.jpg …          (generated)
  *
- * qr: the slide that shows the QR code for voting; results: the slide with the
- * pie chart. box: where on the slide, in percent [left, top, width, height].
+ * n: the slide's number as in PowerPoint — slides hidden there ("Folie ausblenden")
+ * are left out and the others keep their number; total counts the hidden ones too.
+ * qr: the slide (number) that shows the QR code for voting; results: the slide with
+ * the pie chart. box: where on the slide, in percent [left, top, width, height].
  * Read once at start — a new version arrives with the next deploy (restart).
  */
 import fs from 'node:fs';
@@ -23,18 +25,24 @@ const FILE = /^(klein\/)?folie-\d{2,3}\.(png|jpg)$/;
 let cache = null; // Map id → presentation
 
 const box = (b) => (Array.isArray(b) && b.length === 4 ? b.map((v) => num(v, 0, 100, 0)) : [0, 0, 100, 100]);
-const place = (p, count) => {
-  const slide = num(p?.slide, 0, count, 0);
-  return slide >= 1 ? { slide, box: box(p.box) } : null;
+const place = (p, slides) => {
+  const slide = num(p?.slide, 0, 10000, 0);
+  return slides.some((s) => s.n === slide) ? { slide, box: box(p.box) } : null; // not on a hidden slide
 };
 
 function readOne(dir, seenPolls) {
   const cfg = JSON.parse(fs.readFileSync(path.join(dir, 'presentation.json'), 'utf8'));
   const built = JSON.parse(fs.readFileSync(path.join(dir, 'folien.json'), 'utf8'));
   if (!PRES_ID.test(cfg.id || '')) throw new Error(`ungültige id "${cfg.id}"`);
+  let last = 0;
   const slides = (Array.isArray(built.slides) ? built.slides : [])
     .filter((s) => FILE.test(s?.file || '') && fs.existsSync(path.join(dir, 'folien', s.file)))
-    .map((s, i) => ({ n: i + 1, file: s.file, thumb: FILE.test(s.thumb || '') ? s.thumb : s.file, notes: str(s.notes, 20000) }));
+    .map((s) => {
+      // The number from PowerPoint (ascending); older builds without it count from 1.
+      const n = Number.isInteger(s.n) && s.n > last ? s.n : last + 1;
+      last = n;
+      return { n, file: s.file, thumb: FILE.test(s.thumb || '') ? s.thumb : s.file, notes: str(s.notes, 20000) };
+    });
   const polls = [];
   for (const p of Array.isArray(cfg.polls) ? cfg.polls : []) {
     if (!POLL_ID.test(p?.id || '')) { console.warn(`  Präsentation ${cfg.id}: Umfrage ohne gültige id übersprungen`); continue; }
@@ -44,13 +52,13 @@ function readOne(dir, seenPolls) {
     seenPolls.add(p.id);
     polls.push({
       id: p.id, question: line(p.question, 300), hint: line(p.hint, 400), options,
-      qr: place(p.qr, slides.length), results: place(p.results, slides.length),
+      qr: place(p.qr, slides), results: place(p.results, slides),
     });
   }
   const source = typeof cfg.source === 'string' && /^[\w .()-]+\.pptx$/.test(cfg.source) && fs.existsSync(path.join(dir, cfg.source)) ? cfg.source : '';
   return {
     id: cfg.id, version: num(cfg.version, 1, 1e6, 1), title: line(cfg.title, 200) || cfg.id, subtitle: line(cfg.subtitle, 200),
-    dir, source, slides, polls,
+    dir, source, slides, polls, total: Math.max(last, num(built.total, 0, 10000, 0)),
   };
 }
 

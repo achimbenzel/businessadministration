@@ -14,7 +14,8 @@ import { api } from './api.js';
 
 const windowId = () => `w${Math.random().toString(36).slice(2, 10)}`;
 
-export function useDeck(id, { control = false, start = null } = {}) {
+// startSlide: the slide number (as in PowerPoint) to begin with — a hidden one means the next one shown.
+export function useDeck(id, { control = false, startSlide = null } = {}) {
   const [deck, setDeck] = useState(null);
   const [error, setError] = useState(null);
   const [state, setState] = useState(null);
@@ -58,7 +59,10 @@ export function useDeck(id, { control = false, start = null } = {}) {
       setDeck(presentation);
       setResults(Object.fromEntries(presentation.polls.map((p) => [p.id, { counts: p.counts, total: p.total }])));
       const last = presentation.slides.length - 1;
-      if (start != null) show(Math.min(Math.max(0, start), last));
+      if (startSlide != null) {
+        const i = presentation.slides.findIndex((s) => s.n >= startSlide);
+        show(i === -1 ? last : i);
+      }
       else if (now && now.index <= last) apply(now);
       else if (control) show(0);
       else apply({ index: 0, black: false, by: 'start', v: 0 });
